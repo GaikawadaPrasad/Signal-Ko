@@ -1,0 +1,29 @@
+:root {
+  /* Signal & Ko. — Exact Reference HTML Dark Theme Tokens */
+  --bg-void: #080808;
+  --bg-surface: #0e0e0e;
+  --bg-card: #121212;
+  --bg-panel: #141414;
+  --bg-raised: #1a1a1d;
+
+  --text-ivory: #f4f0e8;
+  --text-secondary: rgba(244, 240, 232, 0.8);
+  --text-muted: #b9b5ab;
+  --text-subtle: rgba(244, 240, 232, 0.6);
+
+  --accent-red: #ef4053;
+  --accent-red-fill: #d92b3f;
+  --accent-red-hover: #ff5566;
+  --accent-red-soft: rgba(239, 64, 83, 0.14);
+  --accent-red-border: rgba(239, 64, 83, 0.38);
+
+  --status-success: #5cc98b;
+  --status-warning: #e5ad4d;
+  --status-error: #ff8a94;
+
+  --border-hairline: rgba(244, 240, 232, 0.14);
+  --border-strong: rgba(244, 240, 232, 0.28);
+
+  --container-max: 1240px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
