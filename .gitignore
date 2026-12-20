@@ -6,4 +6,5 @@ out/
 .data/
 npm-debug.log*
 .DS_Store
+*.tsbuildinfo
 .agents
