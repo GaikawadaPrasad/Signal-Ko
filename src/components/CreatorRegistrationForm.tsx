@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Loader2, Plus, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { CreatorPlatformEntry } from "@/lib/types";
@@ -200,86 +200,83 @@ export function CreatorRegistrationForm() {
     }
   };
 
-  if (success) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-8 sm:p-10"
-      >
-        <div className="flex items-center gap-3 text-[var(--status-success)]">
-          <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-            Creator Profile Received — {success.privacy_default}
-          </span>
-        </div>
-
-        <h2 className="mt-4 font-display text-2xl font-bold text-[var(--text-ivory)] sm:text-3xl">
-          Welcome, {fullName}. Your profile is under review.
-        </h2>
-
-        <dl className="mt-6 grid gap-4 rounded-[6px] border border-[var(--border-hairline)] bg-[#080808] p-5 sm:grid-cols-3">
-          <div>
-            <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
-              Reference ID
-            </dt>
-            <dd className="mt-1 font-display text-lg font-bold text-[var(--accent-red)] tabular-nums">
-              {success.reference_id}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
-              Review Status
-            </dt>
-            <dd className="mt-1 font-display text-sm font-medium text-[var(--text-ivory)]">
-              {success.status}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
-              Public Showcase
-            </dt>
-            <dd className="mt-1 text-sm text-[var(--text-muted)]">
-              {success.consent_public_profile
-                ? "Opted In (After Approval)"
-                : "Strictly Private"}
-            </dd>
-          </div>
-        </dl>
-
-        <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
-          Your email, phone number, and rate details remain strictly private to
-          Signal &amp; Ko. admins for internal campaign matching.
-        </p>
-
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link
-            href="/creators"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-strong)] px-4 py-2 font-display text-sm font-medium text-[var(--text-ivory)]"
-          >
-            Creator Network Overview
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex min-h-[44px] items-center rounded-[4px] bg-[var(--accent-red)] px-4 py-2 font-display text-sm font-semibold text-white"
-          >
-            Return Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="space-y-8 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-9"
-    >
+    <div className="sk-card-shell p-6 sm:p-9">
+      {success ? (
+        <div role="status" aria-live="polite" className="sk-grow-reveal">
+          <div className="inline-flex items-center gap-3 rounded-[2px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3.5 py-2 text-[var(--status-success)] sk-confirm-pulse">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="sk-check-draw h-5 w-5 shrink-0"
+            >
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
+              Creator Profile Received — {success.privacy_default}
+            </span>
+          </div>
+
+          <h2 className="mt-4 font-display text-2xl font-semibold text-[var(--text-ivory)] sm:text-3xl">
+            Welcome, {fullName}. Your profile is under review.
+          </h2>
+
+          <dl className="mt-6 grid gap-4 rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5 sm:grid-cols-3">
+            <div>
+              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+                Reference ID
+              </dt>
+              <dd className="mt-1 font-display text-lg font-semibold text-[var(--accent-red)] tabular-nums">
+                {success.reference_id}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+                Review Status
+              </dt>
+              <dd className="mt-1 font-display text-sm font-medium text-[var(--text-ivory)]">
+                {success.status}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+                Public Showcase
+              </dt>
+              <dd className="mt-1 text-sm text-[var(--text-muted)]">
+                {success.consent_public_profile
+                  ? "Opted In (After Approval)"
+                  : "Strictly Private"}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
+            Your email, phone number, and rate details remain strictly private to
+            Signal &amp; Ko. admins for internal campaign matching.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/creators" className="sk-btn">
+              Creator Network Overview
+            </Link>
+            <Link href="/" className="sk-btn sk-btn-red">
+              Return Home
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="space-y-8">
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-[6px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
+          className="flex items-start gap-3 rounded-[2px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-red)]" />
           <span>{submitError}</span>
@@ -308,7 +305,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("fullName", fullName)}
             aria-invalid={Boolean(touched.fullName && errors.fullName)}
             aria-describedby="creator-name-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="Your name"
           />
           <p
@@ -341,7 +338,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("email", email)}
             aria-invalid={Boolean(touched.email && errors.email)}
             aria-describedby="creator-email-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="creator@domain.com"
           />
           <p
@@ -366,7 +363,7 @@ export function CreatorRegistrationForm() {
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="+91 ..."
           />
           <p className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-subtle)]" />
@@ -393,7 +390,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("cityCountry", cityCountry)}
             aria-invalid={Boolean(touched.cityCountry && errors.cityCountry)}
             aria-describedby="creator-location-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="e.g. Hyderabad, India"
           />
           <p
@@ -423,7 +420,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("primaryNiche", primaryNiche)}
             aria-invalid={Boolean(touched.primaryNiche && errors.primaryNiche)}
             aria-describedby="creator-niche-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           >
             <option value="">Select primary niche</option>
             {NICHE_OPTIONS.map((niche) => (
@@ -453,7 +450,7 @@ export function CreatorRegistrationForm() {
             type="text"
             value={rateCardRange}
             onChange={(e) => setRateCardRange(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="e.g. ₹25k – ₹60k per reel / integration"
           />
           <p className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-subtle)]" />
@@ -461,7 +458,7 @@ export function CreatorRegistrationForm() {
       </div>
 
       {/* Multi-Platform Creator Handle Picker */}
-      <fieldset className="rounded-[6px] border border-[var(--border-hairline)] bg-[#080808] p-5">
+      <fieldset className="rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <legend className="font-display text-sm font-medium text-[var(--text-ivory)]">
             Social Channels &amp; Handles <span className="text-[var(--accent-red)]">*</span>
@@ -469,7 +466,7 @@ export function CreatorRegistrationForm() {
           <button
             type="button"
             onClick={addPlatformRow}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-[var(--border-strong)] px-3 py-1.5 font-display text-xs font-medium text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] px-3 py-1.5 font-display text-xs font-medium text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
           >
             <Plus className="h-3.5 w-3.5 text-[var(--accent-red)]" />
             <span>Add Platform</span>
@@ -495,7 +492,7 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "platform", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
+                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
                 >
                   {PLATFORM_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -519,7 +516,7 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "handle", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
+                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
                   placeholder="@handle"
                 />
               </div>
@@ -538,7 +535,7 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "followers", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
+                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
                   placeholder="e.g. 45K"
                 />
               </div>
@@ -549,7 +546,7 @@ export function CreatorRegistrationForm() {
                     type="button"
                     onClick={() => removePlatformRow(idx)}
                     aria-label={`Remove platform ${idx + 1}`}
-                    className="inline-flex h-11 w-full items-center justify-center rounded-[4px] border border-[var(--border-hairline)] text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-[2px] border border-[var(--border-hairline)] text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -580,7 +577,7 @@ export function CreatorRegistrationForm() {
             spellCheck={false}
             value={portfolioUrl}
             onChange={(e) => setPortfolioUrl(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
             placeholder="https://..."
           />
         </div>
@@ -597,7 +594,7 @@ export function CreatorRegistrationForm() {
             name="availability"
             value={availability}
             onChange={(e) => setAvailability(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           >
             <option value="Available for Briefs">Available for Briefs</option>
             <option value="Selective / Monthly Slots">Selective / Monthly Slots</option>
@@ -627,7 +624,7 @@ export function CreatorRegistrationForm() {
           onBlur={() => handleBlur("bio", bio)}
           aria-invalid={Boolean(touched.bio && errors.bio)}
           aria-describedby="creator-bio-err"
-          className="mt-2 w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="mt-2 w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           placeholder="What kind of stories do you create, and who is your core audience?"
         />
         <p
@@ -639,9 +636,12 @@ export function CreatorRegistrationForm() {
       </div>
 
       {/* Separate Privacy Consents (Required Private Storage vs Optional Public Showcase) */}
-      <div className="space-y-4 rounded-[6px] border border-[var(--border-hairline)] bg-[#080808] p-5">
+      <div className="space-y-4 rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5">
         <div>
-          <div className="flex items-start gap-3">
+          <label
+            htmlFor="creator-consent-storage"
+            className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-[var(--text-muted)]"
+          >
             <input
               id="creator-consent-storage"
               name="consent_storage"
@@ -657,18 +657,15 @@ export function CreatorRegistrationForm() {
               aria-describedby="creator-consent-err"
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent-red)]"
             />
-            <label
-              htmlFor="creator-consent-storage"
-              className="text-sm leading-relaxed text-[var(--text-muted)]"
-            >
+            <span>
               <strong className="text-[var(--text-ivory)]">
                 Required — Private Storage &amp; Campaign Contact Consent:
               </strong>{" "}
               I consent to Signal &amp; Ko. privately storing my profile and
               contacting me about relevant brand briefs. My phone, email, and
               rates will never be published publicly.
-            </label>
-          </div>
+            </span>
+          </label>
           <p
             id="creator-consent-err"
             className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--status-error)]"
@@ -677,7 +674,10 @@ export function CreatorRegistrationForm() {
           </p>
         </div>
 
-        <div className="flex items-start gap-3 border-t border-[var(--border-hairline)] pt-4">
+        <label
+          htmlFor="creator-consent-public"
+          className="flex min-h-[44px] cursor-pointer items-start gap-3 border-t border-[var(--border-hairline)] pt-4 text-sm leading-relaxed text-[var(--text-muted)]"
+        >
           <input
             id="creator-consent-public"
             name="consent_public_profile"
@@ -686,18 +686,15 @@ export function CreatorRegistrationForm() {
             onChange={(e) => setConsentPublicProfile(e.target.checked)}
             className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent-red)]"
           />
-          <label
-            htmlFor="creator-consent-public"
-            className="text-sm leading-relaxed text-[var(--text-muted)]"
-          >
+          <span>
             <strong className="text-[var(--text-ivory)]">
               Optional — Public Showcase Permission (Off by Default):
             </strong>{" "}
             Once approved, Signal &amp; Ko. may showcase my creator name, niche,
             city, bio, and public handles on the Creators page (email, phone, and
             rates always remain hidden).
-          </label>
-        </div>
+          </span>
+        </label>
       </div>
 
       <button
@@ -706,9 +703,14 @@ export function CreatorRegistrationForm() {
         aria-busy={isSubmitting}
         className="sk-btn sk-btn-red disabled:opacity-60"
       >
-        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
         <span>{isSubmitting ? "Submitting Profile..." : "Join Our Creator Network"}</span>
+        <span className="sk-icon-morph" aria-hidden="true">
+          <ArrowUpRight className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`} />
+          <Loader2 className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`} />
+        </span>
       </button>
-    </form>
+        </form>
+      )}
+    </div>
   );
 }

@@ -17,13 +17,13 @@ export default async function AdminPage() {
   return (
     <div className="bg-[#080808] text-[var(--text-ivory)]">
       <PageHeader
-        eyebrow="Internal Operations"
-        title="Agency Admin CRM."
+        eyebrow="Internal operations"
+        title="Agency Admin CRM"
         description="Manage brand campaign inquiries, review private creator profiles, and curate campaign shortlists."
       />
 
       <section className="py-[clamp(40px,6vw,80px)]">
-        <div className="mx-auto max-w-[var(--container-max)] px-[clamp(18px,4vw,48px)]">
+        <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
           <AdminDashboard initialAuthorized={authorized} />
         </div>
       </section>

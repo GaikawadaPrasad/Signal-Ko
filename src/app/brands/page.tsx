@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "For Brands",
@@ -53,23 +54,27 @@ export default function BrandsPage() {
       </PageHeader>
 
       <section className="py-[clamp(56px,9vw,112px)]">
-        <div className="mx-auto max-w-[var(--container-max)] px-[clamp(18px,4vw,48px)]">
-          <h2 className="mb-[clamp(24px,4vw,40px)] font-display text-[clamp(30px,4.4vw,56px)] font-bold leading-[1.03]">
+        <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <h2 className="mb-[clamp(24px,3vw,36px)] font-display text-[clamp(30px,4.4vw,56px)] font-semibold leading-[1.03]">
             How it works
           </h2>
-          <div className="grid grid-cols-1 gap-8 border-t border-[rgba(244,240,232,0.14)] pt-8 min-[801px]:grid-cols-5">
-            {STEPS.map((s) => (
-              <div key={s.num}>
-                <span className="mb-3 block font-display text-xs font-bold text-[#EF4053] tabular-nums">
-                  {s.num}
+          <div className="sk-timeline-track mb-5 hidden min-[801px]:block" aria-hidden="true">
+            <div className="sk-timeline-fill" />
+          </div>
+          <div className="sk-steps-grid grid grid-cols-1 gap-8 pt-2 min-[801px]:grid-cols-5">
+            {STEPS.map((s, idx) => (
+              <ScrollReveal key={s.num} variant="left" delayMs={idx * 55} className="sk-step-col">
+                <span className="sk-step-num mb-3 inline-flex items-center gap-2 font-display text-xs font-medium text-[#EF4053] tabular-nums">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EF4053]" aria-hidden="true" />
+                  <span>{s.num}</span>
                 </span>
-                <h3 className="mb-2 font-display text-[clamp(20px,2vw,24px)] font-bold">
+                <h3 className="mb-2 font-display text-[clamp(20px,2vw,24px)] font-medium">
                   {s.title}
                 </h3>
-                <p className="m-0 text-sm leading-relaxed text-[rgba(244,240,232,0.76)]">
+                <p className="m-0 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {s.desc}
                 </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

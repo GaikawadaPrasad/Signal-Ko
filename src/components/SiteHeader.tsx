@@ -10,10 +10,14 @@ export function SiteHeader() {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = useRef<number | null>(null);
 
   const openMenu = () => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
+    setDragX(0);
     dialog.showModal();
     setMenuOpen(true);
   };
@@ -21,8 +25,41 @@ export function SiteHeader() {
   const closeMenu = () => {
     const dialog = dialogRef.current;
     if (!dialog || !dialog.open) return;
+    setDragX(0);
+    setIsDragging(false);
     dialog.close();
     setMenuOpen(false);
+  };
+
+  const handleDrawerPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+    if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
+    dragStartRef.current = e.clientX;
+    setIsDragging(true);
+  };
+
+  const handleDrawerPointerMove = (e: React.PointerEvent<HTMLDialogElement>) => {
+    if (!isDragging || dragStartRef.current === null) return;
+    const dx = e.clientX - dragStartRef.current;
+    if (dx < 0) {
+      // Apple-style logarithmic rubber-band resistance past the left open edge
+      const resistance =
+        -(1 - 1 / ((Math.abs(dx) * 0.55) / 320 + 1)) * 64;
+      setDragX(resistance);
+    } else {
+      setDragX(dx);
+    }
+  };
+
+  const handleDrawerPointerEnd = () => {
+    if (!isDragging) return;
+    const finalDx = dragX;
+    dragStartRef.current = null;
+    setIsDragging(false);
+    if (finalDx > 88) {
+      closeMenu();
+    } else {
+      setDragX(0);
+    }
   };
 
   useEffect(() => {
@@ -40,7 +77,8 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[rgba(244,240,232,0.12)] bg-[#080808]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[var(--container-max)] items-center gap-[18px] px-[clamp(18px,4vw,48px)]">
+        <div className="sk-scroll-progress" aria-hidden="true" />
+        <div className="mx-auto flex h-[72px] max-w-[var(--container-max)] items-center gap-[18px] px-[var(--container-pad)]">
           {/* Left: Signal & Ko. Wordmark */}
           <Link
             href="/"
@@ -77,10 +115,10 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`inline-block border-b-2 px-[2px] py-[8px] no-underline transition-colors duration-150 ${
+                      className={`sk-nav-link ${
                         isCurrent
-                          ? "border-[#EF4053] text-[#F4F0E8]"
-                          : "border-transparent text-[rgba(244,240,232,0.74)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
+                          ? "text-[#F4F0E8]"
+                          : "text-[var(--text-secondary)] hover:text-[#F4F0E8]"
                       }`}
                     >
                       {item.label}
@@ -98,38 +136,58 @@ export function SiteHeader() {
               className="sk-btn sk-btn-red !min-h-[40px] !px-[16px] !text-[13px]"
             >
               For Brands
-              <span className="sk-ix" aria-hidden="true">
-                ↗
-              </span>
             </Link>
             <Link
               href="/join-as-creator"
               className="sk-btn !min-h-[40px] !px-[16px] !text-[13px]"
             >
               Join as a Creator
-              <span className="sk-ix" aria-hidden="true">
-                ↗
-              </span>
             </Link>
           </div>
 
-          {/* Mobile Menu Trigger */}
+          {/* Mobile Menu Trigger — blur-crossfading Menu <-> X icon */}
           <button
             type="button"
-            onClick={openMenu}
+            onClick={() => (menuOpen ? closeMenu() : openMenu())}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
-            aria-label="Open navigation menu"
-            className="ml-auto flex h-[44px] w-[46px] flex-col items-center justify-center gap-[5px] rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-transparent transition-colors duration-150 hover:border-[#EF4053] min-[1101px]:hidden"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="ml-auto flex h-[44px] w-[46px] items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-transparent text-[#F4F0E8] transition-colors duration-150 hover:border-[#EF4053] min-[1101px]:hidden"
           >
-            <span className="block h-[2px] w-[20px] bg-[#F4F0E8]" />
-            <span className="block h-[2px] w-[20px] bg-[#F4F0E8]" />
-            <span className="block h-[2px] w-[20px] bg-[#F4F0E8]" />
+            <span className="sk-icon-morph" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="square"
+                className={`sk-icon-layer ${!menuOpen ? "is-active" : ""}`}
+              >
+                <line x1="2" y1="5" x2="18" y2="5" />
+                <line x1="2" y1="10" x2="18" y2="10" />
+                <line x1="2" y1="15" x2="18" y2="15" />
+              </svg>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="square"
+                className={`sk-icon-layer ${menuOpen ? "is-active" : ""}`}
+              >
+                <line x1="4" y1="4" x2="16" y2="16" />
+                <line x1="16" y1="4" x2="4" y2="16" />
+              </svg>
+            </span>
           </button>
         </div>
       </header>
 
-      {/* Native <dialog> Mobile Drawer */}
+      {/* Native <dialog> Mobile Drawer with rubber-band edge resistance */}
       <dialog
         ref={dialogRef}
         id="mobile-navigation-drawer"
@@ -137,7 +195,19 @@ export function SiteHeader() {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeMenu();
         }}
-        className="mobile-nav-dialog m-0 ml-auto h-[100svh] max-h-none w-full max-w-[360px] border-l border-[rgba(244,240,232,0.14)] bg-[#080808] p-0 text-[#F4F0E8]"
+        onPointerDown={handleDrawerPointerDown}
+        onPointerMove={handleDrawerPointerMove}
+        onPointerUp={handleDrawerPointerEnd}
+        onPointerCancel={handleDrawerPointerEnd}
+        style={
+          dragX !== 0
+            ? {
+                transform: `translateX(${dragX}px)`,
+                transition: isDragging ? "none" : "transform 280ms var(--ease-out)",
+              }
+            : undefined
+        }
+        className="mobile-nav-dialog sk-drawer-surface m-0 ml-auto h-[100svh] max-h-none w-full max-w-[360px] border-l border-[rgba(244,240,232,0.14)] bg-[#080808] p-0 text-[#F4F0E8]"
       >
         <div className="flex h-full flex-col justify-between p-6">
           <div>
@@ -173,12 +243,12 @@ export function SiteHeader() {
                         className={`flex min-h-[52px] items-center justify-between py-3 font-display text-[18px] font-medium no-underline transition-colors ${
                           isCurrent
                             ? "text-[#EF4053]"
-                            : "text-[rgba(244,240,232,0.85)] hover:text-[#EF4053]"
+                            : "text-[var(--text-secondary)] hover:text-[#EF4053]"
                         }`}
                       >
                         <span>{item.label}</span>
                         {isCurrent && (
-                          <span className="text-xs text-[rgba(244,240,232,0.55)]">
+                          <span className="text-xs text-[var(--text-muted)]">
                             Current
                           </span>
                         )}
@@ -197,9 +267,6 @@ export function SiteHeader() {
               className="sk-btn sk-btn-red !w-full !min-h-[50px]"
             >
               For Brands
-              <span className="sk-ix" aria-hidden="true">
-                ↗
-              </span>
             </Link>
             <Link
               href="/join-as-creator"
@@ -207,9 +274,6 @@ export function SiteHeader() {
               className="sk-btn !w-full !min-h-[50px]"
             >
               Join as a Creator
-              <span className="sk-ix" aria-hidden="true">
-                ↗
-              </span>
             </Link>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 export function ContactForm() {
@@ -50,53 +50,56 @@ export function ContactForm() {
     }
   };
 
-  if (refId) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-8"
-      >
-        <div className="flex items-center gap-2.5 text-[var(--status-success)]">
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-            Message Received
-          </span>
-        </div>
-        <h2 className="mt-3 font-display text-2xl font-bold text-[var(--text-ivory)]">
-          Thanks for reaching out, {name}.
-        </h2>
-        <p className="mt-2 text-sm text-[var(--text-muted)]">
-          Reference ID:{" "}
-          <strong className="font-display text-[var(--accent-red)] tabular-nums">
-            {refId}
-          </strong>
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setRefId("");
-            setSubject("");
-            setMessage("");
-          }}
-          className="mt-6 inline-flex min-h-[44px] items-center rounded-[4px] border border-[var(--border-strong)] px-4 py-2 font-display text-sm text-[var(--text-ivory)]"
-        >
-          Send Another Message
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="space-y-6 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-8"
-    >
+    <div className="sk-card-shell p-6 sm:p-8">
+      {refId ? (
+        <div role="status" aria-live="polite" className="sk-grow-reveal">
+          <div className="inline-flex items-center gap-2.5 rounded-[2px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3 py-1.5 text-[var(--status-success)] sk-confirm-pulse">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="sk-check-draw h-4 w-4 shrink-0"
+            >
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
+              Message Received
+            </span>
+          </div>
+          <h2 className="mt-4 font-display text-2xl font-semibold text-[var(--text-ivory)]">
+            Thanks for reaching out, {name}.
+          </h2>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
+            Reference ID:{" "}
+            <strong className="font-display text-[var(--accent-red)] tabular-nums">
+              {refId}
+            </strong>
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setRefId("");
+              setSubject("");
+              setMessage("");
+            }}
+            className="sk-btn mt-6"
+          >
+            Send Another Message
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-[6px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
+          className="flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-red)]" />
           <span>{submitError}</span>
@@ -123,7 +126,7 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby="contact-name-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           />
           <p id="contact-name-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
             {errors.name || ""}
@@ -150,7 +153,7 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.email)}
             aria-describedby="contact-email-err"
-            className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           />
           <p id="contact-email-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
             {errors.email || ""}
@@ -176,7 +179,7 @@ export function ContactForm() {
           }}
           aria-invalid={Boolean(errors.subject)}
           aria-describedby="contact-subject-err"
-          className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
           placeholder="Press, partnership, or general question"
         />
         <p id="contact-subject-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
@@ -202,22 +205,27 @@ export function ContactForm() {
           }}
           aria-invalid={Boolean(errors.message)}
           aria-describedby="contact-message-err"
-          className="mt-2 w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="mt-2 w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
         />
         <p id="contact-message-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
           {errors.message || ""}
         </p>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
-        className="sk-btn sk-btn-red disabled:opacity-60"
-      >
-        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-        <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-      </button>
-    </form>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+            className="sk-btn sk-btn-red disabled:opacity-60"
+          >
+            <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+            <span className="sk-icon-morph" aria-hidden="true">
+              <ArrowUpRight className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`} />
+              <Loader2 className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`} />
+            </span>
+          </button>
+        </form>
+      )}
+    </div>
   );
 }

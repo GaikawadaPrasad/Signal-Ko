@@ -1,13 +1,15 @@
 "use client";
 
 import {
+  Check,
   CheckCircle2,
   Clock,
   Eye,
   Lock,
   LogOut,
+  Plus,
   Search,
-  Sparkles,
+  SlidersHorizontal,
   Users,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -79,6 +81,16 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [activeInquiryForShortlist, setActiveInquiryForShortlist] = useState("");
+  const [recentSavedId, setRecentSavedId] = useState<string | null>(null);
+  const [saveFeedback, setSaveFeedback] = useState("");
+
+  const pulseSaved = useCallback((id: string, message: string) => {
+    setRecentSavedId(id);
+    setSaveFeedback(message);
+    window.setTimeout(() => {
+      setRecentSavedId((cur) => (cur === id ? null : cur));
+    }, 1200);
+  }, []);
 
   const fetchOverview = useCallback(async () => {
     setLoading(true);
@@ -131,33 +143,73 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   };
 
   const handleInquiryStatus = async (id: string, status: BrandLeadStatus) => {
+    const prevStatus = inquiries.find((item) => item.id === id)?.status;
+    setInquiries((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status } : item))
+    );
     const res = await fetch(`/api/admin/inquiries/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
+      pulseSaved(id, `Updated inquiry status to ${status}.`);
+    } else if (prevStatus) {
       setInquiries((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, status } : item))
+        prev.map((item) => (item.id === id ? { ...item, status: prevStatus } : item))
       );
+      setSaveFeedback("Could not save inquiry status.");
     }
   };
 
   const handleCreatorStatus = async (id: string, status: CreatorStatus) => {
+    const prevStatus = creators.find((item) => item.id === id)?.status;
+    setCreators((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status } : item))
+    );
     const res = await fetch(`/api/admin/creators/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
+      pulseSaved(id, `Updated creator status to ${status}.`);
+    } else if (prevStatus) {
       setCreators((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, status } : item))
+        prev.map((item) => (item.id === id ? { ...item, status: prevStatus } : item))
       );
+      setSaveFeedback("Could not save creator status.");
     }
   };
 
   const handleToggleShortlist = async (creatorId: string) => {
     if (!activeInquiryForShortlist) return;
+    const exists = shortlists.some(
+      (s) => s.inquiry_id === activeInquiryForShortlist && s.creator_id === creatorId
+    );
+    const previousShortlists = shortlists;
+    if (exists) {
+      setShortlists((prev) =>
+        prev.filter(
+          (s) =>
+            !(
+              s.inquiry_id === activeInquiryForShortlist &&
+              s.creator_id === creatorId
+            )
+        )
+      );
+    } else {
+      setShortlists((prev) => [
+        ...prev,
+        {
+          id: `optimistic-${creatorId}`,
+          inquiry_id: activeInquiryForShortlist,
+          creator_id: creatorId,
+          notes: "",
+          created_at: new Date().toISOString(),
+        },
+      ]);
+    }
     const res = await fetch("/api/admin/shortlist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -167,7 +219,14 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
       }),
     });
     if (res.ok) {
+      pulseSaved(
+        creatorId,
+        exists ? "Removed creator from shortlist." : "Added creator to shortlist."
+      );
       fetchOverview();
+    } else {
+      setShortlists(previousShortlists);
+      setSaveFeedback("Could not update shortlist.");
     }
   };
 
@@ -201,7 +260,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
 
   if (!authorized) {
     return (
-      <div className="mx-auto max-w-md rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-7 sm:p-9">
+      <div className="mx-auto max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-7 sm:p-9">
         <div className="flex items-center gap-2 text-[var(--accent-red)]">
           <Lock className="h-5 w-5" aria-hidden="true" />
           <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
@@ -231,7 +290,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               required
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
-              className="mt-2 min-h-[48px] w-full rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+              className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
               placeholder="Enter admin passcode"
             />
           </div>
@@ -242,15 +301,9 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             </p>
           )}
 
-          <p className="text-xs text-[var(--text-subtle)]">
-            Local dev default passcode: <code>signal-admin-dev</code> (configure{" "}
-            <code>ADMIN_ACCESS_PASSCODE</code> in <code>.env.local</code> for
-            production).
-          </p>
-
           <button
             type="submit"
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[4px] bg-[var(--accent-red)] px-5 py-3 font-display text-sm font-semibold text-white hover:bg-[var(--accent-red-hover)]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-[var(--accent-red)] px-5 py-3 font-display text-sm font-semibold text-white hover:bg-[var(--accent-red-hover)]"
           >
             Unlock Admin Workspace
           </button>
@@ -262,12 +315,12 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   return (
     <div className="space-y-8">
       {/* Top Status & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-6 py-4">
         <div className="flex flex-wrap items-center gap-3 text-xs">
           <span className="font-display font-semibold uppercase tracking-[0.12em] text-[var(--accent-red)]">
             Storage Mode:
           </span>
-          <span className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[var(--text-ivory)]">
+          <span className="rounded-[2px] border border-[var(--border-strong)] px-3 py-1 text-[var(--text-ivory)]">
             {storageMode === "supabase"
               ? "Supabase PostgreSQL Connected"
               : "Local Dev JSON Store (Configure .env.local for Supabase)"}
@@ -277,7 +330,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-[var(--border-strong)] px-3.5 py-1.5 font-display text-xs font-medium text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] px-3.5 py-1.5 font-display text-xs font-medium text-[var(--text-ivory)] transition-colors duration-100 hover:border-[var(--accent-red)] active:scale-[0.96]"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Sign Out</span>
@@ -286,7 +339,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
 
       {/* KPI Summary Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Brand Inquiries
           </p>
@@ -294,7 +347,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             {inquiries.length}
           </p>
         </div>
-        <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Private Creator Profiles
           </p>
@@ -302,7 +355,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             {creators.length}
           </p>
         </div>
-        <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Shortlist Pairings
           </p>
@@ -310,7 +363,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             {shortlists.length}
           </p>
         </div>
-        <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
+        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Contact Messages
           </p>
@@ -331,7 +384,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               setActiveTab("inquiries");
               setStatusFilter("ALL");
             }}
-            className={`min-h-[44px] rounded-[4px] px-4 py-2 font-display text-sm font-medium transition-colors ${
+            className={`min-h-[44px] rounded-[2px] px-4 py-2 font-display text-sm font-medium transition-colors ${
               activeTab === "inquiries"
                 ? "bg-[var(--accent-red)] text-white"
                 : "border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-ivory)]"
@@ -347,7 +400,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               setActiveTab("creators");
               setStatusFilter("ALL");
             }}
-            className={`min-h-[44px] rounded-[4px] px-4 py-2 font-display text-sm font-medium transition-colors ${
+            className={`min-h-[44px] rounded-[2px] px-4 py-2 font-display text-sm font-medium transition-colors ${
               activeTab === "creators"
                 ? "bg-[var(--accent-red)] text-white"
                 : "border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-ivory)]"
@@ -360,7 +413,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             role="tab"
             aria-selected={activeTab === "messages"}
             onClick={() => setActiveTab("messages")}
-            className={`min-h-[44px] rounded-[4px] px-4 py-2 font-display text-sm font-medium transition-colors ${
+            className={`min-h-[44px] rounded-[2px] px-4 py-2 font-display text-sm font-medium transition-colors ${
               activeTab === "messages"
                 ? "bg-[var(--accent-red)] text-white"
                 : "border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-ivory)]"
@@ -383,7 +436,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name, ref ID, niche..."
-                className="min-h-[44px] rounded-[4px] border border-[var(--border-strong)] bg-[#080808] pl-9 pr-3 text-sm text-[var(--text-ivory)]"
+                className="min-h-[44px] rounded-[2px] border border-[var(--border-strong)] bg-[#080808] pl-9 pr-3 text-sm text-[var(--text-ivory)]"
               />
             </div>
 
@@ -391,7 +444,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="min-h-[44px] rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-3 text-sm text-[var(--text-ivory)]"
+              className="min-h-[44px] rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3 text-sm text-[var(--text-ivory)]"
             >
               <option value="ALL">All Statuses</option>
               {(activeTab === "inquiries" ? BRAND_STATUSES : CREATOR_STATUSES).map(
@@ -406,7 +459,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
         )}
       </div>
 
-      {/* Live region announcing filtered count */}
+      {/* Live region announcing filtered count and optimistic save state */}
       <p aria-live="polite" className="text-xs text-[var(--text-subtle)]">
         {loading
           ? "Refreshing workspace..."
@@ -415,13 +468,14 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             : activeTab === "creators"
               ? `Showing ${filteredCreators.length} of ${creators.length} creator profiles.`
               : `Showing ${messages.length} contact messages.`}
+        {saveFeedback ? ` · ${saveFeedback}` : ""}
       </p>
 
       {/* TAB 1: BRAND INQUIRIES */}
       {activeTab === "inquiries" && (
         <div className="space-y-4">
           {filteredInquiries.length === 0 ? (
-            <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
+            <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
               No brand inquiries yet. Submissions from{" "}
               <code>/start-a-campaign</code> appear here immediately with their
               Reference ID.
@@ -434,7 +488,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               return (
                 <article
                   key={inq.id}
-                  className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
+                  className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
@@ -472,7 +526,9 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                             e.target.value as BrandLeadStatus
                           )
                         }
-                        className="min-h-[42px] rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs font-medium text-[var(--text-ivory)]"
+                        className={`min-h-[44px] rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs font-medium text-[var(--text-ivory)] ${
+                          recentSavedId === inq.id ? "sk-save-pulse border-[var(--status-success)]" : ""
+                        }`}
                       >
                         {BRAND_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -492,7 +548,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                       {inq.platforms.map((p) => (
                         <span
                           key={p}
-                          className="rounded-[4px] border border-[var(--border-hairline)] bg-[#080808] px-2.5 py-0.5 text-xs text-[var(--text-muted)]"
+                          className="rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] px-2.5 py-0.5 text-xs text-[var(--text-muted)]"
                         >
                           {p}
                         </span>
@@ -510,8 +566,8 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
       {activeTab === "creators" && (
         <div className="space-y-5">
           {inquiries.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 text-sm">
-              <Sparkles className="h-4 w-4 text-[var(--accent-red)]" />
+            <div className="flex flex-wrap items-center gap-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 text-sm">
+              <SlidersHorizontal className="h-4 w-4 text-[var(--accent-red)]" aria-hidden="true" />
               <label htmlFor="shortlist-target" className="text-[var(--text-muted)]">
                 Shortlisting for Campaign:
               </label>
@@ -519,7 +575,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                 id="shortlist-target"
                 value={activeInquiryForShortlist}
                 onChange={(e) => setActiveInquiryForShortlist(e.target.value)}
-                className="min-h-[40px] rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs text-[var(--text-ivory)]"
+                className="min-h-[44px] rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs text-[var(--text-ivory)]"
               >
                 {inquiries.map((inq) => (
                   <option key={inq.id} value={inq.id}>
@@ -531,7 +587,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
           )}
 
           {filteredCreators.length === 0 ? (
-            <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
+            <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
               No creator applications yet. Submissions from{" "}
               <code>/join-as-creator</code> appear here privately.
             </div>
@@ -546,7 +602,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               return (
                 <article
                   key={creator.id}
-                  className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
+                  className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
@@ -555,7 +611,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                           {creator.reference_id}
                         </span>
                         <StatusPill status={creator.status} />
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--text-subtle)]">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--text-subtle)]">
                           {creator.consent_public_profile ? (
                             <>
                               <Eye className="h-3 w-3 text-[#5ed492]" />
@@ -587,15 +643,17 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                         <button
                           type="button"
                           onClick={() => handleToggleShortlist(creator.id)}
-                          className={`min-h-[42px] rounded-[4px] px-3.5 py-2 font-display text-xs font-semibold transition-colors ${
+                          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[2px] px-3.5 py-2 font-display text-xs font-semibold transition-colors duration-100 active:scale-[0.96] ${
                             isShortlistedForActive
                               ? "bg-[var(--accent-red)] text-white"
                               : "border border-[var(--border-strong)] text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
-                          }`}
+                          } ${recentSavedId === creator.id ? "sk-save-pulse" : ""}`}
                         >
-                          {isShortlistedForActive
-                            ? "Shortlisted ✓"
-                            : "+ Shortlist"}
+                          <span className="sk-icon-morph" aria-hidden="true">
+                            <Plus className={`sk-icon-layer h-3.5 w-3.5 ${!isShortlistedForActive ? "is-active" : ""}`} />
+                            <Check className={`sk-icon-layer h-3.5 w-3.5 ${isShortlistedForActive ? "is-active" : ""}`} />
+                          </span>
+                          <span>{isShortlistedForActive ? "Shortlisted" : "Shortlist"}</span>
                         </button>
                       )}
 
@@ -608,7 +666,9 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                             e.target.value as CreatorStatus
                           )
                         }
-                        className="min-h-[42px] rounded-[4px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs font-medium text-[var(--text-ivory)]"
+                        className={`min-h-[44px] rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3 text-xs font-medium text-[var(--text-ivory)] ${
+                          recentSavedId === creator.id ? "sk-save-pulse border-[var(--status-success)]" : ""
+                        }`}
                       >
                         {CREATOR_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -627,7 +687,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
                     {creator.platforms.map((p, idx) => (
                       <span
                         key={idx}
-                        className="rounded-[4px] border border-[var(--border-hairline)] bg-[#080808] px-2.5 py-1 text-xs text-[var(--text-ivory)]"
+                        className="rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] px-2.5 py-1 text-xs text-[var(--text-ivory)]"
                       >
                         {p.platform}: {p.handle}{" "}
                         {p.followers ? `(${p.followers})` : ""}
@@ -645,14 +705,14 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
       {activeTab === "messages" && (
         <div className="space-y-4">
           {messages.length === 0 ? (
-            <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
+            <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-muted)]">
               No general contact messages yet.
             </div>
           ) : (
             messages.map((msg) => (
               <article
                 key={msg.id}
-                className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
+                className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-xs font-bold text-[var(--accent-red)] tabular-nums">

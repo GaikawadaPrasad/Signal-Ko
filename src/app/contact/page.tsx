@@ -17,31 +17,31 @@ export default function ContactPage() {
       <PageHeader title="Say hello." />
 
       <section className="py-[clamp(40px,6vw,90px)]">
-        <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-[clamp(24px,5vw,80px)] px-[clamp(18px,4vw,48px)] min-[801px]:grid-cols-[1fr_1.3fr]">
+        <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-[clamp(24px,5vw,80px)] px-[var(--container-pad)] min-[801px]:grid-cols-[1fr_1.3fr]">
           <div className="space-y-6">
             <div>
-              <p className="font-display text-sm font-bold text-[#F4F0E8]">
+              <p className="font-display text-sm font-semibold text-[#F4F0E8]">
                 Email
               </p>
-              <span className="mt-1.5 inline-block rounded-full bg-[#D92B3F] px-[10px] py-[3px] font-display text-[11px] font-bold text-white">
+              <span className="mt-1.5 inline-block rounded-[2px] bg-[#D92B3F] px-[10px] py-[3px] font-display text-[11px] font-semibold text-white">
                 hello@ address to be supplied
               </span>
             </div>
 
             <div>
-              <p className="font-display text-sm font-bold text-[#F4F0E8]">
+              <p className="font-display text-sm font-semibold text-[#F4F0E8]">
                 WhatsApp
               </p>
-              <span className="mt-1.5 inline-block rounded-full bg-[#D92B3F] px-[10px] py-[3px] font-display text-[11px] font-bold text-white">
+              <span className="mt-1.5 inline-block rounded-[2px] bg-[#D92B3F] px-[10px] py-[3px] font-display text-[11px] font-semibold text-white">
                 number to be supplied
               </span>
             </div>
 
             <div>
-              <p className="font-display text-sm font-bold text-[#F4F0E8]">
+              <p className="font-display text-sm font-semibold text-[#F4F0E8]">
                 Official channels
               </p>
-              <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[rgba(244,240,232,0.85)]">
+              <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
                 {OFFICIAL_SOCIALS.map((social, idx) => (
                   <span key={social.label} className="inline-flex items-center gap-3">
                     {idx > 0 && <span aria-hidden="true">·</span>}
@@ -60,19 +60,19 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-3 border-t border-[rgba(244,240,232,0.14)] pt-6">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#EF4053]">
+              <p className="font-display text-xs font-medium text-[#EF4053]">
                 Direct pathways
               </p>
               <Link
                 href="/start-a-campaign"
-                className="flex min-h-[44px] items-center justify-between rounded-[10px] border border-[rgba(244,240,232,0.14)] bg-[#121212] px-4 py-2.5 text-sm font-medium text-[#F4F0E8] no-underline transition-colors hover:border-[#EF4053]"
+                className="flex min-h-[44px] items-center justify-between rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#121212] px-4 py-2.5 text-sm font-medium text-[#F4F0E8] no-underline transition-colors hover:border-[#EF4053]"
               >
                 <span>Start a Brand Campaign</span>
                 <ArrowUpRight className="h-4 w-4 text-[#EF4053]" aria-hidden="true" />
               </Link>
               <Link
                 href="/join-as-creator"
-                className="flex min-h-[44px] items-center justify-between rounded-[10px] border border-[rgba(244,240,232,0.14)] bg-[#121212] px-4 py-2.5 text-sm font-medium text-[#F4F0E8] no-underline transition-colors hover:border-[#EF4053]"
+                className="flex min-h-[44px] items-center justify-between rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#121212] px-4 py-2.5 text-sm font-medium text-[#F4F0E8] no-underline transition-colors hover:border-[#EF4053]"
               >
                 <span>Join Our Creator Network</span>
                 <ArrowUpRight className="h-4 w-4 text-[#EF4053]" aria-hidden="true" />

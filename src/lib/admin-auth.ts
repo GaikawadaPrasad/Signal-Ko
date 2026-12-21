@@ -11,3 +11,4 @@ export async function isAdminAuthorized(): Promise<boolean> {
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   return Boolean(token && token === getExpectedAdminPasscode());
 }
+ 

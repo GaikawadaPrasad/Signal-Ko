@@ -7,9 +7,9 @@
   --bg-raised: #1a1a1d;
 
   --text-ivory: #f4f0e8;
-  --text-secondary: rgba(244, 240, 232, 0.8);
-  --text-muted: #b9b5ab;
-  --text-subtle: rgba(244, 240, 232, 0.6);
+  --text-secondary: rgba(244, 240, 232, 0.78);
+  --text-muted: rgba(244, 240, 232, 0.58);
+  --text-subtle: var(--text-muted);
 
   --accent-red: #ef4053;
   --accent-red-fill: #d92b3f;
@@ -24,6 +24,8 @@
   --border-hairline: rgba(244, 240, 232, 0.14);
   --border-strong: rgba(244, 240, 232, 0.28);
 
-  --container-max: 1240px;
+  --container-max: min(1540px, 94vw);
+  --container-pad: clamp(16px, 2.5vw, 32px);
+  --radius-ui: 2px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

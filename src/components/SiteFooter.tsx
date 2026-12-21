@@ -4,26 +4,26 @@ import { OFFICIAL_SOCIALS } from "@/lib/data";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[rgba(244,240,232,0.14)] bg-[#080808] pb-[32px] pt-[64px] text-[#F4F0E8]">
-      <div className="mx-auto max-w-[var(--container-max)] px-[clamp(18px,4vw,48px)]">
+      <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
         <div className="grid gap-[32px] md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#F4F0E8]">
+            <p className="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#F4F0E8]">
               SIGNAL <span className="text-[#EF4053]">&amp;</span> KO.
             </p>
-            <p className="mt-2 max-w-[34ch] text-sm text-[rgba(244,240,232,0.75)]">
+            <p className="mt-2 max-w-[34ch] text-sm text-[var(--text-secondary)]">
               Make your brand impossible to ignore.
             </p>
           </div>
 
           <div>
-            <h4 className="mb-3 font-display text-[14px] font-bold text-[#EF4053]">
+            <h4 className="mb-3 font-display text-[14px] font-semibold text-[#EF4053]">
               Explore
             </h4>
-            <ul className="m-0 grid list-none gap-2 p-0 text-sm">
+            <ul className="m-0 grid list-none gap-0.5 p-0 text-sm">
               <li>
                 <Link
                   href="/about"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   About
                 </Link>
@@ -31,7 +31,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Services
                 </Link>
@@ -39,7 +39,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/creators"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Creators
                 </Link>
@@ -47,7 +47,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/work"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Our Work
                 </Link>
@@ -55,7 +55,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Contact
                 </Link>
@@ -64,14 +64,14 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="mb-3 font-display text-[14px] font-bold text-[#EF4053]">
+            <h4 className="mb-3 font-display text-[14px] font-semibold text-[#EF4053]">
               Connect
             </h4>
-            <ul className="m-0 grid list-none gap-2 p-0 text-sm">
+            <ul className="m-0 grid list-none gap-0.5 p-0 text-sm">
               <li>
                 <Link
                   href="/brands"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   For Brands
                 </Link>
@@ -79,7 +79,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/join-as-creator"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Join as a Creator
                 </Link>
@@ -91,7 +91,7 @@ export function SiteFooter() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                    className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                   >
                     {social.label}
                   </a>
@@ -100,7 +100,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/admin"
-                  className="text-[rgba(244,240,232,0.65)] no-underline hover:text-[#EF4053] hover:underline"
+                  className="sk-footer-link text-[var(--text-muted)] hover:text-[#EF4053] hover:underline"
                 >
                   Agency Admin
                 </Link>
@@ -109,14 +109,14 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="mb-3 font-display text-[14px] font-bold text-[#EF4053]">
+            <h4 className="mb-3 font-display text-[14px] font-semibold text-[#EF4053]">
               Legal
             </h4>
-            <ul className="m-0 grid list-none gap-2 p-0 text-sm">
+            <ul className="m-0 grid list-none gap-0.5 p-0 text-sm">
               <li>
                 <Link
                   href="/privacy"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Privacy Policy
                 </Link>
@@ -124,7 +124,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-[rgba(244,240,232,0.85)] no-underline hover:text-white hover:underline"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-white hover:underline"
                 >
                   Terms
                 </Link>
@@ -133,9 +133,20 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-[40px] text-[14px] text-[rgba(244,240,232,0.6)]">
-          © {new Date().getFullYear()} Signal &amp; Ko. All rights reserved.
-        </p>
+        <div className="mt-[40px] flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(244,240,232,0.1)] pt-6">
+          <p className="m-0 text-[14px] text-[var(--text-muted)]">
+            © {new Date().getFullYear()} Signal &amp; Ko. All rights reserved.
+          </p>
+          <a
+            href="#main-content"
+            className="inline-flex min-h-[44px] items-center gap-2 font-display text-xs font-medium text-[var(--text-muted)] no-underline transition-colors duration-150 hover:text-[#F4F0E8]"
+          >
+            <span>Back to top</span>
+            <span aria-hidden="true" className="text-[#EF4053]">
+              ↑
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
