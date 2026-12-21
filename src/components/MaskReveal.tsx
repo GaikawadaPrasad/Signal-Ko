@@ -21,17 +21,25 @@ export function MaskReveal({ children, className = "" }: MaskRevealProps) {
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight * 0.88) {
+    if (rect.top < window.innerHeight * 0.96) {
       setVisible(true);
+      return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          setVisible(entry.isIntersecting);
+          if (
+            entry.isIntersecting ||
+            entry.boundingClientRect.top < window.innerHeight * 0.96
+          ) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.01 }
     );
 
     observer.observe(el);

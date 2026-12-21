@@ -6,7 +6,7 @@ export function FounderJourneySection() {
     <section
       id="founder"
       aria-labelledby="founder-heading"
-      className="border-t border-[rgba(244,240,232,0.12)] bg-[#080808] py-[clamp(64px,9vw,120px)]"
+      className="border-t border-[rgba(244,240,232,0.12)] bg-[#080808] py-[clamp(48px,6vw,72px)]"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
         {/* Editorial Masthead */}
@@ -179,7 +179,7 @@ export function FounderJourneySection() {
         </div>
 
         {/* Closing Statement + Handwritten Signature */}
-        <div className="mt-[clamp(40px,6vw,68px)] border-t border-[rgba(244,240,232,0.12)] pt-[clamp(28px,4vw,44px)]">
+        <div className="mt-[clamp(28px,4vw,44px)] border-t border-[rgba(244,240,232,0.12)] pt-[clamp(24px,3.5vw,36px)]">
           <MaskReveal>
             <h2 className="mb-[0.35em] font-display text-[clamp(34px,6vw,84px)] font-bold uppercase leading-[1.02] tracking-[-0.025em] text-[#F4F0E8]">
               This is only the{" "}

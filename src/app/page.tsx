@@ -258,9 +258,9 @@ export default function HomePage() {
       <FounderJourneySection />
 
       {/* 5 & 6. WARM IVORY (#F7F2E9) STATEMENT + EDITORIAL CAPABILITY LEDGER */}
-      <section className="border-y border-[rgba(17,17,23,0.14)] bg-[#F7F2E9] py-[clamp(52px,6.5vw,84px)] text-[#111117]">
+      <section className="border-y border-[rgba(17,17,23,0.14)] bg-[#F7F2E9] py-[clamp(40px,5vw,64px)] text-[#111117]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
-          <div className="border-b border-[rgba(17,17,23,0.12)] pb-[clamp(36px,4.5vw,56px)]">
+          <div className="border-b border-[rgba(17,17,23,0.12)] pb-[clamp(24px,3vw,38px)]">
             <MaskReveal>
               <h2 className="m-0 max-w-[18ch] font-display text-[clamp(34px,6.2vw,80px)] font-bold leading-[1.02] tracking-[-0.03em] text-[#111117]">
                 The right voice. The right audience.{" "}
@@ -269,7 +269,7 @@ export default function HomePage() {
             </MaskReveal>
           </div>
 
-          <div className="grid grid-cols-1 gap-[clamp(28px,5vw,72px)] pt-[clamp(36px,4.5vw,56px)] min-[861px]:grid-cols-12">
+          <div className="grid grid-cols-1 gap-[clamp(24px,4vw,56px)] pt-[clamp(24px,3vw,38px)] min-[861px]:grid-cols-12">
             <div className="min-[861px]:col-span-4">
               <ScrollReveal>
                 <p className="mb-3 font-display text-[13px] font-semibold text-[#C41E2E]">
