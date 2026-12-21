@@ -1,8 +1,9 @@
 "use client";
 
-import { AlertCircle, ArrowUpRight, Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { SubmitActionButton } from "@/components/SubmitActionButton";
 import { INDUSTRIES_WE_WORK_ACROSS } from "@/lib/data";
 
 const PLATFORMS = [
@@ -51,6 +52,7 @@ export function BrandInquiryForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [invalidShake, setInvalidShake] = useState(false);
   const [success, setSuccess] = useState<SubmissionSuccess | null>(null);
 
   const validateField = (name: string, value: string | boolean): string => {
@@ -125,6 +127,8 @@ export function BrandInquiryForm() {
 
     const firstInvalidKey = Object.keys(nextErrors).find((k) => nextErrors[k]);
     if (firstInvalidKey) {
+      setInvalidShake(true);
+      window.setTimeout(() => setInvalidShake(false), 320);
       const idMap: Record<string, string> = {
         companyName: "brand-company",
         contactName: "brand-contact",
@@ -503,7 +507,7 @@ export function BrandInquiryForm() {
             return (
               <label
                 key={platform}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2 text-sm transition-colors duration-150 ${
+                className={`sk-chip inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2 text-sm ${
                   active
                     ? "border-[var(--accent-red)] bg-[var(--accent-red-soft)] text-[var(--text-ivory)]"
                     : "border-[var(--border-strong)] bg-[#080808] text-[var(--text-muted)] hover:border-[var(--text-ivory)]"
@@ -595,18 +599,17 @@ export function BrandInquiryForm() {
         </p>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
-        className="sk-btn sk-btn-red disabled:opacity-60"
-      >
-        <span>{isSubmitting ? "Submitting Inquiry..." : "Submit Campaign Inquiry"}</span>
-        <span className="sk-icon-morph" aria-hidden="true">
-          <ArrowUpRight className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`} />
-          <Loader2 className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`} />
-        </span>
-      </button>
+      <div className={invalidShake ? "sk-shake" : ""}>
+        <SubmitActionButton
+          isSubmitting={isSubmitting}
+          idleLabel="Submit Campaign Inquiry"
+          stages={[
+            "Validating brief...",
+            "Assigning inquiry ID...",
+            "Logging brief securely...",
+          ]}
+        />
+      </div>
         </form>
       )}
     </div>

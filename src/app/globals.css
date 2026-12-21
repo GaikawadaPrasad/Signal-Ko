@@ -120,7 +120,140 @@ p {
 }
 
 .sk-btn:active {
-  transform: scale(0.96);
+  transform: scaleX(1.035) scaleY(0.94);
+}
+
+.sk-chip {
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 130ms var(--ease-out);
+}
+
+.sk-chip:active {
+  transform: scaleX(1.05) scaleY(0.92);
+}
+
+/* Morphing CTA Pill Button + Stepped Labor Illusion Wrapper */
+.sk-morph-pill {
+  transition:
+    width 240ms var(--ease-out),
+    padding 240ms var(--ease-out),
+    border-radius 240ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.sk-morph-pill[data-loading="true"] {
+  width: 48px;
+  min-width: 48px;
+  padding-inline: 0;
+  border-radius: 9999px;
+}
+
+/* Exaggerated Validation / Error Shake */
+@keyframes sk-error-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-7px);
+  }
+  48% {
+    transform: translateX(6px);
+  }
+  74% {
+    transform: translateX(-4px);
+  }
+}
+
+.sk-shake {
+  animation: sk-error-shake 290ms var(--ease-out) 1;
+}
+
+/* Change-Blindness KPI Flash & Wireframe Shimmer Skeletons */
+@keyframes sk-kpi-flash-kf {
+  0% {
+    border-color: rgba(239, 64, 83, 0.92);
+    box-shadow: 0 0 0 4px rgba(239, 64, 83, 0.28);
+    transform: scale(1.02);
+  }
+  100% {
+    border-color: rgba(244, 240, 232, 0.14);
+    box-shadow: 0 0 0 0 rgba(239, 64, 83, 0);
+    transform: scale(1);
+  }
+}
+
+.sk-kpi-flash {
+  animation: sk-kpi-flash-kf 780ms var(--ease-out) 1;
+}
+
+@keyframes sk-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.sk-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 240, 232, 0.04) 20%,
+    rgba(244, 240, 232, 0.11) 50%,
+    rgba(244, 240, 232, 0.04) 80%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.35s linear infinite;
+}
+
+/* Shared Element View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+.sk-vt-wordmark {
+  view-transition-name: sk-brand-wordmark;
+}
+
+.sk-vt-hero-title {
+  view-transition-name: sk-page-title;
+}
+
+::view-transition-old(sk-page-title),
+::view-transition-new(sk-page-title) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Horizontal Scroll-Snap Track (Mobile Swipe Carousel Locking on Whole Cards) */
+@media (max-width: 800px) {
+  .sk-snap-track {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+    padding-bottom: 8px;
+  }
+
+  .sk-snap-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sk-snap-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 }
 
 .sk-btn-red {
@@ -353,12 +486,12 @@ p {
 .sk-step-col {
   position: relative;
   padding-top: 20px;
-  transition: opacity 180ms ease;
 }
 
 @media (hover: hover) {
   .sk-steps-grid:has(> .sk-step-col:hover) > .sk-step-col:not(:hover) {
     opacity: 0.46;
+    transition: opacity 180ms ease;
   }
 }
 
@@ -476,14 +609,6 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  @view-transition {
-    navigation: auto;
-  }
-
   @keyframes sk-gradient-sweep {
     from {
       background-position: 100% 50%;
@@ -497,30 +622,33 @@ p {
     animation: sk-gradient-sweep 950ms var(--ease-out) 0.18s 1 both;
   }
 
-  /* Directional IntersectionObserver Scroll-Triggered Reveals */
+  /* Directional Bidirectional IntersectionObserver Scroll Reveals */
   .sk-sr {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.988);
+    transform: translate3d(0, 36px, 0) scale(0.98);
     transition:
-      opacity 460ms var(--ease-out) var(--sr-delay, 0ms),
-      transform 520ms var(--ease-out) var(--sr-delay, 0ms);
+      opacity 260ms var(--ease-in) 0ms,
+      transform 280ms var(--ease-in) 0ms;
   }
 
   .sk-sr[data-variant="left"] {
-    transform: translate3d(-32px, 0, 0);
+    transform: translate3d(-72px, 0, 0);
   }
 
   .sk-sr[data-variant="right"] {
-    transform: translate3d(32px, 0, 0);
+    transform: translate3d(72px, 0, 0);
   }
 
   .sk-sr[data-variant="scale"] {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
   .sk-sr.is-in {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 560ms var(--ease-out) var(--sr-delay, 0ms),
+      transform 620ms var(--ease-out) var(--sr-delay, 0ms);
   }
 
   /* Reveal With Clip-Path Mask Wipe */
@@ -528,13 +656,16 @@ p {
     clip-path: inset(0 100% 0 0);
     opacity: 0.2;
     transition:
-      clip-path 620ms var(--ease-out),
-      opacity 380ms ease;
+      clip-path 260ms var(--ease-in),
+      opacity 200ms ease-in;
   }
 
   .sk-mask-wipe.is-visible {
     clip-path: inset(0 0 0 0);
     opacity: 1;
+    transition:
+      clip-path 620ms var(--ease-out),
+      opacity 380ms ease;
   }
 
   /* Expand / Grow Confirmation Inside Same Card */
@@ -598,7 +729,8 @@ p {
 
   dialog.mobile-nav-dialog {
     opacity: 0;
-    transform: translateX(24px);
+    transform-origin: top right;
+    transform: translateX(24px) scale(0.97);
     transition:
       opacity 200ms var(--ease-out),
       transform 240ms var(--ease-out),
@@ -608,13 +740,13 @@ p {
 
   dialog.mobile-nav-dialog[open] {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
   }
 
   @starting-style {
     dialog.mobile-nav-dialog[open] {
       opacity: 0;
-      transform: translateX(24px);
+      transform: translateX(24px) scale(0.97);
     }
   }
 
@@ -738,43 +870,6 @@ p {
     }
   }
 
-  /* Continuous Horizontal Marquee (nowrap, pauses on hover, supports counter-scroll) */
-  @keyframes sk-marquee-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  @keyframes sk-marquee-scroll-reverse {
-    from {
-      transform: translate3d(-50%, 0, 0);
-    }
-    to {
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  .sk-marquee-track {
-    display: flex;
-    flex-wrap: nowrap;
-    width: max-content;
-    will-change: transform;
-    animation: sk-marquee-scroll var(--marquee-dur, 20s) linear infinite;
-  }
-
-  .sk-marquee-track-reverse {
-    animation-name: sk-marquee-scroll-reverse;
-  }
-
-  @media (hover: hover) {
-    .sk-marquee:hover .sk-marquee-track {
-      animation-play-state: paused;
-    }
-  }
-
   /* Live Signal Dot & Active Hero Slash Motion */
   @keyframes sk-ping-dot {
     0% {
@@ -809,6 +904,43 @@ p {
   }
 }
 
+/* Continuous Horizontal Marquee (root-level keyframes for maximum browser reliability) */
+@keyframes sk-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes sk-marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sk-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: sk-marquee-scroll var(--marquee-dur, 16s) linear infinite;
+}
+
+.sk-marquee-track-reverse {
+  animation-name: sk-marquee-scroll-reverse;
+}
+
+@media (hover: hover) {
+  .sk-marquee:hover .sk-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 /* Tactile Editorial Print Film-Grain (matte studio surface, pointer-safe) */
 body::after {
   content: "";
@@ -834,6 +966,7 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   .sk-marquee-track {
+    animation: none;
     display: flex;
     flex-wrap: wrap;
     width: 100%;
@@ -841,6 +974,17 @@ body::after {
 
   .sk-marquee-dup {
     display: none;
+  }
+
+  .sk-skeleton,
+  .sk-shake,
+  .sk-kpi-flash {
+    animation: none;
+  }
+
+  ::view-transition-old(sk-page-title),
+  ::view-transition-new(sk-page-title) {
+    animation-duration: 0.01ms;
   }
 }
 

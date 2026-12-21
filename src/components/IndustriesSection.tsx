@@ -82,10 +82,10 @@ export function AboutAndIndustriesSection() {
           </ScrollReveal>
         </div>
 
-        {/* Right: Industries we work across (per-row horizontal scroll-triggered reveal) */}
+        {/* Right: Industries we work across (per-row horizontal scroll-triggered slide-in) */}
         <div
           id="industries"
-          className="border-t-2 border-[#EF4053] bg-[#101013] p-6 sm:p-8"
+          className="overflow-x-clip border-t-2 border-[#EF4053] bg-[#101013] p-6 sm:p-8"
         >
           <div className="mb-4 flex items-center justify-between gap-4">
             <p className="m-0 font-display text-[13px] font-medium text-[#EF4053]">
@@ -97,17 +97,17 @@ export function AboutAndIndustriesSection() {
           </div>
           <ul className="m-0 list-none border-t border-[rgba(244,240,232,0.14)] p-0">
             {INDUSTRIES_WE_WORK_ACROSS.map((industry, index) => {
-              const delayMs = (index % 5) * 40;
+              const delayMs = index < 6 ? index * 48 : 40;
               const num = String(index + 1).padStart(2, "0");
               return (
                 <li
                   key={industry}
-                  className="border-b border-[rgba(244,240,232,0.1)]"
+                  className="ind-item border-b border-[rgba(244,240,232,0.1)]"
                 >
                   <ScrollReveal
                     variant="left"
                     delayMs={delayMs}
-                    className="ind-item flex items-center justify-between gap-4 py-[12px] font-display text-[clamp(16px,1.5vw,19px)] font-medium text-[#F4F0E8]"
+                    className="flex items-center justify-between gap-4 py-[12px] font-display text-[clamp(16px,1.5vw,19px)] font-medium text-[#F4F0E8]"
                   >
                     <span className="flex items-center gap-[14px]">
                       <span

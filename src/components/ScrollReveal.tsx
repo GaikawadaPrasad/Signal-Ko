@@ -34,22 +34,17 @@ export function ScrollReveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.bottom > 0 && rect.top < window.innerHeight * 0.88) {
       setInView(true);
-      return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-            setInView(true);
-            observer.disconnect();
-            break;
-          }
+          setInView(entry.isIntersecting);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -10% 0px" }
     );
 
     observer.observe(el);

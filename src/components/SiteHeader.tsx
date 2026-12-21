@@ -13,6 +13,8 @@ export function SiteHeader() {
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<number | null>(null);
+  const lastDragRef = useRef<{ x: number; t: number } | null>(null);
+  const flingVelRef = useRef<number>(0);
 
   const openMenu = () => {
     const dialog = dialogRef.current;
@@ -27,6 +29,7 @@ export function SiteHeader() {
     if (!dialog || !dialog.open) return;
     setDragX(0);
     setIsDragging(false);
+    flingVelRef.current = 0;
     dialog.close();
     setMenuOpen(false);
   };
@@ -34,14 +37,23 @@ export function SiteHeader() {
   const handleDrawerPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
     if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
     dragStartRef.current = e.clientX;
+    lastDragRef.current = { x: e.clientX, t: performance.now() };
+    flingVelRef.current = 0;
     setIsDragging(true);
   };
 
   const handleDrawerPointerMove = (e: React.PointerEvent<HTMLDialogElement>) => {
     if (!isDragging || dragStartRef.current === null) return;
+    const now = performance.now();
+    if (lastDragRef.current) {
+      const dt = Math.max(1, now - lastDragRef.current.t);
+      flingVelRef.current = (e.clientX - lastDragRef.current.x) / dt;
+    }
+    lastDragRef.current = { x: e.clientX, t: now };
+
     const dx = e.clientX - dragStartRef.current;
     if (dx < 0) {
-      // Apple-style logarithmic rubber-band resistance past the left open edge
+      // Logarithmic rubber-band resistance past the left open edge
       const resistance =
         -(1 - 1 / ((Math.abs(dx) * 0.55) / 320 + 1)) * 64;
       setDragX(resistance);
@@ -53,9 +65,12 @@ export function SiteHeader() {
   const handleDrawerPointerEnd = () => {
     if (!isDragging) return;
     const finalDx = dragX;
+    const velocityX = flingVelRef.current;
     dragStartRef.current = null;
+    lastDragRef.current = null;
+    flingVelRef.current = 0;
     setIsDragging(false);
-    if (finalDx > 88) {
+    if (finalDx > 88 || (velocityX > 0.42 && finalDx > 18)) {
       closeMenu();
     } else {
       setDragX(0);
@@ -79,10 +94,10 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50 w-full border-b border-[rgba(244,240,232,0.12)] bg-[#080808]/95 backdrop-blur-md">
         <div className="sk-scroll-progress" aria-hidden="true" />
         <div className="mx-auto flex h-[72px] max-w-[var(--container-max)] items-center gap-[18px] px-[var(--container-pad)]">
-          {/* Left: Signal & Ko. Wordmark */}
+          {/* Left: Signal & Ko. Wordmark (shared element transition anchor) */}
           <Link
             href="/"
-            className="flex flex-none flex-col gap-[4px] no-underline"
+            className="sk-vt-wordmark flex flex-none flex-col gap-[4px] no-underline"
             aria-label="Signal & Ko. home"
           >
             <Image

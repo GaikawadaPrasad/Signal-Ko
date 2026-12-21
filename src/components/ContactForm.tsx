@@ -1,7 +1,8 @@
 "use client";
 
-import { AlertCircle, ArrowUpRight, Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { useState } from "react";
+import { SubmitActionButton } from "@/components/SubmitActionButton";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -11,6 +12,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [invalidShake, setInvalidShake] = useState(false);
   const [refId, setRefId] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -28,7 +30,11 @@ export function ContactForm() {
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      setInvalidShake(true);
+      window.setTimeout(() => setInvalidShake(false), 320);
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -212,18 +218,17 @@ export function ContactForm() {
         </p>
       </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            aria-busy={isSubmitting}
-            className="sk-btn sk-btn-red disabled:opacity-60"
-          >
-            <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-            <span className="sk-icon-morph" aria-hidden="true">
-              <ArrowUpRight className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`} />
-              <Loader2 className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`} />
-            </span>
-          </button>
+          <div className={invalidShake ? "sk-shake" : ""}>
+            <SubmitActionButton
+              isSubmitting={isSubmitting}
+              idleLabel="Send Message"
+              stages={[
+                "Checking message...",
+                "Assigning reference...",
+                "Delivering to Signal & Ko...",
+              ]}
+            />
+          </div>
         </form>
       )}
     </div>

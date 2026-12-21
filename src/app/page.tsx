@@ -90,7 +90,7 @@ export default function HomePage() {
 
             <h1
               id="hero-headline"
-              className="hero-rv mb-[0.42em] max-w-[16ch] font-display text-[clamp(40px,5.5vw,78px)] font-bold leading-[1.01] tracking-[-0.03em] text-[#F4F0E8]"
+              className="sk-vt-hero-title hero-rv mb-[0.42em] max-w-[16ch] font-display text-[clamp(40px,5.5vw,78px)] font-bold leading-[1.01] tracking-[-0.03em] text-[#F4F0E8]"
               style={{ "--d": "0.1s" } as React.CSSProperties}
             >
               We know how to blend into the market.{" "}
@@ -202,11 +202,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. KINETIC DISCIPLINE MARQUEE (Seamless edge-to-edge loop, pauses on hover) */}
+      {/* 2. KINETIC DISCIPLINE MARQUEE (Calm editorial pace, pauses on hover) */}
       <div className="sk-marquee border-b border-[rgba(244,240,232,0.12)] bg-[#080808] py-4">
         <div
-          className="sk-marquee-track font-display text-[13px] font-medium text-[var(--text-muted)]"
-          style={{ "--marquee-dur": "18s" } as React.CSSProperties}
+          className="sk-marquee-track font-display text-[13px] font-medium text-[var(--text-secondary)]"
+          style={{ "--marquee-dur": "30s" } as React.CSSProperties}
         >
           <div className="flex shrink-0 items-center">
             {[0, 1].map((rep) => (
@@ -237,6 +237,22 @@ export default function HomePage() {
 
       {/* 3. 01 — ABOUT THE COMPANY + INDUSTRIES WE WORK ACROSS */}
       <AboutAndIndustriesSection />
+
+      {/* HORIZONTAL SCROLL SCRUBBED EDITORIAL STRIP */}
+      <HorizontalScrollBand
+        topItems={[
+          "The Art of Influence",
+          "Real Fit Over Hype",
+          "Private By Default",
+        ]}
+        bottomItems={[
+          "Ideas",
+          "Creativity",
+          "Culture",
+          "Growth",
+          "Creator Partnerships",
+        ]}
+      />
 
       {/* 4. MY JOURNEY AS FOUNDER (Verbatim PDF Story) */}
       <FounderJourneySection />
@@ -304,7 +320,7 @@ export default function HomePage() {
         <div className="sk-marquee">
           <div
             className="sk-marquee-track font-display text-[clamp(18px,2.2vw,26px)] font-semibold uppercase tracking-[-0.02em]"
-            style={{ "--marquee-dur": "22s" } as React.CSSProperties}
+            style={{ "--marquee-dur": "34s" } as React.CSSProperties}
           >
             <div className="flex shrink-0 items-center">
               {[0, 1].map((rep) => (
@@ -339,7 +355,7 @@ export default function HomePage() {
         <div className="sk-marquee">
           <div
             className="sk-marquee-track sk-marquee-track-reverse font-display text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)]"
-            style={{ "--marquee-dur": "20s" } as React.CSSProperties}
+            style={{ "--marquee-dur": "32s" } as React.CSSProperties}
           >
             <div className="flex shrink-0 items-center">
               {[0, 1, 2].map((rep) => (
@@ -469,24 +485,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* HORIZONTAL SCROLL SCRUBBED EDITORIAL STRIP */}
-      <HorizontalScrollBand
-        topItems={[
-          "The Art of Influence",
-          "Real Fit Over Hype",
-          "Private By Default",
-        ]}
-        bottomItems={[
-          "Discover",
-          "Strategise",
-          "Connect",
-          "Execute",
-          "Measure",
-        ]}
-      />
-
       {/* 9. HOW WE WORK — 5-COLUMN EDITORIAL TIMELINE */}
-      <section className="bg-[#0c0c0e] py-[clamp(64px,9vw,112px)]">
+      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#0c0c0e] py-[clamp(64px,9vw,112px)]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
           <ScrollReveal>
             <p className="mb-3 font-display text-xs font-medium text-[#EF4053]">
@@ -500,9 +500,9 @@ export default function HomePage() {
           <div className="sk-timeline-track mb-5 hidden min-[801px]:block" aria-hidden="true">
             <div className="sk-timeline-fill" />
           </div>
-          <div className="sk-steps-grid grid grid-cols-1 gap-8 pt-2 min-[801px]:grid-cols-5">
+          <div className="sk-steps-grid sk-snap-track grid grid-cols-1 gap-8 pt-2 min-[801px]:grid-cols-5">
             {WORKFLOW_STEPS.map((step, idx) => (
-              <ScrollReveal key={step.num} variant="left" delayMs={idx * 55} className="sk-step-col">
+              <ScrollReveal key={step.num} variant="left" delayMs={idx * 55} className="sk-step-col sk-snap-card">
                 <span className="sk-step-num mb-3 inline-flex items-center gap-2 font-display text-xs font-medium text-[#EF4053] tabular-nums">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#EF4053]" aria-hidden="true" />
                   <span>{step.num}</span>

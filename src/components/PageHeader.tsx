@@ -19,7 +19,7 @@ export function PageHeader({
             {eyebrow}
           </p>
         )}
-        <h1 className="max-w-[18ch] font-display text-[clamp(38px,6.4vw,84px)] font-bold leading-[1.02] tracking-[-0.03em] text-[#F4F0E8]">
+        <h1 className="sk-vt-hero-title max-w-[18ch] font-display text-[clamp(38px,6.4vw,84px)] font-bold leading-[1.02] tracking-[-0.03em] text-[#F4F0E8]">
           {title}
         </h1>
         {description && (

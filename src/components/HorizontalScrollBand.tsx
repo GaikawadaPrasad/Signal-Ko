@@ -40,7 +40,7 @@ export function HorizontalScrollBand({
       const total = vh + rect.height;
       const raw = (vh - rect.top) / Math.max(total, 1);
       const progress = Math.max(0, Math.min(1, raw));
-      const shift = (progress - 0.5) * 180;
+      const shift = (progress - 0.5) * 460;
 
       topEl.style.transform = `translate3d(${-shift}px, 0, 0)`;
       bottomEl.style.transform = `translate3d(${shift}px, 0, 0)`;

@@ -13,6 +13,8 @@ import {
   Users,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { RollingNumber } from "@/components/RollingNumber";
+import { SubmitActionButton } from "@/components/SubmitActionButton";
 import type {
   BrandInquiryRecord,
   BrandLeadStatus,
@@ -67,6 +69,8 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   const [authorized, setAuthorized] = useState(initialAuthorized);
   const [passcode, setPasscode] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authShake, setAuthShake] = useState(false);
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const [storageMode, setStorageMode] = useState<"supabase" | "local-dev">("local-dev");
@@ -82,6 +86,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [activeInquiryForShortlist, setActiveInquiryForShortlist] = useState("");
   const [recentSavedId, setRecentSavedId] = useState<string | null>(null);
+  const [shortlistFlash, setShortlistFlash] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState("");
 
   const pulseSaved = useCallback((id: string, message: string) => {
@@ -123,18 +128,25 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    const res = await fetch("/api/admin/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ passcode }),
-    });
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      setAuthError(data.error || "Invalid passcode.");
-      return;
+    setIsAuthenticating(true);
+    try {
+      const res = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setAuthError(data.error || "Invalid passcode.");
+        setAuthShake(true);
+        window.setTimeout(() => setAuthShake(false), 320);
+        return;
+      }
+      setPasscode("");
+      setAuthorized(true);
+    } finally {
+      setIsAuthenticating(false);
     }
-    setPasscode("");
-    setAuthorized(true);
   };
 
   const handleLogout = async () => {
@@ -223,6 +235,8 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
         creatorId,
         exists ? "Removed creator from shortlist." : "Added creator to shortlist."
       );
+      setShortlistFlash(true);
+      window.setTimeout(() => setShortlistFlash(false), 820);
       fetchOverview();
     } else {
       setShortlists(previousShortlists);
@@ -301,13 +315,51 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             </p>
           )}
 
-          <button
-            type="submit"
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-[var(--accent-red)] px-5 py-3 font-display text-sm font-semibold text-white hover:bg-[var(--accent-red-hover)]"
-          >
-            Unlock Admin Workspace
-          </button>
+          <div className={authShake ? "sk-shake" : ""}>
+            <SubmitActionButton
+              isSubmitting={isAuthenticating}
+              idleLabel="Unlock Admin Workspace"
+              stages={["Verifying passcode...", "Opening workspace..."]}
+            />
+          </div>
         </form>
+      </div>
+    );
+  }
+
+  const isInitialSkeleton =
+    loading &&
+    inquiries.length === 0 &&
+    creators.length === 0 &&
+    messages.length === 0;
+
+  if (isInitialSkeleton) {
+    return (
+      <div aria-busy="true" aria-label="Loading workspace records" className="space-y-8">
+        <div className="sk-skeleton h-14 w-full rounded-[2px]" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="space-y-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5"
+            >
+              <div className="sk-skeleton h-3 w-24 rounded-[2px]" />
+              <div className="sk-skeleton h-9 w-16 rounded-[2px]" />
+            </div>
+          ))}
+        </div>
+        <div className="space-y-4">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="space-y-3 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6"
+            >
+              <div className="sk-skeleton h-4 w-32 rounded-[2px]" />
+              <div className="sk-skeleton h-6 w-2/3 rounded-[2px]" />
+              <div className="sk-skeleton h-12 w-full rounded-[2px]" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -337,14 +389,14 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
         </button>
       </div>
 
-      {/* KPI Summary Strip */}
+      {/* KPI Summary Strip with rolling digits and change-blindness highlight */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Brand Inquiries
           </p>
           <p className="mt-2 font-display text-3xl font-bold text-[var(--text-ivory)] tabular-nums">
-            {inquiries.length}
+            <RollingNumber value={inquiries.length} />
           </p>
         </div>
         <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
@@ -352,15 +404,19 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             Private Creator Profiles
           </p>
           <p className="mt-2 font-display text-3xl font-bold text-[var(--text-ivory)] tabular-nums">
-            {creators.length}
+            <RollingNumber value={creators.length} />
           </p>
         </div>
-        <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
+        <div
+          className={`rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 ${
+            shortlistFlash ? "sk-kpi-flash" : ""
+          }`}
+        >
           <p className="font-display text-xs uppercase tracking-[0.12em] text-[var(--text-subtle)]">
             Shortlist Pairings
           </p>
           <p className="mt-2 font-display text-3xl font-bold text-[var(--accent-red)] tabular-nums">
-            {shortlists.length}
+            <RollingNumber value={shortlists.length} />
           </p>
         </div>
         <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5">
@@ -368,7 +424,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
             Contact Messages
           </p>
           <p className="mt-2 font-display text-3xl font-bold text-[var(--text-ivory)] tabular-nums">
-            {messages.length}
+            <RollingNumber value={messages.length} />
           </p>
         </div>
       </div>

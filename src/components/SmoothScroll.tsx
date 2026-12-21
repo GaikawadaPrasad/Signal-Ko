@@ -1,5 +1,6 @@
 "use client";
 
+import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -14,9 +15,9 @@ export function SmoothScroll() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.08,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.05,
     });
     lenisRef.current = lenis;
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { AlertCircle, ArrowUpRight, Loader2, Plus, Trash2 } from "lucide-react";
+import { AlertCircle, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { SubmitActionButton } from "@/components/SubmitActionButton";
 import type { CreatorPlatformEntry } from "@/lib/types";
 
 const PLATFORM_OPTIONS = [
@@ -59,6 +60,7 @@ export function CreatorRegistrationForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [invalidShake, setInvalidShake] = useState(false);
   const [success, setSuccess] = useState<CreatorSuccess | null>(null);
 
   const addPlatformRow = () => {
@@ -148,6 +150,8 @@ export function CreatorRegistrationForm() {
 
     const firstInvalid = Object.keys(nextErrors).find((k) => nextErrors[k]);
     if (firstInvalid) {
+      setInvalidShake(true);
+      window.setTimeout(() => setInvalidShake(false), 320);
       const idMap: Record<string, string> = {
         fullName: "creator-name",
         email: "creator-email",
@@ -697,18 +701,17 @@ export function CreatorRegistrationForm() {
         </label>
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
-        className="sk-btn sk-btn-red disabled:opacity-60"
-      >
-        <span>{isSubmitting ? "Submitting Profile..." : "Join Our Creator Network"}</span>
-        <span className="sk-icon-morph" aria-hidden="true">
-          <ArrowUpRight className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`} />
-          <Loader2 className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`} />
-        </span>
-      </button>
+      <div className={invalidShake ? "sk-shake" : ""}>
+        <SubmitActionButton
+          isSubmitting={isSubmitting}
+          idleLabel="Join Our Creator Network"
+          stages={[
+            "Checking handles...",
+            "Encrypting private profile...",
+            "Registering creator ID...",
+          ]}
+        />
+      </div>
         </form>
       )}
     </div>
