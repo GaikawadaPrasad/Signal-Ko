@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { FloatingBackToTop } from "@/components/FloatingBackToTop";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { AppChrome } from "@/components/AppChrome";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
@@ -89,12 +87,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScroll />
-        <SiteHeader />
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
-        <FloatingBackToTop />
+        <AppChrome>{children}</AppChrome>
       </body>
     </html>
   );
