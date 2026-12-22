@@ -20,19 +20,21 @@ export function MaskReveal({ children, className = "" }: MaskRevealProps) {
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
-      setVisible(true);
-      return;
-    }
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.98) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (
-            entry.isIntersecting ||
-            entry.boundingClientRect.top < window.innerHeight * 0.96
-          ) {
+          if (entry.isIntersecting || checkVisible()) {
             setVisible(true);
             observer.disconnect();
             break;
@@ -42,8 +44,19 @@ export function MaskReveal({ children, className = "" }: MaskRevealProps) {
       { threshold: 0.01 }
     );
 
+    const onScroll = () => {
+      if (checkVisible()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

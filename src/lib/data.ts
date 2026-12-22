@@ -17,7 +17,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 export const OFFICIAL_SOCIALS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com",
+    href: "https://www.linkedin.com/company/signal-ko/posts/",
     note: "Official LinkedIn (owner link pending)",
   },
   {
@@ -26,6 +26,12 @@ export const OFFICIAL_SOCIALS = [
     note: "Official X (owner link pending)",
   },
 ];
+
+export const WHATSAPP_CONTACT = {
+  label: "WhatsApp",
+  // display: "+91 891 958 0904",
+  href: "https://wa.me/918919580904",
+};
 
 // PDF Page 3 — Complete 15-item Industries list
 export const INDUSTRIES_WE_WORK_ACROSS: string[] = [

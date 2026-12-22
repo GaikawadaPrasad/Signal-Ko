@@ -5,16 +5,15 @@ import {
   CheckCircle2,
   Clock,
   Eye,
-  Lock,
   LogOut,
   Plus,
   Search,
   SlidersHorizontal,
   Users,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RollingNumber } from "@/components/RollingNumber";
-import { SubmitActionButton } from "@/components/SubmitActionButton";
 import type {
   BrandInquiryRecord,
   BrandLeadStatus,
@@ -65,13 +64,9 @@ function StatusPill({ status }: { status: string }) {
   );
 }
 
-export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boolean }) {
-  const [authorized, setAuthorized] = useState(initialAuthorized);
-  const [passcode, setPasscode] = useState("");
-  const [authError, setAuthError] = useState("");
-  const [authShake, setAuthShake] = useState(false);
-  const [isAuthenticating, setIsAuthenticating] = useState(false);
-  const [loading, setLoading] = useState(false);
+export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
 
   const [storageMode, setStorageMode] = useState<"supabase" | "local-dev">("local-dev");
   const [inquiries, setInquiries] = useState<BrandInquiryRecord[]>([]);
@@ -102,7 +97,7 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
     try {
       const res = await fetch("/api/admin/overview");
       if (res.status === 401) {
-        setAuthorized(false);
+        router.replace("/admin/login");
         return;
       }
       const data = await res.json();
@@ -117,41 +112,16 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
     } finally {
       setLoading(false);
     }
-  }, [activeInquiryForShortlist]);
+  }, [activeInquiryForShortlist, router]);
 
   useEffect(() => {
-    if (authorized) {
-      fetchOverview();
-    }
-  }, [authorized, fetchOverview]);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthError("");
-    setIsAuthenticating(true);
-    try {
-      const res = await fetch("/api/admin/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ passcode }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setAuthError(data.error || "Invalid passcode.");
-        setAuthShake(true);
-        window.setTimeout(() => setAuthShake(false), 320);
-        return;
-      }
-      setPasscode("");
-      setAuthorized(true);
-    } finally {
-      setIsAuthenticating(false);
-    }
-  };
+    fetchOverview();
+  }, [fetchOverview]);
 
   const handleLogout = async () => {
     await fetch("/api/admin/session", { method: "DELETE" });
-    setAuthorized(false);
+    router.replace("/admin/login");
+    router.refresh();
   };
 
   const handleInquiryStatus = async (id: string, status: BrandLeadStatus) => {
@@ -272,61 +242,6 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
     });
   }, [creators, searchQuery, statusFilter]);
 
-  if (!authorized) {
-    return (
-      <div className="mx-auto max-w-md rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-7 sm:p-9">
-        <div className="flex items-center gap-2 text-[var(--accent-red)]">
-          <Lock className="h-5 w-5" aria-hidden="true" />
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-            Protected Agency CRM
-          </span>
-        </div>
-        <h2 className="mt-3 font-display text-2xl font-bold text-[var(--text-ivory)]">
-          Admin Sign In
-        </h2>
-        <p className="mt-2 text-sm text-[var(--text-muted)]">
-          Access brand inquiries, private creator profiles, and campaign
-          shortlisting.
-        </p>
-
-        <form onSubmit={handleLogin} className="mt-6 space-y-4">
-          <div>
-            <label
-              htmlFor="admin-passcode"
-              className="block font-display text-sm font-medium text-[var(--text-ivory)]"
-            >
-              Admin Passcode
-            </label>
-            <input
-              id="admin-passcode"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={passcode}
-              onChange={(e) => setPasscode(e.target.value)}
-              className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
-              placeholder="Enter admin passcode"
-            />
-          </div>
-
-          {authError && (
-            <p role="alert" className="text-xs text-[var(--status-error)]">
-              {authError}
-            </p>
-          )}
-
-          <div className={authShake ? "sk-shake" : ""}>
-            <SubmitActionButton
-              isSubmitting={isAuthenticating}
-              idleLabel="Unlock Admin Workspace"
-              stages={["Verifying passcode...", "Opening workspace..."]}
-            />
-          </div>
-        </form>
-      </div>
-    );
-  }
-
   const isInitialSkeleton =
     loading &&
     inquiries.length === 0 &&
@@ -377,6 +292,11 @@ export function AdminDashboard({ initialAuthorized }: { initialAuthorized: boole
               ? "Supabase PostgreSQL Connected"
               : "Local Dev JSON Store (Configure .env.local for Supabase)"}
           </span>
+          {adminEmail && (
+            <span className="rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#080808] px-3 py-1 text-[var(--text-secondary)]">
+              Signed in as <strong className="text-[#F4F0E8]">{adminEmail}</strong>
+            </span>
+          )}
         </div>
 
         <button

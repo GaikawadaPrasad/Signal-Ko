@@ -397,7 +397,7 @@ export default function HomePage() {
       </div>
 
       {/* 7. TWO-SIDED PATHWAY SPLIT */}
-      <div className="sk-pathway-split grid grid-cols-1 border-y border-[rgba(244,240,232,0.12)] min-[801px]:grid-cols-2">
+      <div className="sk-pathway-split grid grid-cols-1 overflow-x-clip border-y border-[rgba(244,240,232,0.12)] min-[801px]:grid-cols-2">
         <ScrollReveal variant="left">
           <Link
             href="/brands"
@@ -443,7 +443,7 @@ export default function HomePage() {
       </div>
 
       {/* 8. CREATOR NETWORK + SELECTED WORK */}
-      <section className="py-[clamp(64px,9vw,112px)]">
+      <section className="overflow-x-clip py-[clamp(64px,9vw,112px)]">
         <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-[clamp(28px,5vw,72px)] px-[var(--container-pad)] min-[801px]:grid-cols-2">
           <ScrollReveal variant="left" className="border-t border-[rgba(244,240,232,0.18)] pt-8">
             <p className="mb-2 font-display text-xs font-medium text-[#EF4053]">
@@ -569,10 +569,10 @@ export default function HomePage() {
       </section>
 
       {/* 11. CLOSING STATEMENT CTA BAND */}
-      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#0d0d0f] py-[clamp(64px,9vw,116px)] text-[#F4F0E8]">
+      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#0d0d0f] py-[clamp(48px,6vw,76px)] text-[#F4F0E8]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
           <MaskReveal>
-            <h2 className="mb-8 max-w-[16ch] font-display text-[clamp(34px,6.4vw,84px)] font-bold leading-[1.02] tracking-[-0.03em]">
+            <h2 className="mb-7 max-w-[16ch] font-display text-[clamp(34px,6.4vw,84px)] font-bold leading-[1.02] tracking-[-0.03em]">
               Let&rsquo;s make your brand impossible to ignore.
             </h2>
           </MaskReveal>

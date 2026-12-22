@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OFFICIAL_SOCIALS } from "@/lib/data";
+import { OFFICIAL_SOCIALS, WHATSAPP_CONTACT } from "@/lib/data";
 
 export function SiteFooter() {
   return (
@@ -97,6 +97,17 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={WHATSAPP_CONTACT.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className="sk-footer-link text-[var(--text-secondary)] hover:text-[#25D366] hover:underline"
+                >
+                  {WHATSAPP_CONTACT.label}
+                </a>
+              </li>
               <li>
                 <Link
                   href="/admin"

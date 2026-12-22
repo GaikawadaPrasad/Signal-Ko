@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
-import { OFFICIAL_SOCIALS } from "@/lib/data";
+import { OFFICIAL_SOCIALS, WHATSAPP_CONTACT } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -32,9 +32,15 @@ export default function ContactPage() {
               <p className="font-display text-sm font-semibold text-[#F4F0E8]">
                 WhatsApp
               </p>
-              <span className="mt-1.5 inline-block rounded-[2px] bg-[#D92B3F] px-[10px] py-[3px] font-display text-[11px] font-semibold text-white">
-                number to be supplied
-              </span>
+              <a
+                href={WHATSAPP_CONTACT.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 inline-flex min-h-[36px] items-center gap-1.5 font-display text-sm font-medium text-[#25D366] no-underline hover:underline"
+              >
+                <span>Chat on WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
 
             <div>
