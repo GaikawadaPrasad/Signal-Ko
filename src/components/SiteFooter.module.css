@@ -5,11 +5,11 @@
   border-top: 1px solid rgba(244, 240, 232, 0.14);
   background-color: #080808;
   color: #f4f0e8;
-  padding-top: clamp(52px, 5.4vw, 84px);
-  padding-bottom: clamp(24px, 2.8vw, 34px);
+  padding-top: clamp(48px, 5.5vw, 80px);
+  padding-bottom: clamp(24px, 2.8vw, 36px);
 }
 
-/* Full-bleed liquid silk background layer */
+/* Full-bleed WebGL + SVG silk backdrop */
 .liquidBackdrop {
   position: absolute;
   inset: 0;
@@ -38,15 +38,15 @@
 }
 
 .silkWaveBack {
-  animation: silkDriftBack 18s ease-in-out infinite alternate;
+  animation: silkDriftBack 22s ease-in-out infinite alternate;
 }
 
 .silkWaveMid {
-  animation: silkDriftMid 15s ease-in-out infinite alternate;
+  animation: silkDriftMid 18s ease-in-out infinite alternate;
 }
 
 .silkWaveFront {
-  animation: silkDriftFront 13s ease-in-out infinite alternate;
+  animation: silkDriftFront 16s ease-in-out infinite alternate;
 }
 
 .liquidBackdrop[data-paused="true"] .silkWave {
@@ -60,14 +60,14 @@
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 700ms var(--ease-out);
+  transition: opacity 600ms var(--ease-out);
 }
 
 .liquidCanvasReady {
   opacity: 1;
 }
 
-/* Keep upper navigation columns predominantly #080808 black for effortless legibility */
+/* Keep upper links strictly in crisp obsidian while silk rises gracefully behind the closing wordmark */
 .liquidShade {
   position: absolute;
   inset: 0;
@@ -75,34 +75,33 @@
     linear-gradient(
       180deg,
       #080808 0%,
-      rgba(8, 8, 8, 0.94) 16%,
-      rgba(8, 8, 8, 0.56) 34%,
-      rgba(8, 8, 8, 0.1) 56%,
+      rgba(8, 8, 8, 0.96) 22%,
+      rgba(8, 8, 8, 0.72) 40%,
+      rgba(8, 8, 8, 0.14) 60%,
       rgba(8, 8, 8, 0) 78%,
-      rgba(8, 8, 8, 0.16) 100%
+      rgba(8, 8, 8, 0.28) 100%
     ),
     radial-gradient(
-      ellipse 68% 46% at 18% 12%,
-      rgba(8, 8, 8, 0.72) 0%,
-      rgba(8, 8, 8, 0) 72%
+      ellipse 70% 48% at 18% 14%,
+      rgba(8, 8, 8, 0.78) 0%,
+      rgba(8, 8, 8, 0) 74%
     );
 }
 
-/* Subtle dark edge scrim for crisp bottom bar readability */
+/* Bottom contrast scrim so colophon copy and toggle maintain >= 4.5:1 contrast over fold crests */
 .liquidBottomVignette {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 120px;
+  height: 128px;
   background: linear-gradient(
     180deg,
     rgba(8, 8, 8, 0) 0%,
-    rgba(8, 8, 8, 0.24) 60%,
-    rgba(8, 8, 8, 0.48) 100%
+    rgba(8, 8, 8, 0.36) 55%,
+    rgba(8, 8, 8, 0.68) 100%
   );
 }
 
-/* Content container above the liquid wave layer */
 .inner {
   position: relative;
   z-index: 2;
@@ -111,56 +110,51 @@
   padding-inline: var(--container-pad);
 }
 
-/* Navigation columns grid */
+/* Editorial upper band: studio thesis + 3-column directory */
 .columns {
   display: grid;
-  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3.2vw, 48px);
-  padding-bottom: clamp(32px, 3.8vw, 52px);
+  padding-bottom: clamp(24px, 3vw, 40px);
 }
 
 .brandCol {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 34ch;
 }
 
-.logoLink {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: opacity 180ms ease;
-}
-
-@media (hover: hover) {
-  .logoLink:hover {
-    opacity: 0.9;
-  }
-}
-
-.logoImage {
+.signalSlashes {
   display: block;
-  height: clamp(24px, 2.25vw, 34px);
-  width: auto;
-  max-width: min(100%, 280px);
-  object-fit: contain;
+  width: 24px;
+  height: 14px;
+  margin-bottom: 12px;
 }
 
 .tagline {
-  margin: 14px 0 0;
-  max-width: 30ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f4f0e8;
+}
+
+.summary {
+  margin: 12px 0 0;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: rgba(244, 240, 232, 0.78);
 }
 
 .columnHeading {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: #ef4053;
 }
 
@@ -172,19 +166,18 @@
   gap: 2px;
 }
 
+/* Links stay cleanly aligned on the left vertical spine without nudging sideways on hover */
 .footerLink {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 40px;
   width: fit-content;
   font-size: 15px;
   line-height: 1.35;
-  color: rgba(244, 240, 232, 0.8);
+  color: rgba(244, 240, 232, 0.84);
   text-decoration: none;
-  transition:
-    color 200ms var(--ease-out),
-    transform 220ms var(--ease-out);
+  transition: color 150ms ease;
 }
 
 .footerLink::after {
@@ -192,41 +185,46 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 5px;
+  bottom: 7px;
   height: 1px;
   background-color: #ef4053;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 260ms var(--ease-out);
+  transition: transform 200ms var(--ease-out);
 }
 
 .footerLinkMuted {
-  color: rgba(244, 240, 232, 0.62);
-}
-
-.footerLinkWhatsapp:hover,
-.footerLinkWhatsapp:focus-visible {
-  color: #25d366;
+  color: rgba(244, 240, 232, 0.72);
 }
 
 .footerLinkWhatsapp::after {
   background-color: #25d366;
 }
 
-.footerLinkAdmin:hover,
-.footerLinkAdmin:focus-visible {
-  color: #ef4053;
-}
-
 @media (hover: hover) {
   .footerLink:hover {
     color: #f4f0e8;
-    transform: translateX(4px);
   }
 
   .footerLink:hover::after {
     transform: scaleX(1);
   }
+
+  .footerLinkWhatsapp:hover {
+    color: #25d366;
+  }
+
+  .footerLinkAdmin:hover {
+    color: #ef4053;
+  }
+}
+
+.footerLinkWhatsapp:focus-visible {
+  color: #25d366;
+}
+
+.footerLinkAdmin:focus-visible {
+  color: #ef4053;
 }
 
 .footerLink:focus-visible {
@@ -240,30 +238,17 @@
   transform: scaleX(1);
 }
 
-/* Hairline editorial rule separating nav columns and oversized display mark */
-.divider {
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(244, 240, 232, 0.22) 0%,
-    rgba(244, 240, 232, 0.16) 65%,
-    rgba(244, 240, 232, 0.08) 100%
-  );
-  transform-origin: left center;
-}
-
-/* Oversized solid ivory brand typography spanning almost the entire footer width */
+/* Monumental full-bleed Warm Ivory closing display mark across the silk horizon */
 .giantWrap {
   container-type: inline-size;
   overflow: hidden;
-  padding-top: clamp(22px, 3.1vw, 48px);
-  padding-bottom: clamp(22px, 3.4vw, 52px);
+  padding-top: clamp(16px, 2.4vw, 36px);
+  padding-bottom: clamp(20px, 2.8vw, 40px);
 }
 
 .giantMask {
   overflow: hidden;
-  padding-block: 0.08em;
+  padding-block: 0.06em;
 }
 
 .giantWordmark {
@@ -272,99 +257,41 @@
   font-weight: 600;
   font-size: clamp(2.15rem, 16.3cqi, 15.8rem);
   line-height: 0.92;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.052em;
   text-align: center;
   white-space: nowrap;
   color: #f4f0e8;
   user-select: none;
-  text-shadow: 0 20px 56px rgba(8, 8, 8, 0.28);
 }
 
-/* Bottom metadata & utility bar */
+/* Crisp bottom colophon — keeps bottom-right clear of fixed WhatsApp & Back-to-Top dock */
 .bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  border-top: 1px solid rgba(244, 240, 232, 0.18);
-  padding-top: 22px;
-  /* Reserve clear breathing room on the bottom-right so the fixed WhatsApp/Top dock never overlaps controls */
-  padding-right: clamp(64px, 6vw, 84px);
+  gap: 12px 24px;
+  border-top: 1px solid rgba(244, 240, 232, 0.16);
+  padding-top: 20px;
+  padding-right: clamp(72px, 7vw, 88px);
 }
 
 .copyright {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color: rgba(244, 240, 232, 0.84);
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.controlButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 9999px;
-  border: 1px solid rgba(244, 240, 232, 0.34);
-  background: rgba(8, 8, 8, 0.36);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #f4f0e8;
-  cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 160ms var(--ease-out);
-}
-
-.controlButton:focus-visible {
-  outline: 2px solid #f4f0e8;
-  outline-offset: 3px;
-}
-
-.backToTopArrow {
-  display: inline-block;
-  color: #ef4053;
-  transition: transform 200ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .controlButton:hover {
-    border-color: rgba(244, 240, 232, 0.78);
-    background: rgba(8, 8, 8, 0.62);
-  }
-
-  .backToTopButton:hover .backToTopArrow {
-    transform: translateY(-2px);
-  }
-}
-
-.controlButton:active {
-  transform: scale(0.97);
-}
-
-/* Staggered scroll-triggered entrance animations */
+/* Staggered scroll-triggered entrance (fast settle within Doherty cadence) */
 @media (prefers-reduced-motion: no-preference) {
   .revealCol {
     opacity: 0;
-    transform: translate3d(0, 24px, 0);
+    transform: translate3d(0, 14px, 0);
     transition:
-      opacity 640ms var(--ease-out) var(--col-delay, 0ms),
-      transform 720ms var(--ease-out) var(--col-delay, 0ms);
+      opacity 360ms var(--ease-out) var(--col-delay, 0ms),
+      transform 400ms var(--ease-out) var(--col-delay, 0ms);
   }
 
   .footer[data-inview="true"] .revealCol {
@@ -372,25 +299,12 @@
     transform: translate3d(0, 0, 0);
   }
 
-  .divider {
-    opacity: 0.2;
-    transform: scaleX(0);
-    transition:
-      opacity 700ms var(--ease-out) 200ms,
-      transform 860ms var(--ease-out) 200ms;
-  }
-
-  .footer[data-inview="true"] .divider {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
   .giantWordmark {
     opacity: 0;
-    transform: translate3d(0, 108%, 0);
+    transform: translate3d(0, 36%, 0);
     transition:
-      opacity 700ms var(--ease-out) 260ms,
-      transform 980ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+      opacity 380ms var(--ease-out) 80ms,
+      transform 480ms var(--ease-out) 80ms;
   }
 
   .footer[data-inview="true"] .giantWordmark {
@@ -400,10 +314,10 @@
 
   .bottom {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 10px, 0);
     transition:
-      opacity 620ms var(--ease-out) 420ms,
-      transform 680ms var(--ease-out) 420ms;
+      opacity 340ms var(--ease-out) 140ms,
+      transform 380ms var(--ease-out) 140ms;
   }
 
   .footer[data-inview="true"] .bottom {
@@ -412,34 +326,47 @@
   }
 }
 
-/* Responsive layouts: tablet, laptop, mobile */
-@media (max-width: 1024px) {
+/* Tablet layout */
+@media (max-width: 1023px) {
   .columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 28px;
+    gap: 28px 24px;
   }
 
   .brandCol {
     grid-column: 1 / -1;
-    padding-bottom: 8px;
+    max-width: 44ch;
+    padding-bottom: 4px;
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile layout */
+@media (max-width: 639px) {
   .footer {
-    padding-top: 56px;
-    padding-bottom: 32px;
+    padding-top: 44px;
+    padding-bottom: 24px;
   }
 
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 20px;
-    padding-bottom: 36px;
+    gap: 24px 20px;
+    padding-bottom: 20px;
   }
 
   .brandCol {
     grid-column: 1 / -1;
     padding-bottom: 4px;
+  }
+
+  .legalCol {
+    grid-column: 1 / -1;
+    padding-top: 4px;
+  }
+
+  .legalLinkList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
   }
 
   .footerLink {
@@ -448,13 +375,13 @@
   }
 
   .giantWrap {
-    padding-top: 22px;
-    padding-bottom: 22px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
 
   .giantWordmark {
     font-size: clamp(2rem, 15.8cqi, 4.8rem);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.048em;
   }
 
   .liquidShade {
@@ -462,10 +389,10 @@
       linear-gradient(
         180deg,
         #080808 0%,
-        rgba(8, 8, 8, 0.92) 22%,
-        rgba(8, 8, 8, 0.42) 48%,
-        rgba(8, 8, 8, 0.04) 72%,
-        rgba(8, 8, 8, 0.16) 100%
+        rgba(8, 8, 8, 0.94) 26%,
+        rgba(8, 8, 8, 0.54) 50%,
+        rgba(8, 8, 8, 0.08) 72%,
+        rgba(8, 8, 8, 0.24) 100%
       );
   }
 
@@ -473,20 +400,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding-right: 68px;
-    padding-bottom: 6px;
-  }
-
-  .controls {
-    width: 100%;
-    gap: 8px;
-  }
-
-  .controlButton {
-    min-height: 44px;
-    padding: 0 12px;
-    font-size: 11.5px;
-    gap: 6px;
+    padding-top: 16px;
+    padding-right: 76px;
   }
 }
 
@@ -494,13 +409,8 @@
   .footerLink {
     min-height: 44px;
   }
-
-  .controlButton {
-    min-height: 44px;
-  }
 }
 
-/* Organic silk fallback drift keyframes */
 @keyframes silkDriftBack {
   0% {
     transform: translate3d(-2%, 2%, 0) scale(1.04) skewX(-2deg);
@@ -537,7 +447,6 @@
   }
 }
 
-/* Accessibility: honor reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .silkWave {
     animation: none !important;
@@ -545,18 +454,14 @@
 
   .liquidCanvas,
   .revealCol,
-  .divider,
   .giantWordmark,
   .bottom,
   .footerLink,
-  .footerLink::after,
-  .controlButton,
-  .backToTopArrow {
+  .footerLink::after {
     transition: none !important;
   }
 
   .revealCol,
-  .divider,
   .giantWordmark,
   .bottom {
     opacity: 1 !important;
