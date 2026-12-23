@@ -24,7 +24,7 @@
   --border-hairline: rgba(244, 240, 232, 0.14);
   --border-strong: rgba(244, 240, 232, 0.28);
 
-  --container-max: min(1540px, 94vw);
+  --container-max: min(1540px, 96vw);
   --container-pad: clamp(16px, 2.5vw, 32px);
   --radius-ui: 2px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

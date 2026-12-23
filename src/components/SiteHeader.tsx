@@ -93,7 +93,7 @@ export function SiteHeader() {
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[rgba(244,240,232,0.12)] bg-[#080808]/95 backdrop-blur-md">
         <div className="sk-scroll-progress" aria-hidden="true" />
-        <div className="mx-auto flex h-[72px] max-w-[var(--container-max)] items-center gap-[18px] px-[var(--container-pad)]">
+        <div className="mx-auto flex max-w-[var(--container-max)] items-center gap-[18px] px-[var(--container-pad)] pb-[14px] pt-[20px] sm:pb-[16px] sm:pt-[24px]">
           {/* Left: Signal & Ko. Wordmark (shared element transition anchor) */}
           <Link
             href="/"

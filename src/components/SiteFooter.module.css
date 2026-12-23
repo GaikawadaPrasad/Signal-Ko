@@ -38,19 +38,15 @@
 }
 
 .silkWaveBack {
-  animation: silkDriftBack 22s ease-in-out infinite alternate;
+  animation: silkDriftBack 18s ease-in-out infinite alternate;
 }
 
 .silkWaveMid {
-  animation: silkDriftMid 18s ease-in-out infinite alternate;
+  animation: silkDriftMid 15s ease-in-out infinite alternate;
 }
 
 .silkWaveFront {
-  animation: silkDriftFront 16s ease-in-out infinite alternate;
-}
-
-.liquidBackdrop[data-paused="true"] .silkWave {
-  animation-play-state: paused;
+  animation: silkDriftFront 13s ease-in-out infinite alternate;
 }
 
 .liquidCanvas {
@@ -60,7 +56,7 @@
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 600ms var(--ease-out);
+  transition: opacity 700ms var(--ease-out);
 }
 
 .liquidCanvasReady {
@@ -284,14 +280,14 @@
   color: rgba(244, 240, 232, 0.84);
 }
 
-/* Staggered scroll-triggered entrance (fast settle within Doherty cadence) */
+/* Staggered scroll-triggered entrance (restoring friend silk rise choreography) */
 @media (prefers-reduced-motion: no-preference) {
   .revealCol {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 24px, 0);
     transition:
-      opacity 360ms var(--ease-out) var(--col-delay, 0ms),
-      transform 400ms var(--ease-out) var(--col-delay, 0ms);
+      opacity 640ms var(--ease-out) var(--col-delay, 0ms),
+      transform 720ms var(--ease-out) var(--col-delay, 0ms);
   }
 
   .footer[data-inview="true"] .revealCol {
@@ -301,10 +297,10 @@
 
   .giantWordmark {
     opacity: 0;
-    transform: translate3d(0, 36%, 0);
+    transform: translate3d(0, 108%, 0);
     transition:
-      opacity 380ms var(--ease-out) 80ms,
-      transform 480ms var(--ease-out) 80ms;
+      opacity 700ms var(--ease-out) 160ms,
+      transform 980ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
   }
 
   .footer[data-inview="true"] .giantWordmark {
@@ -314,10 +310,10 @@
 
   .bottom {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 14px, 0);
     transition:
-      opacity 340ms var(--ease-out) 140ms,
-      transform 380ms var(--ease-out) 140ms;
+      opacity 620ms var(--ease-out) 260ms,
+      transform 680ms var(--ease-out) 260ms;
   }
 
   .footer[data-inview="true"] .bottom {
