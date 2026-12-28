@@ -15,11 +15,11 @@ export function PageHeader({
     <section className="border-b border-[rgba(244,240,232,0.14)] bg-[#080808] pb-[clamp(28px,4vw,56px)] pt-[clamp(56px,8vw,110px)]">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
         {eyebrow && (
-          <p className="mb-[18px] font-display text-[12px] font-medium text-[#EF4053]">
+          <p className="mb-4 font-display text-xs font-medium text-[#EF4053]">
             {eyebrow}
           </p>
         )}
-        <h1 className="sk-vt-hero-title max-w-[18ch] font-display text-[clamp(38px,6.4vw,84px)] font-bold leading-[1.02] tracking-[-0.03em] text-[#F4F0E8]">
+        <h1 className="sk-vt-hero-title max-w-[18ch] font-display text-[clamp(38px,6.2vw,80px)] font-semibold leading-[1.03] tracking-[-0.025em] text-[#F4F0E8]">
           {title}
         </h1>
         {description && (

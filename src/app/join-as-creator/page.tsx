@@ -29,6 +29,11 @@ export default function JoinCreatorPage() {
               </p>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 <li>
+                  <strong className="text-[var(--text-ivory)]">Zero minimum followers:</strong>{" "}
+                  Micro-creators and emerging voices are welcome regardless of
+                  audience size.
+                </li>
+                <li>
                   <strong className="text-[var(--text-ivory)]">Private by default:</strong>{" "}
                   Your email, phone/WhatsApp, and rates are visible only to
                   Signal &amp; Ko. admins.

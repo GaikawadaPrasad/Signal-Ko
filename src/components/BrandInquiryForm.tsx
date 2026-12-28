@@ -4,7 +4,7 @@ import { AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { SubmitActionButton } from "@/components/SubmitActionButton";
-import { INDUSTRIES_WE_WORK_ACROSS } from "@/lib/data";
+import { CANONICAL_SERVICES, INDUSTRIES_WE_WORK_ACROSS } from "@/lib/data";
 
 const PLATFORMS = [
   "Instagram",
@@ -17,10 +17,17 @@ const PLATFORMS = [
 
 const BUDGET_RANGES = [
   "Exploring / Need Guidance",
-  "Under ₹2L / $2.5k",
-  "₹2L – ₹5L / $2.5k – $6k",
-  "₹5L – ₹15L / $6k – $18k",
-  "₹15L+ / $18k+",
+  "Below ₹10,000",
+  "₹10,000 – ₹25,000",
+  "₹25,000 – ₹50,000",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000+",
+  "International Budget",
+];
+
+const SERVICE_NAMES = [
+  ...CANONICAL_SERVICES.map((s) => s.title),
+  "Other / Not Sure Yet",
 ];
 
 const TIMELINES = [
@@ -30,20 +37,47 @@ const TIMELINES = [
   "Flexible / Planning Phase",
 ];
 
+interface BrandInquiryFormProps {
+  initialServiceSlug?: string;
+  initialIndustry?: string;
+}
+
 interface SubmissionSuccess {
   reference_id: string;
   status: string;
   notification_state: string;
 }
 
-export function BrandInquiryForm() {
+export function BrandInquiryForm({
+  initialServiceSlug,
+  initialIndustry,
+}: BrandInquiryFormProps = {}) {
+  const matchedSvc = initialServiceSlug
+    ? CANONICAL_SERVICES.find(
+        (s) =>
+          s.slug.toLowerCase() === initialServiceSlug.toLowerCase() ||
+          s.title.toLowerCase() === initialServiceSlug.toLowerCase()
+      )?.title
+    : undefined;
+
+  const matchedInd = initialIndustry
+    ? INDUSTRIES_WE_WORK_ACROSS.find((i) =>
+        i.toLowerCase().includes(initialIndustry.toLowerCase().slice(0, 6))
+      )
+    : undefined;
+
   const [companyName, setCompanyName] = useState("");
   const [contactName, setContactName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [industry, setIndustry] = useState("");
+  const [industry, setIndustry] = useState(matchedInd ?? "");
   const [budgetRange, setBudgetRange] = useState("");
+  const [intlCurrency, setIntlCurrency] = useState("");
+  const [intlAmount, setIntlAmount] = useState("");
   const [timeline, setTimeline] = useState("");
+  const [selectedServices, setSelectedServices] = useState<string[]>(
+    matchedSvc ? [matchedSvc] : []
+  );
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [campaignBrief, setCampaignBrief] = useState("");
   const [consentStorage, setConsentStorage] = useState(false);
@@ -98,6 +132,12 @@ export function BrandInquiryForm() {
     );
   };
 
+  const toggleService = (svc: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(svc) ? prev.filter((item) => item !== svc) : [...prev, svc]
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitError("");
@@ -145,6 +185,16 @@ export function BrandInquiryForm() {
 
     setIsSubmitting(true);
     try {
+      const effectiveBudget =
+        budgetRange === "International Budget" && (intlCurrency || intlAmount)
+          ? `International Budget (${intlCurrency || "Currency"} ${intlAmount || "TBD"})`
+          : budgetRange;
+
+      const composedBrief =
+        selectedServices.length > 0
+          ? `[Services Requested: ${selectedServices.join(", ")}]\n\n${campaignBrief}`
+          : campaignBrief;
+
       const res = await fetch("/api/brand-inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -154,10 +204,10 @@ export function BrandInquiryForm() {
           email,
           phone,
           industry,
-          budget_range: budgetRange,
+          budget_range: effectiveBudget,
           timeline,
           platforms: selectedPlatforms,
-          campaign_brief: campaignBrief,
+          campaign_brief: composedBrief,
           consent_storage: consentStorage,
         }),
       });
@@ -459,7 +509,73 @@ export function BrandInquiryForm() {
             {touched.budgetRange ? errors.budgetRange : ""}
           </p>
         </div>
+
+        {budgetRange === "International Budget" && (
+          <div className="grid gap-4 rounded-[2px] border border-[rgba(239,64,83,0.38)] bg-[#0e0e12] p-4 sm:col-span-2 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="brand-intl-currency"
+                className="block font-display text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-ivory)]"
+              >
+                Preferred Currency
+              </label>
+              <input
+                id="brand-intl-currency"
+                name="intl_currency"
+                type="text"
+                value={intlCurrency}
+                onChange={(e) => setIntlCurrency(e.target.value)}
+                placeholder="USD / EUR / GBP"
+                className="mt-2 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3.5 py-2.5 text-[var(--text-ivory)]"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="brand-intl-amount"
+                className="block font-display text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-ivory)]"
+              >
+                Estimated Amount
+              </label>
+              <input
+                id="brand-intl-amount"
+                name="intl_amount"
+                type="text"
+                value={intlAmount}
+                onChange={(e) => setIntlAmount(e.target.value)}
+                placeholder="e.g. 5,000"
+                className="mt-2 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3.5 py-2.5 text-[var(--text-ivory)]"
+              />
+            </div>
+          </div>
+        )}
       </div>
+
+      <fieldset>
+        <legend className="font-display text-sm font-medium text-[var(--text-ivory)]">
+          Services Required{" "}
+          <span className="text-xs text-[var(--text-subtle)]">(Optional — select any that fit)</span>
+        </legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {SERVICE_NAMES.map((svc) => {
+            const active = selectedServices.includes(svc);
+            return (
+              <button
+                key={svc}
+                type="button"
+                aria-pressed={active}
+                onClick={() => toggleService(svc)}
+                className={`sk-chip min-h-[40px] cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-display text-xs font-medium ${
+                  active
+                    ? "border-[#EF4053] bg-[#EF4053] text-[#111117] font-semibold"
+                    : "border-[var(--border-strong)] bg-[#080808] text-[var(--text-secondary)] hover:border-[#EF4053]"
+                }`}
+              >
+                {svc}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
 
       <div>
         <label

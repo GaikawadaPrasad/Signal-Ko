@@ -3,13 +3,15 @@ export interface NavItem {
   href: string;
 }
 
-// PDF Page 1 — Exact 6 primary navigation items
+// Complete multi-page top navigation matching Signal-and-Ko-website (2).html + dedicated routes
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Why S&K", href: "/why" },
   { label: "Services", href: "/services" },
   { label: "Creators", href: "/creators" },
   { label: "Our Work", href: "/work" },
+  { label: "Testimonials", href: "/testimonials" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -153,43 +155,353 @@ export const SERVICES_LIST: ServiceOffering[] = [
   },
 ];
 
+export interface CanonicalServiceItem {
+  slug: string;
+  index: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  visualConcept: string;
+}
+
+export const CANONICAL_SERVICES: CanonicalServiceItem[] = [
+  {
+    slug: "brand-strategy-positioning",
+    index: "01",
+    title: "Brand Strategy & Positioning",
+    summary:
+      "Define who you are, what you stand for, and how to stand out distinctively in the market.",
+    deliverables: [
+      "Brand positioning",
+      "Audience understanding",
+      "Brand identity strategy",
+      "Competitive landscape",
+      "Brand messaging",
+    ],
+    visualConcept: "Abstract brand identity composition",
+  },
+  {
+    slug: "branding-creative-direction",
+    index: "02",
+    title: "Branding & Creative Direction",
+    summary:
+      "Translate brand strategy into distinctive visual identities and creative experiences.",
+    deliverables: [
+      "Visual identity",
+      "Creative concepts",
+      "Art direction",
+      "Brand guidelines",
+      "Campaign visuals",
+    ],
+    visualConcept: "Typography & creative direction systems",
+  },
+  {
+    slug: "influencer-creator-marketing",
+    index: "03",
+    title: "Influencer & Creator Marketing",
+    summary:
+      "Connect brands with relevant creators to build authentic relationships, awareness, and engagement.",
+    deliverables: [
+      "Creator identification",
+      "Campaign collaborations",
+      "Creator outreach",
+      "Campaign coordination",
+      "Performance reporting",
+    ],
+    visualConcept: "Curated creator studio & casting",
+  },
+  {
+    slug: "digital-marketing",
+    index: "04",
+    title: "Digital Marketing",
+    summary:
+      "Goal-oriented digital marketing initiatives that strengthen online presence and reach the right audiences.",
+    deliverables: [
+      "Digital campaign strategy",
+      "Online brand visibility",
+      "Paid campaign planning",
+      "Audience targeting",
+      "Performance analysis",
+    ],
+    visualConcept: "Digital campaign screens & signal clarity",
+  },
+  {
+    slug: "social-media-marketing",
+    index: "05",
+    title: "Social Media Marketing",
+    summary:
+      "Build consistent social media identities and meaningful relationships with communities.",
+    deliverables: [
+      "Social media strategy",
+      "Content planning",
+      "Platform positioning",
+      "Community engagement",
+      "Performance tracking",
+    ],
+    visualConcept: "Editorial social media framing",
+  },
+  {
+    slug: "content-strategy-storytelling",
+    index: "06",
+    title: "Content Strategy & Storytelling",
+    summary:
+      "Turn brand ideas into compelling stories and content audiences understand, remember, and connect with.",
+    deliverables: [
+      "Content strategy",
+      "Brand storytelling",
+      "Copywriting",
+      "Creative content concepts",
+      "Editorial planning",
+    ],
+    visualConcept: "Scripts, storyboards & narrative flow",
+  },
+  {
+    slug: "campaign-planning-execution",
+    index: "07",
+    title: "Campaign Planning & Execution",
+    summary:
+      "Bring ideas to life through structured campaign planning, creative coordination, and execution.",
+    deliverables: [
+      "Campaign concepts",
+      "Campaign planning",
+      "Creative coordination",
+      "Launch execution",
+      "Campaign reporting",
+    ],
+    visualConcept: "Structured production coordination",
+  },
+  {
+    slug: "brand-partnerships-collaborations",
+    index: "08",
+    title: "Brand Partnerships & Collaborations",
+    summary:
+      "Create relevant collaborations bringing brands, creators, and businesses together around shared opportunities.",
+    deliverables: [
+      "Partnership strategy",
+      "Brand collaborations",
+      "Creator partnerships",
+      "Co-marketing opportunities",
+      "Collaboration coordination",
+    ],
+    visualConcept: "Distinct brands aligning around shared signal",
+  },
+  {
+    slug: "marketing-strategy-growth",
+    index: "09",
+    title: "Marketing Strategy & Growth",
+    summary:
+      "Identify marketing opportunities and develop strategic approaches aligned with business objectives.",
+    deliverables: [
+      "Growth strategy",
+      "Market opportunity analysis",
+      "Audience acquisition planning",
+      "Marketing roadmaps",
+      "Performance optimisation",
+    ],
+    visualConcept: "Upward strategic growth architecture",
+  },
+  {
+    slug: "personal-branding-founder-visibility",
+    index: "10",
+    title: "Personal Branding & Founder Visibility",
+    summary:
+      "Help founders and professionals build distinctive personal brands and communicate expertise with confidence.",
+    deliverables: [
+      "Personal brand positioning",
+      "Founder storytelling",
+      "LinkedIn branding",
+      "Content strategy",
+      "Professional visibility",
+    ],
+    visualConcept: "Editorial founder voice & authority",
+  },
+];
+
+export const BRAND_CAPABILITY_SLUGS = [
+  "brand-strategy-positioning",
+  "branding-creative-direction",
+  "influencer-creator-marketing",
+  "digital-marketing",
+  "content-strategy-storytelling",
+  "campaign-planning-execution",
+  "brand-partnerships-collaborations",
+  "personal-branding-founder-visibility",
+] as const;
+
+export const BRAND_SEGMENTS = [
+  { title: "Startups", desc: "From early ideas to market-ready brands." },
+  { title: "Businesses", desc: "Growing businesses ready for their next chapter." },
+  { title: "Tech & SaaS", desc: "Technology, AI, and innovative digital products." },
+  { title: "Founders", desc: "Personal branding and executive visibility." },
+  { title: "Consumer Brands", desc: "Lifestyle, fashion, beauty, and retail." },
+  { title: "Emerging Ventures", desc: "New ideas across regional and global markets." },
+];
+
+export const BRAND_PROCESS_STEPS = [
+  { num: "01", title: "Discovery", desc: "Understand your brand, goals, audience, and challenges." },
+  { num: "02", title: "Strategy", desc: "Develop the right approach around business objectives." },
+  { num: "03", title: "Creative Direction", desc: "Shape messaging, creative concepts, and campaign angles." },
+  { num: "04", title: "Execution", desc: "Bring agreed strategy and deliverables to life." },
+  { num: "05", title: "Review & Growth", desc: "Measure performance and refine future initiatives." },
+];
+
+export const CREATOR_NICHES = [
+  "Tech & AI Creators",
+  "Lifestyle Creators",
+  "Beauty & Fashion",
+  "Business & Finance",
+  "Food & Travel",
+  "Education & Careers",
+  "Marketing & Branding",
+  "Fitness & Wellness",
+  "Gaming & Entertainment",
+  "Photography & Videography",
+  "Personal Branding",
+  "Other Niches",
+];
+
+export const CREATOR_OPPORTUNITIES = [
+  {
+    index: "01",
+    title: "Sponsored Content",
+    desc: "Paid posts and videos shaped around a brand’s goal and your authentic voice.",
+  },
+  {
+    index: "02",
+    title: "LinkedIn Collaborations",
+    desc: "Thought-led founder and creator perspectives built for professional feeds.",
+  },
+  {
+    index: "03",
+    title: "Product Launches",
+    desc: "Join launch campaigns for ambitious software and consumer products.",
+  },
+  {
+    index: "04",
+    title: "Brand Partnerships",
+    desc: "Recurring collaborations grounded in audience alignment and shared values.",
+  },
+  {
+    index: "05",
+    title: "UGC Campaigns",
+    desc: "Native creator-produced storytelling crafted for brand channels.",
+  },
+  {
+    index: "06",
+    title: "Long-term Collaborations",
+    desc: "Sustained partnerships rewarding deeper narrative craft over multiple campaigns.",
+  },
+];
+
+export const CREATOR_PROCESS_STEPS = [
+  { num: "01", title: "Register", desc: "Share your profile privately (no minimum followers required)." },
+  { num: "02", title: "Profile Review", desc: "Our team reviews your niche, voice, and audience privately." },
+  { num: "03", title: "Brand Matching", desc: "We identify relevant campaign opportunities that fit." },
+  { num: "04", title: "Collaboration", desc: "We align openly on expectations, timelines, and terms." },
+  { num: "05", title: "Create & Deliver", desc: "Execute campaigns smoothly in your own creative voice." },
+];
+
+export const WHY_DIFFERENTIATORS = [
+  {
+    title: "Strategy First, Execution Second",
+    desc: "Understand audience, objectives, positioning, and challenges before producing content or launching campaigns.",
+  },
+  {
+    title: "Creativity With Purpose",
+    desc: "Creativity must communicate clearly, build cultural relevance, and serve business goals.",
+  },
+  {
+    title: "The Right People, Not Just More People",
+    desc: "Assemble creators, designers, marketers, and specialists matched specifically to each brief.",
+  },
+  {
+    title: "One Connected Approach",
+    desc: "Align brand identity, storytelling, and creator partnerships under one unified direction.",
+  },
+  {
+    title: "Results Over Vanity Metrics",
+    desc: "Measure progress against agreed objectives—not inflated impressions alone.",
+  },
+  {
+    title: "A Partnership Mindset",
+    desc: "Operate as an extension of your team with transparent timelines and clear communication.",
+  },
+];
+
+export const WHY_SEQUENCE_STEPS = [
+  { index: "01", title: "Understand the brand", desc: "Listen first to goals, audience, and context." },
+  { index: "02", title: "Identify the opportunity", desc: "Find where the brand can stand apart." },
+  { index: "03", title: "Build the creative direction", desc: "Shape the core narrative, voice, and visual system." },
+  { index: "04", title: "Bring the right team together", desc: "Match creators and specialists to the brief." },
+  { index: "05", title: "Execute and measure", desc: "Deliver cleanly and track against agreed objectives." },
+  { index: "06", title: "Refine and grow", desc: "Carry verified learnings into the next campaign." },
+];
+
+export const MARQUEE_INDUSTRIES = [
+  "Technology & AI",
+  "SaaS & Startups",
+  "Finance & FinTech",
+  "E-commerce",
+  "Healthcare & Wellness",
+  "Education & EdTech",
+  "Lifestyle & Consumer",
+  "Professional Services",
+];
+
+export const CORE_VALUES = [
+  { title: "Clarity over complexity", desc: "Straightforward communication and clear expectations." },
+  { title: "Creativity with intention", desc: "Every creative choice supports a clear purpose." },
+  { title: "Transparency in partnerships", desc: "Honest scope, realistic timelines, and clear ownership." },
+  { title: "Quality over quantity", desc: "Thoughtful collaborations rather than noise." },
+  { title: "Continuous learning", desc: "Staying curious and adapting quickly to audience culture." },
+  { title: "Respect for every collaboration", desc: "Valuing brands, creators, and partners equally." },
+];
+
 export interface WorkPlaceholder {
   id: string;
   index: string;
   title: string;
   industry: string;
+  categoryTags: string[];
   objective: string;
+  approach: string;
   platforms: string[];
   status: string;
 }
 
-// Non-negotiable rule: Zero fabricated proof
+// Non-negotiable rule: Zero fabricated proof (explicit placeholders awaiting owner verification)
 export const WORK_PLACEHOLDERS: WorkPlaceholder[] = [
   {
     id: "case-placeholder-01",
     index: "01",
-    title: "Placeholder — Pending Owner Case Study",
-    industry: "SaaS & Emerging Technology",
-    objective: "Category launch and creator-led product storytelling",
-    platforms: ["LinkedIn", "YouTube", "X"],
-    status: "Awaiting genuine campaign data",
+    title: "Noca AI — Collaboration Slot (Pending Approval)",
+    industry: "AI & Document Automation",
+    categoryTags: ["linkedin", "ai"],
+    objective: "Category awareness and creator-led workflow storytelling on LinkedIn.",
+    approach: "Structured creator briefs focused on clarity for B2B operations leaders.",
+    platforms: ["LinkedIn"],
+    status: "Pending Owner Verification",
   },
   {
     id: "case-placeholder-02",
     index: "02",
-    title: "Placeholder — Pending Owner Case Study",
-    industry: "E-commerce & D2C",
-    objective: "Multi-creator launch wave and conversion storytelling",
-    platforms: ["Instagram", "YouTube Shorts"],
-    status: "Awaiting genuine campaign data",
+    title: "PAQT — Collaboration Slot (Pending Approval)",
+    industry: "LegalTech & Contracting",
+    categoryTags: ["legaltech", "linkedin"],
+    objective: "Product narrative introducing contracting automation for business teams.",
+    approach: "Editorial B2B framing awaiting verified screenshots and metrics.",
+    platforms: ["LinkedIn"],
+    status: "Pending Owner Verification",
   },
   {
     id: "case-placeholder-03",
     index: "03",
-    title: "Placeholder — Pending Owner Case Study",
-    industry: "FinTech & Consumer Apps",
-    objective: "Trust-led educational creator series",
-    platforms: ["YouTube", "Instagram", "LinkedIn"],
-    status: "Awaiting genuine campaign data",
+    title: "Be10X — Collaboration Slot (Pending Approval)",
+    industry: "AI & Social Media Campaign",
+    categoryTags: ["ai", "social"],
+    objective: "Accessible AI workflow storytelling across social creator channels.",
+    approach: "Multi-creator content collaboration awaiting owner approval before metrics release.",
+    platforms: ["Social Media"],
+    status: "Pending Owner Verification",
   },
 ];

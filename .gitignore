@@ -10,3 +10,4 @@ npm-debug.log*
 .agents
 GEMINI.md
 AGENTS.md
+.next-verify

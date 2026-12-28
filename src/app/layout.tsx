@@ -60,13 +60,30 @@ const caveat = localFont({
   display: "swap",
 });
 
+const playfairDisplay = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+  ],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Signal & Ko. | Make your brand impossible to ignore",
     template: "%s | Signal & Ko.",
   },
   description:
-    "Signal & Ko. connects ambitious brands with influential creators.",
+    "Signal & Ko. is a brand and marketing company helping ambitious brands grow through strategy, creativity, digital marketing, and meaningful creator collaborations.",
   icons: {
     icon: "/brand/favicon-mark.png",
   },
@@ -80,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable}`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${playfairDisplay.variable}`}
     >
       <body className="bg-[#080808] text-[#F4F0E8] antialiased selection:bg-[#EF4053] selection:text-white">
         <a href="#main-content" className="skip-link">

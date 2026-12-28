@@ -8,7 +8,13 @@ export const metadata: Metadata = {
     "Submit a brand campaign inquiry to Signal & Ko. Receive a tracked Reference ID immediately.",
 };
 
-export default function StartCampaignPage() {
+export default async function StartCampaignPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string; industry?: string }>;
+}) {
+  const params = await searchParams;
+
   return (
     <div className="bg-[#080808] text-[var(--text-ivory)]">
       <PageHeader
@@ -20,7 +26,10 @@ export default function StartCampaignPage() {
       <section className="py-[clamp(40px,6vw,90px)]">
         <div className="mx-auto grid max-w-[var(--container-max)] gap-10 px-[var(--container-pad)] lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <BrandInquiryForm />
+            <BrandInquiryForm
+              initialServiceSlug={params.service}
+              initialIndustry={params.industry}
+            />
           </div>
           <aside className="space-y-6 lg:col-span-4">
             <div className="rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#121212] p-6">

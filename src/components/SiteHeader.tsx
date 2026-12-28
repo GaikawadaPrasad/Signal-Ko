@@ -108,7 +108,7 @@ export function SiteHeader() {
               priority
               className="block h-[26px] w-auto object-contain"
             />
-            <span className="hidden font-display text-[8.5px] font-semibold uppercase leading-none tracking-[0.11em] text-[#EF4053] min-[1101px]:block">
+            <span className="hidden whitespace-nowrap font-display text-[8.5px] font-semibold uppercase leading-none tracking-[0.11em] text-[#EF4053] sm:block">
               Make your brand impossible to ignore
             </span>
           </Link>
@@ -116,9 +116,9 @@ export function SiteHeader() {
           {/* Center Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden flex-1 items-center justify-center min-[1101px]:flex"
+            className="hidden flex-1 items-center justify-center min-[1260px]:flex"
           >
-            <ul className="m-0 flex list-none items-center gap-[22px] p-0 font-display text-[14px] font-medium">
+            <ul className="m-0 flex list-none items-center gap-[clamp(12px,1.25vw,18px)] p-0 font-display text-[13.5px] font-medium">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isCurrent =
                   item.href === "/"
@@ -126,11 +126,11 @@ export function SiteHeader() {
                     : pathname.startsWith(item.href);
 
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className="whitespace-nowrap">
                     <Link
                       href={item.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`sk-nav-link ${
+                      className={`sk-nav-link whitespace-nowrap ${
                         isCurrent
                           ? "text-[#F4F0E8]"
                           : "text-[var(--text-secondary)] hover:text-[#F4F0E8]"
@@ -145,16 +145,16 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Dual Pathway CTAs */}
-          <div className="hidden items-center gap-[10px] min-[1101px]:flex">
+          <div className="hidden shrink-0 items-center gap-[10px] min-[1260px]:flex">
             <Link
               href="/start-a-campaign"
-              className="sk-btn sk-btn-red !min-h-[40px] !px-[16px] !text-[13px]"
+              className="sk-btn sk-btn-red whitespace-nowrap !min-h-[40px] !px-[16px] !text-[13px]"
             >
               For Brands
             </Link>
             <Link
               href="/join-as-creator"
-              className="sk-btn !min-h-[40px] !px-[16px] !text-[13px]"
+              className="sk-btn whitespace-nowrap !min-h-[40px] !px-[16px] !text-[13px]"
             >
               Join as a Creator
             </Link>
@@ -167,7 +167,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="ml-auto flex h-[44px] w-[46px] items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-transparent text-[#F4F0E8] transition-colors duration-150 hover:border-[#EF4053] min-[1101px]:hidden"
+            className="ml-auto flex h-[44px] w-[46px] items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-transparent text-[#F4F0E8] transition-colors duration-150 hover:border-[#EF4053] min-[1260px]:hidden"
           >
             <span className="sk-icon-morph" aria-hidden="true">
               <svg

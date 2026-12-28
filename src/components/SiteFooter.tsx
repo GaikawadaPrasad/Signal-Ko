@@ -108,6 +108,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/why" className={styles.footerLink}>
+                  Why Signal &amp; Ko.
+                </Link>
+              </li>
+              <li>
                 <Link href="/services" className={styles.footerLink}>
                   Services
                 </Link>
@@ -120,6 +125,11 @@ export function SiteFooter() {
               <li>
                 <Link href="/work" className={styles.footerLink}>
                   Our Work
+                </Link>
+              </li>
+              <li>
+                <Link href="/testimonials" className={styles.footerLink}>
+                  Testimonials
                 </Link>
               </li>
               <li>
@@ -192,8 +202,14 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/cookie" className={styles.footerLink}>
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/admin"
+                  prefetch={false}
                   className={`${styles.footerLink} ${styles.footerLinkMuted} ${styles.footerLinkAdmin}`}
                 >
                   Agency Admin

@@ -5,6 +5,24 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+.sk-italic-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #ef4053;
+  letter-spacing: -0.01em;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 *,
@@ -266,28 +284,6 @@ p {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.sk-btn-red::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  transform: translateX(-160%) skewX(-20deg);
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .sk-btn-red:hover::before {
-    transform: translateX(320%) skewX(-20deg);
-    transition: transform 520ms var(--ease-out);
-  }
-}
-
 .sk-btn .sk-ix {
   display: inline-block;
   font-size: 1em;
@@ -315,40 +311,6 @@ p {
   .group:hover .sk-btn:not(.sk-btn-red) {
     border-color: #f4f0e8;
     background-color: rgba(244, 240, 232, 0.08);
-  }
-}
-
-/* Signal & Ko. Editorial Display Gradient Text (Warm Ivory -> Coral Red) */
-.sk-gradient-text {
-  color: #ef4053;
-  background-image: linear-gradient(
-    95deg,
-    #f4f0e8 0%,
-    #ff9ba5 26%,
-    #ef4053 52%,
-    #f4f0e8 78%,
-    #ef4053 100%
-  );
-  background-size: 220% 100%;
-  background-position: 0% 50%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 550ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .sk-gradient-text:hover,
-  h1:hover .sk-gradient-text,
-  h2:hover .sk-gradient-text {
-    background-position: 42% 50%;
-  }
-}
-
-@media (forced-colors: active) {
-  .sk-gradient-text {
-    background-image: none;
-    -webkit-text-fill-color: currentColor;
   }
 }
 
@@ -610,30 +572,17 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sk-gradient-sweep {
-    from {
-      background-position: 100% 50%;
-    }
-    to {
-      background-position: 0% 50%;
-    }
-  }
-
-  .sk-gradient-text {
-    animation: sk-gradient-sweep 950ms var(--ease-out) 0.18s 1 both;
-  }
-
-  /* Directional Bidirectional IntersectionObserver Scroll Reveals */
+  /* Subtle Bidirectional IntersectionObserver Scroll Reveals (on-scale 12px rise) */
   .sk-sr {
     opacity: 0;
-    transform: translate3d(0, 36px, 0) scale(0.98);
+    transform: translate3d(0, 10px, 0);
     transition:
-      opacity 260ms var(--ease-in) 0ms,
-      transform 280ms var(--ease-in) 0ms;
+      opacity 240ms var(--ease-out) 0ms,
+      transform 260ms var(--ease-out) 0ms;
   }
 
   .sk-sr[data-variant="left"] {
-    transform: translate3d(-72px, 0, 0);
+    transform: translate3d(-12px, 0, 0);
   }
 
   .sk-sr[data-variant="right"] {
@@ -804,7 +753,7 @@ p {
     }
   }
 
-  /* CSS Scroll-Driven Animations (progress bar, hero parallax, timeline spine, gradient glide) */
+  /* CSS Scroll-Driven Animations (progress bar and timeline spine) */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes sk-progress-bar {
       from {
@@ -815,49 +764,17 @@ p {
       }
     }
 
-    @keyframes sk-hero-drift-kf {
-      from {
-        transform: translateY(0);
-      }
-      to {
-        transform: translateY(-28px);
-      }
-    }
-
-    @keyframes sk-gradient-scroll-kf {
-      from {
-        background-position: 100% 50%;
-      }
-      to {
-        background-position: 0% 50%;
-      }
-    }
-
     .sk-scroll-progress {
       position: absolute;
       left: 0;
       right: 0;
       bottom: -1px;
       height: 2px;
-      background: linear-gradient(90deg, #f4f0e8 0%, #ef4053 100%);
+      background-color: #ef4053;
       transform-origin: left;
       pointer-events: none;
       animation: sk-progress-bar auto linear both;
       animation-timeline: scroll(root);
-    }
-
-    .sk-gradient-scroll {
-      animation: sk-gradient-scroll-kf auto linear both;
-      animation-timeline: view();
-      animation-range: entry 15% cover 48%;
-    }
-
-    @media (min-width: 960px) {
-      .sk-hero-parallax {
-        animation: sk-hero-drift-kf auto linear both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
-      }
     }
 
     @keyframes sk-spine-grow-kf {
@@ -877,37 +794,25 @@ p {
     }
   }
 
-  /* Live Signal Dot & Active Hero Slash Motion */
-  @keyframes sk-ping-dot {
-    0% {
-      transform: scale(1);
-      opacity: 0.75;
+  @keyframes sk-hero-pu {
+    from {
+      transform: scale(0.3);
+      opacity: 0.7;
     }
-    70%,
-    100% {
-      transform: scale(2.4);
+    to {
+      transform: scale(1.15);
       opacity: 0;
     }
   }
 
-  @keyframes sk-slash-breathe {
-    0%,
-    100% {
-      opacity: 0.24;
-      transform: translateY(0);
-    }
-    50% {
-      opacity: 0.56;
-      transform: translateY(-2px);
-    }
+  .sk-hero-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-hero-pu 4.5s ease-out infinite;
   }
 
-  .sk-signal-ping {
-    animation: sk-ping-dot 2.1s var(--ease-out) infinite;
-  }
-
-  .sk-slash-breathe {
-    animation: sk-slash-breathe 3.8s ease-in-out infinite;
+  .sk-hero-pulse-delay {
+    animation-delay: 2.2s;
   }
 }
 
@@ -995,11 +900,6 @@ body::after {
   }
 }
 
-.sk-text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 240, 232, 0.36);
-}
-
 /* Warm Ivory (#F7F2E9) Magazine Spread Ledger Row */
 .sk-ledger-row-light {
   position: relative;
@@ -1050,7 +950,7 @@ body::after {
 .sk-timeline-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #f4f0e8 0%, #ef4053 100%);
+  background-color: #ef4053;
 }
 
 .ind-item {
@@ -1108,4 +1008,26 @@ select:focus,
 textarea:focus {
   border-color: #f4f0e8;
   background-color: #101014;
+}
+
+@keyframes sk-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-marquee-paused-reduced {
+    animation: none !important;
+  }
+
+  .sk-hero-pulse,
+  .sk-hero-pulse-delay {
+    animation: none;
+    opacity: 0.25;
+    transform: none;
+  }
 }

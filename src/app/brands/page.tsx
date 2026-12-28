@@ -1,84 +1,104 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CoralCtaBand } from "@/components/CoralCtaBand";
 import { PageHeader } from "@/components/PageHeader";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { ServicesExplorer } from "@/components/ServicesExplorer";
+import {
+  BRAND_CAPABILITY_SLUGS,
+  BRAND_PROCESS_STEPS,
+  BRAND_SEGMENTS,
+  CANONICAL_SERVICES,
+} from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "For Brands",
   description:
-    "Be the brand they talk about. Tell us your goal and we will recommend creators, platforms and a plan.",
+    "Your brand deserves to be impossible to ignore. Brand strategy, creative direction, and curated creator campaigns.",
 };
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Send a brief",
-    desc: "Share goals, audience and budget range.",
-  },
-  {
-    num: "02",
-    title: "We review",
-    desc: "We reply with questions or ideas.",
-  },
-  {
-    num: "03",
-    title: "Match",
-    desc: "We shortlist relevant creators.",
-  },
-  {
-    num: "04",
-    title: "Confirm",
-    desc: "Scope, rates and timeline are agreed separately.",
-  },
-  {
-    num: "05",
-    title: "Launch",
-    desc: "We coordinate and report.",
-  },
-];
+const BRAND_ITEMS = CANONICAL_SERVICES.filter((svc) =>
+  (BRAND_CAPABILITY_SLUGS as readonly string[]).includes(svc.slug)
+);
 
 export default function BrandsPage() {
   return (
     <div className="bg-[#080808] text-[#F4F0E8]">
       <PageHeader
         eyebrow="For Brands"
-        title="Be the brand they talk about."
-        description="Tell us your goal. We will recommend creators, platforms and a plan."
+        title="Your brand deserves to be impossible to ignore."
+        description="Whether you are launching a new product, building presence, or scaling creator-led campaigns, Signal & Ko. unites strategy, creativity, and casting."
       >
         <Link href="/start-a-campaign" className="sk-btn sk-btn-red">
-          Start a campaign
-          <span className="sk-ix" aria-hidden="true">
-            ↗
-          </span>
+          Start a Campaign
+        </Link>
+        <Link href="/services" className="sk-btn">
+          Explore Our Services
         </Link>
       </PageHeader>
 
-      <section className="py-[clamp(56px,9vw,112px)]">
+      {/* Built for ambitious brands */}
+      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#0c0c0e] py-[clamp(56px,8vw,108px)]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
-          <h2 className="mb-[clamp(24px,3vw,36px)] font-display text-[clamp(30px,4.4vw,56px)] font-semibold leading-[1.03]">
-            How it works
+          <p className="mb-3 font-display text-xs font-medium text-[#EF4053]">
+            Who we work with
+          </p>
+          <h2 className="mb-10 font-display text-[clamp(30px,4.2vw,52px)] font-semibold leading-[1.04]">
+            Built for ambitious brands.
           </h2>
-          <div className="sk-timeline-track mb-5 hidden min-[801px]:block" aria-hidden="true">
-            <div className="sk-timeline-fill" />
-          </div>
-          <div className="sk-steps-grid grid grid-cols-1 gap-8 pt-2 min-[801px]:grid-cols-5">
-            {STEPS.map((s, idx) => (
-              <ScrollReveal key={s.num} variant="left" delayMs={idx * 55} className="sk-step-col">
-                <span className="sk-step-num mb-3 inline-flex items-center gap-2 font-display text-xs font-medium text-[#EF4053] tabular-nums">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#EF4053]" aria-hidden="true" />
-                  <span>{s.num}</span>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {BRAND_SEGMENTS.map((seg, idx) => (
+              <div
+                key={seg.title}
+                className="h-full rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#121216] p-6 transition-colors hover:border-[rgba(239,64,83,0.48)]"
+              >
+                <span className="mb-3 block font-display text-xs font-medium text-[#EF4053] tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mb-2 font-display text-[clamp(20px,2vw,24px)] font-medium">
-                  {s.title}
+                <h3 className="font-display text-xl font-medium text-[#F4F0E8]">
+                  {seg.title}
                 </h3>
-                <p className="m-0 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {s.desc}
+                <p className="mt-2 mb-0 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {seg.desc}
                 </p>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Brand Build Capabilities Explorer */}
+      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#080808] py-[clamp(56px,8vw,108px)]">
+        <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <p className="mb-3 font-display text-xs font-medium text-[#EF4053]">
+            What we can build together
+          </p>
+          <h2 className="mb-10 font-display text-[clamp(30px,4.2vw,52px)] font-semibold leading-[1.04]">
+            More than a campaign. A brand partnership.
+          </h2>
+          <ServicesExplorer items={BRAND_ITEMS} ctaPrefix="/start-a-campaign" />
+        </div>
+      </section>
+
+      {/* 5-step process timeline */}
+      <section className="border-t border-[rgba(244,240,232,0.12)] bg-[#0c0c0e] py-[clamp(56px,8vw,108px)]">
+        <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <ProcessTimeline
+            eyebrow="Collaboration Process"
+            heading="From first conversation to final execution."
+            steps={BRAND_PROCESS_STEPS}
+          />
+        </div>
+      </section>
+
+      <CoralCtaBand
+        eyebrow="Brand Enquiry"
+        headline="Ready to make your brand impossible to ignore?"
+        body="Submitting a brief initiates a campaign inquiry—not a confirmed booking or guarantee of creator availability."
+        ctaLabel="Start a Campaign"
+        ctaHref="/start-a-campaign"
+      />
     </div>
   );
 }

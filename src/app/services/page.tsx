@@ -1,94 +1,50 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AboutAndIndustriesSection } from "@/components/IndustriesSection";
+import { CoralCtaBand } from "@/components/CoralCtaBand";
+import { OurApproachScroll } from "@/components/OurApproachScroll";
 import { PageHeader } from "@/components/PageHeader";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ServicesExplorer } from "@/components/ServicesExplorer";
+import { CANONICAL_SERVICES } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Our Services",
   description:
-    "Influencer marketing, creator partnerships, campaign strategy and execution, content strategy, and brand collaborations.",
+    "Ten integrated capabilities spanning brand strategy, creative direction, influencer marketing, digital growth, and founder positioning.",
 };
-
-const SERVICES = [
-  {
-    index: "01",
-    title: "Influencer marketing",
-    detail:
-      "Campaign planning, creator identification, outreach coordination and execution support.",
-  },
-  {
-    index: "02",
-    title: "Creator partnerships",
-    detail:
-      "Connect brands with relevant creators based on campaign goals and audience fit.",
-  },
-  {
-    index: "03",
-    title: "Campaign strategy & execution",
-    detail:
-      "Objectives, brief development, creator coordination, timelines and reporting.",
-  },
-  {
-    index: "04",
-    title: "Content strategy",
-    detail:
-      "Campaign messaging, content directions and platform-aware storytelling.",
-  },
-  {
-    index: "05",
-    title: "Brand collaborations",
-    detail: "Develop meaningful creator-led collaborations.",
-  },
-];
 
 export default function ServicesPage() {
   return (
     <div className="bg-[#080808] text-[#F4F0E8]">
       <PageHeader
-        eyebrow="Capabilities"
-        title="Five ways we make noise."
-      />
+        eyebrow="Our Services"
+        title="Ideas need more than attention."
+        description="We bring strategy, creativity, and influence together to help brands find their voice, reach the right people, and create meaningful impact."
+      >
+        <span className="sk-italic-accent block w-full text-2xl sm:text-3xl">
+          They need direction.
+        </span>
+        <a href="#services-explorer" className="sk-btn sk-btn-red mt-2">
+          Explore Our Services
+        </a>
+      </PageHeader>
 
-      <section className="py-[clamp(40px,6vw,88px)]">
+      <section
+        id="services-explorer"
+        className="border-t border-[rgba(244,240,232,0.12)] bg-[#0c0c0e] py-[clamp(56px,8vw,108px)]"
+      >
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
-          <ul className="m-0 list-none divide-y divide-[rgba(244,240,232,0.12)] border-y border-[rgba(244,240,232,0.12)] p-0">
-            {SERVICES.map((svc, idx) => (
-              <li
-                key={svc.index}
-                className="sk-ledger-row py-8 pl-4 pr-2"
-              >
-                <ScrollReveal
-                  variant="left"
-                  delayMs={idx * 55}
-                  className="grid gap-3 sm:grid-cols-12 sm:items-baseline sm:gap-8"
-                >
-                  <span className="sk-ledger-index font-display text-xs font-medium text-[#EF4053] tabular-nums sm:col-span-2">
-                    {svc.index}
-                  </span>
-                  <h2 className="sk-ledger-title m-0 font-display text-[clamp(22px,2.4vw,30px)] font-medium text-[#F4F0E8] sm:col-span-5">
-                    {svc.title}
-                  </h2>
-                  <p className="m-0 text-base leading-relaxed text-[var(--text-secondary)] sm:col-span-5">
-                    {svc.detail}
-                  </p>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-10">
-            <Link href="/start-a-campaign" className="sk-btn sk-btn-red">
-              Start a campaign
-              <span className="sk-ix" aria-hidden="true">
-                ↗
-              </span>
-            </Link>
-          </p>
+          <ServicesExplorer items={CANONICAL_SERVICES} ctaPrefix="/start-a-campaign" />
         </div>
       </section>
 
-      <AboutAndIndustriesSection />
+      <OurApproachScroll />
+
+      <CoralCtaBand
+        eyebrow="Let’s build something meaningful"
+        headline="Have something in mind? Let’s make it happen."
+        body="Tell us what you are building and explore what we can create together."
+        ctaLabel="Start a Campaign"
+        ctaHref="/start-a-campaign"
+      />
     </div>
   );
 }
