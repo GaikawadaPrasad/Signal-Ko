@@ -67,25 +67,11 @@ export function SiteFooter() {
 
       <div className={styles.inner}>
         <div className={styles.columns}>
-          {/* Editorial masthead thesis without duplicating the closing wordmark below */}
+          {/* Editorial masthead thesis */}
           <div
             className={`${styles.brandCol} ${styles.revealCol}`}
             style={{ "--col-delay": "0ms" } as React.CSSProperties}
           >
-            <svg
-              viewBox="0 0 24 14"
-              fill="none"
-              aria-hidden="true"
-              className={styles.signalSlashes}
-              focusable="false"
-            >
-              <path
-                d="M3 13L10 1M13.5 13L20.5 1"
-                stroke="#EF4053"
-                strokeWidth="1.8"
-                strokeLinecap="square"
-              />
-            </svg>
             <p className={styles.tagline}>
               Make your brand impossible to ignore.
             </p>
@@ -219,20 +205,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Monumental Warm Ivory closing brand signature */}
-        <div className={styles.giantWrap} aria-hidden="true">
-          <div className={styles.giantMask}>
-            <p className={styles.giantWordmark}>SIGNAL &amp; KO.</p>
-          </div>
-        </div>
-
-        {/* Bottom colophon & architectural motion toggle (floating dock handles Back to Top) */}
+        {/* Bottom colophon */}
         <div className={styles.bottom}>
           <p className={styles.copyright} suppressHydrationWarning>
             © {new Date().getFullYear()} Signal &amp; Ko. All rights reserved.
           </p>
-
-          
         </div>
       </div>
     </footer>

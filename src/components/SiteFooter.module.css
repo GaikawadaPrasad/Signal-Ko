@@ -111,7 +111,7 @@
   display: grid;
   grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3.2vw, 48px);
-  padding-bottom: clamp(24px, 3vw, 40px);
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
 
 .brandCol {
@@ -119,13 +119,6 @@
   flex-direction: column;
   align-items: flex-start;
   max-width: 34ch;
-}
-
-.signalSlashes {
-  display: block;
-  width: 24px;
-  height: 14px;
-  margin-bottom: 12px;
 }
 
 .tagline {
@@ -234,32 +227,6 @@
   transform: scaleX(1);
 }
 
-/* Monumental full-bleed Warm Ivory closing display mark across the silk horizon */
-.giantWrap {
-  container-type: inline-size;
-  overflow: hidden;
-  padding-top: clamp(16px, 2.4vw, 36px);
-  padding-bottom: clamp(20px, 2.8vw, 40px);
-}
-
-.giantMask {
-  overflow: hidden;
-  padding-block: 0.06em;
-}
-
-.giantWordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.15rem, 16.3cqi, 15.8rem);
-  line-height: 0.92;
-  letter-spacing: -0.052em;
-  text-align: center;
-  white-space: nowrap;
-  color: #f4f0e8;
-  user-select: none;
-}
-
 /* Crisp bottom colophon — keeps bottom-right clear of fixed WhatsApp & Back-to-Top dock */
 .bottom {
   display: flex;
@@ -291,19 +258,6 @@
   }
 
   .footer[data-inview="true"] .revealCol {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .giantWordmark {
-    opacity: 0;
-    transform: translate3d(0, 108%, 0);
-    transition:
-      opacity 700ms var(--ease-out) 160ms,
-      transform 980ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
-  }
-
-  .footer[data-inview="true"] .giantWordmark {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
@@ -368,16 +322,6 @@
   .footerLink {
     font-size: 14px;
     min-height: 44px;
-  }
-
-  .giantWrap {
-    padding-top: 12px;
-    padding-bottom: 16px;
-  }
-
-  .giantWordmark {
-    font-size: clamp(2rem, 15.8cqi, 4.8rem);
-    letter-spacing: -0.048em;
   }
 
   .liquidShade {
@@ -450,7 +394,6 @@
 
   .liquidCanvas,
   .revealCol,
-  .giantWordmark,
   .bottom,
   .footerLink,
   .footerLink::after {
@@ -458,7 +401,6 @@
   }
 
   .revealCol,
-  .giantWordmark,
   .bottom {
     opacity: 1 !important;
     transform: none !important;

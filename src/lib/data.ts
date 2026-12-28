@@ -51,7 +51,6 @@ export const INDUSTRIES_WE_WORK_ACROSS: string[] = [
   "Food & Beverage",
   "Travel & Hospitality",
   "Professional Services",
-  "And many more.",
 ];
 
 // PDF Pages 5–12 — Complete verbatim Founder Story (all paragraphs preserved without trimming or rewriting)
