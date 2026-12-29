@@ -62,21 +62,21 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
   };
 
   return (
-    <div className="mx-auto max-w-[460px] rounded-xl border border-white/[0.08] bg-[#19191b] p-8">
+    <div className="sk-spotlight-card mx-auto max-w-[460px] rounded-[18px] border border-[rgba(245,241,232,0.12)] p-8 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#ef4053]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#EF4053]">
           <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span>Agency workspace</span>
         </span>
-        <span className="text-xs text-[#85858b]">
+        <span className="text-xs text-[#7F7B74]">
           {authMode === "supabase" ? "Supabase Auth" : "Local Dev Auth"}
         </span>
       </div>
 
-      <h2 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#ededed]">
+      <h2 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#F5F1E8]">
         Admin Sign In
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#a1a1a6]">
+      <p className="mt-2 text-sm leading-relaxed text-[#ACA8A0]">
         Sign in with an authorized Signal &amp; Ko. administrator account to review
         brand inquiries, private creator profiles, and campaign shortlists.
       </p>
@@ -85,9 +85,9 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-[#ef4053] bg-[#ef4053]/10 px-4 py-3 text-sm text-[#ededed]"
+            className="flex items-start gap-2.5 rounded-[10px] border border-[#EF4053] bg-[#EF4053]/10 px-4 py-3 text-sm text-[#F5F1E8]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4053]" strokeWidth={1.5} aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
@@ -95,10 +95,10 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         <div>
           <label
             htmlFor="admin-email"
-            className="block font-display text-sm font-medium text-[#ededed]"
+            className="block font-display text-sm font-medium text-[#F5F1E8]"
           >
             Work email{" "}
-            {authMode === "supabase" && <span className="text-[#ef4053]">*</span>}
+            {authMode === "supabase" && <span className="text-[#EF4053]">*</span>}
           </label>
           <input
             id="admin-email"
@@ -112,7 +112,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
               setEmail(e.target.value);
               if (error) setError("");
             }}
-            className="mt-2 h-11 w-full rounded-lg border border-white/[0.14] bg-[#141415] px-4 text-[#ededed]"
+            className="mt-2 h-11 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] px-4 text-[#F5F1E8]"
             placeholder="admin@signalandko.com"
           />
         </div>
@@ -120,9 +120,9 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         <div>
           <label
             htmlFor="admin-password"
-            className="block font-display text-sm font-medium text-[#ededed]"
+            className="block font-display text-sm font-medium text-[#F5F1E8]"
           >
-            Password <span className="text-[#ef4053]">*</span>
+            Password <span className="text-[#EF4053]">*</span>
           </label>
           <div className="relative mt-2">
             <input
@@ -136,7 +136,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
                 setPassword(e.target.value);
                 if (error) setError("");
               }}
-              className="h-11 w-full rounded-lg border border-white/[0.14] bg-[#141415] pl-4 pr-12 text-[#ededed]"
+              className="h-11 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] pl-4 pr-12 text-[#F5F1E8]"
               placeholder="Password"
             />
             <button
@@ -144,7 +144,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
-              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:text-[#ededed]"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#7F7B74] transition-colors hover:text-[#F5F1E8]"
             >
               <span className="sk-icon-morph" aria-hidden="true">
                 <Eye className={`sk-icon-layer h-4 w-4 ${!showPassword ? "is-active" : ""}`} strokeWidth={1.5} />

@@ -38,7 +38,7 @@ export function WhySequenceTimeline({ steps }: WhySequenceTimelineProps) {
       if (!listEl) return;
 
       const rect = listEl.getBoundingClientRect();
-      const triggerY = window.innerHeight * 0.62;
+      const triggerY = window.innerHeight * 0.72;
       const startY = rect.top;
       const totalSpan = Math.max(1, rect.height - 24);
       const raw = (triggerY - startY) / totalSpan;

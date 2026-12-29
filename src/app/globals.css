@@ -38,8 +38,8 @@ dialog::backdrop {
 }
 
 [data-admin-workspace="true"] {
-  --scrollbar-thumb: #7a7a86;
-  --scrollbar-track: #141415;
+  --scrollbar-thumb: #767682;
+  --scrollbar-track: #060607;
 }
 
 @media (prefers-contrast: more) {

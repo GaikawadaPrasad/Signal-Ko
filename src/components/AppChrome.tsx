@@ -16,9 +16,12 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
 
   if (isAdminRoute) {
     return (
-      <main id="main-content" tabIndex={-1} className="min-h-dvh">
-        {children}
-      </main>
+      <>
+        <PointerSpotlight />
+        <main id="main-content" tabIndex={-1} className="min-h-dvh">
+          {children}
+        </main>
+      </>
     );
   }
 
