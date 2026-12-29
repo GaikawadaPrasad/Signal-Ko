@@ -148,13 +148,13 @@ export function SiteHeader() {
           <div className="hidden shrink-0 items-center gap-[10px] min-[1260px]:flex">
             <Link
               href="/start-a-campaign"
-              className="sk-btn sk-btn-red whitespace-nowrap !min-h-[40px] !px-[16px] !text-[13px]"
+              className="sk-btn sk-btn-red whitespace-nowrap !min-h-[40px] !px-[20px] !text-[14px]"
             >
               For Brands
             </Link>
             <Link
               href="/join-as-creator"
-              className="sk-btn whitespace-nowrap !min-h-[40px] !px-[16px] !text-[13px]"
+              className="sk-btn whitespace-nowrap !min-h-[40px] !px-[20px] !text-[14px]"
             >
               Join as a Creator
             </Link>
@@ -167,7 +167,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="ml-auto flex h-[44px] w-[46px] items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-transparent text-[#F4F0E8] transition-colors duration-150 hover:border-[#EF4053] min-[1260px]:hidden"
+            className="ml-auto flex h-[44px] w-[44px] items-center justify-center rounded-[10px] border border-[rgba(244,240,232,0.22)] bg-[rgba(255,255,255,0.03)] text-[#F4F0E8] transition-colors duration-150 hover:border-[#EF4053] min-[1260px]:hidden"
           >
             <span className="sk-icon-morph" aria-hidden="true">
               <svg
@@ -235,7 +235,7 @@ export function SiteHeader() {
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.22)] font-display text-lg text-[#F4F0E8] hover:border-[#EF4053] hover:text-[#EF4053]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[rgba(244,240,232,0.22)] font-display text-lg text-[#F4F0E8] transition-colors hover:border-[#EF4053] hover:text-[#EF4053]"
               >
                 ×
               </button>
@@ -279,14 +279,14 @@ export function SiteHeader() {
             <Link
               href="/start-a-campaign"
               onClick={closeMenu}
-              className="sk-btn sk-btn-red !w-full !min-h-[50px]"
+              className="sk-btn sk-btn-red !w-full !min-h-[52px]"
             >
               For Brands
             </Link>
             <Link
               href="/join-as-creator"
               onClick={closeMenu}
-              className="sk-btn !w-full !min-h-[50px]"
+              className="sk-btn !w-full !min-h-[52px]"
             >
               Join as a Creator
             </Link>

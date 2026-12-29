@@ -470,7 +470,7 @@ export function CreatorRegistrationForm() {
           <button
             type="button"
             onClick={addPlatformRow}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] px-3 py-1.5 font-display text-xs font-medium text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
+            className="sk-chip inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[rgba(245,241,232,0.02)] px-4 py-1.5 font-sans text-xs font-medium text-[var(--text-ivory)] hover:border-[var(--accent-red)]"
           >
             <Plus className="h-3.5 w-3.5 text-[var(--accent-red)]" />
             <span>Add Platform</span>
@@ -550,7 +550,7 @@ export function CreatorRegistrationForm() {
                     type="button"
                     onClick={() => removePlatformRow(idx)}
                     aria-label={`Remove platform ${idx + 1}`}
-                    className="inline-flex h-11 w-full items-center justify-center rounded-[2px] border border-[var(--border-hairline)] text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
+                    className="sk-chip inline-flex h-11 w-full items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>

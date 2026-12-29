@@ -47,7 +47,7 @@ export default function AboutPage() {
               with audiences and create meaningful market impact.
             </p>
             <p className="mt-6">
-              <Link href="/#founder" className="sk-btn text-[#F4F0E8]">
+              <Link href="#founder" className="sk-btn text-[#F4F0E8]">
                 Read the founder’s story
               </Link>
             </p>

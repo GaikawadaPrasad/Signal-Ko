@@ -58,7 +58,7 @@ export function FloatingBackToTop() {
         aria-label="Scroll back to top"
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
-        className="sk-chip inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.28)] bg-[#121215]/95 text-[#F4F0E8] backdrop-blur-md transition-colors duration-150 hover:border-[#EF4053] hover:bg-[#1a1a1f]"
+        className="sk-chip inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(244,240,232,0.22)] bg-[#121215]/95 text-[#F4F0E8] shadow-[0_8px_24px_rgba(0,0,0,0.48)] backdrop-blur-md transition-colors duration-150 hover:border-[#EF4053] hover:bg-[#1a1a1f]"
       >
         <ArrowUp className="h-4 w-4 text-[#EF4053]" aria-hidden="true" />
       </button>

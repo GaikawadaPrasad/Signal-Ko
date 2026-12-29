@@ -157,7 +157,7 @@ export function ServicesExplorer({
                 </div>
                 <Link
                   href={`${ctaPrefix}?service=${encodeURIComponent(item.slug)}`}
-                  className="sk-btn sk-btn-red !min-h-[40px] !px-4 !text-[13px]"
+                  className="sk-btn sk-btn-red"
                 >
                   <span>Discuss This Service</span>
                 </Link>
@@ -200,7 +200,7 @@ export function ServicesExplorer({
         <div className="mt-6">
           <Link
             href={`${ctaPrefix}?service=${encodeURIComponent(activeItem.slug)}`}
-            className="sk-btn sk-btn-red !min-h-[44px] !px-5 !text-sm"
+            className="sk-btn sk-btn-red"
           >
             <span>Discuss This Service</span>
           </Link>

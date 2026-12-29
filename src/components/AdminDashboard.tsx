@@ -476,14 +476,14 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/"
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#a1a1a6] no-underline transition-colors hover:border-white/[0.24] hover:text-[#ededed]"
+              className="sk-btn !min-h-[36px] !px-3 !text-xs"
             >
               View site
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-[#ef4053] hover:text-[#ef4053]"
+              className="sk-btn !min-h-[36px] !px-3 !text-xs"
             >
               <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Sign out</span>
@@ -555,7 +555,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                 type="button"
                 onClick={() => fetchOverview(true)}
                 aria-label="Refresh records"
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#a1a1a6] transition-colors hover:border-white/[0.24] hover:text-[#ededed]"
+                className="sk-btn !min-h-[36px] !px-3.5 !text-xs"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-[#ef4053]" : ""}`}
@@ -568,7 +568,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#ededed] lg:hidden"
+                className="sk-btn !min-h-[36px] !px-3.5 !text-xs lg:hidden"
               >
                 <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Sign out</span>
@@ -577,7 +577,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
           </div>
 
           {/* Mobile Section Bar */}
-          <div className="flex gap-1 overflow-x-auto border-t border-white/[0.08] px-4 py-2 lg:hidden">
+          <div className="flex gap-1.5 overflow-x-auto border-t border-white/[0.08] px-4 py-2 lg:hidden">
             {navItems.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -588,10 +588,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                     setActiveSection(item.id);
                     setStatusFilter("ALL");
                   }}
-                  className={`min-h-9 shrink-0 rounded-lg px-3 text-xs font-medium ${
+                  className={`sk-chip min-h-9 shrink-0 rounded-full border px-3.5 text-xs font-medium ${
                     active
-                      ? "bg-[#232325] text-[#ededed]"
-                      : "border border-white/[0.12] text-[#a1a1a6]"
+                      ? "border-[#ef4053]/60 bg-[#232325] text-[#ededed]"
+                      : "border-white/[0.12] text-[#a1a1a6]"
                   }`}
                 >
                   {item.label}
@@ -1012,10 +1012,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                         <button
                                           type="button"
                                           onClick={() => handleToggleShortlist(cr.id)}
-                                          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
+                                          className={`sk-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs transition-colors ${
                                             isShortlisted
-                                              ? "bg-[#d92b3f] text-white"
-                                              : "border border-white/[0.14] bg-[#232325] text-[#ededed] hover:border-white/[0.3]"
+                                              ? "bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                                              : "border border-white/[0.16] bg-[#232325] font-medium text-[#ededed] hover:border-[#ef4053]"
                                           } ${recentSavedId === cr.id ? "sk-save-pulse" : ""}`}
                                         >
                                           {isShortlisted ? (
@@ -1247,7 +1247,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                               setActiveInquiryForShortlist(selectedInquiry.id);
                               setActiveSection("creators");
                             }}
-                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#232325] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-white/[0.26]"
+                            className="sk-btn !min-h-[38px] !px-4 !text-xs"
                           >
                             <Users className="h-3.5 w-3.5 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
                             <span>Cast creators</span>
@@ -1256,7 +1256,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             type="button"
                             disabled={savingNote}
                             onClick={handleSaveNotes}
-                            className="inline-flex h-9 items-center rounded-lg bg-[#d92b3f] px-4 text-xs font-medium text-white transition-colors hover:bg-[#ef4053] disabled:opacity-60"
+                            className="sk-btn sk-btn-red !min-h-[38px] !px-4 !text-xs disabled:opacity-60"
                           >
                             {savingNote ? "Saving..." : "Save note"}
                           </button>
@@ -1371,7 +1371,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             <button
                               type="button"
                               onClick={() => handleToggleShortlist(selectedCreator.id)}
-                              className="inline-flex h-9 items-center rounded-lg border border-white/[0.12] bg-[#232325] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-white/[0.26]"
+                              className="sk-btn !min-h-[38px] !px-4 !text-xs"
                             >
                               {shortlists.some(
                                 (s) =>
@@ -1388,7 +1388,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             type="button"
                             disabled={savingNote}
                             onClick={handleSaveNotes}
-                            className="inline-flex h-9 items-center rounded-lg bg-[#d92b3f] px-4 text-xs font-medium text-white transition-colors hover:bg-[#ef4053] disabled:opacity-60"
+                            className="sk-btn sk-btn-red !min-h-[38px] !px-4 !text-xs disabled:opacity-60"
                           >
                             {savingNote ? "Saving..." : "Save note"}
                           </button>
@@ -1415,7 +1415,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                         href={`mailto:${selectedMessage.email}?subject=${encodeURIComponent(
                           `Re: ${selectedMessage.subject}`
                         )}`}
-                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.14] bg-[#232325] px-4 text-xs font-medium text-[#ededed] no-underline transition-colors hover:border-white/[0.28]"
+                        className="sk-btn !min-h-[38px] !px-4 !text-xs"
                       >
                         <Mail className="h-3.5 w-3.5 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
                         <span>Reply via email</span>

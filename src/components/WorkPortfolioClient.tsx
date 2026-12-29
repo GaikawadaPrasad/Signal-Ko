@@ -90,10 +90,10 @@ export function WorkPortfolioClient() {
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(cat.id)}
-              className={`min-h-[42px] cursor-pointer rounded-[2px] border px-4 font-display text-xs font-semibold uppercase tracking-[0.06em] transition-colors ${
+              className={`sk-chip min-h-[42px] cursor-pointer rounded-full border px-5 font-sans text-xs transition-colors ${
                 active
-                  ? "border-[#EF4053] bg-[#EF4053] text-[#111117]"
-                  : "border-[rgba(244,240,232,0.22)] bg-transparent text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
+                  ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                  : "border-[rgba(244,240,232,0.22)] bg-[rgba(245,241,232,0.02)] font-medium text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
               }`}
             >
               {cat.label}
@@ -114,7 +114,7 @@ export function WorkPortfolioClient() {
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className="sk-btn mt-4 !min-h-[40px] !text-[13px]"
+            className="sk-btn mt-4 !min-h-[42px] !px-5 !text-[14px]"
           >
             Show all slots
           </button>
@@ -150,7 +150,7 @@ export function WorkPortfolioClient() {
                 <button
                   type="button"
                   onClick={() => setSelectedWork(work)}
-                  className="sk-btn mt-5 self-start !min-h-[40px] !px-4 !text-[13px]"
+                  className="sk-btn mt-5 self-start !min-h-[42px] !px-5 !text-[14px]"
                 >
                   View Example Brief
                 </button>
@@ -189,7 +189,7 @@ export function WorkPortfolioClient() {
                 aria-label="Close example brief"
                 onClick={() => setSelectedWork(null)}
                 autoFocus
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.24)] bg-transparent text-lg text-[#F4F0E8] hover:border-[#EF4053]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[rgba(244,240,232,0.22)] bg-[rgba(255,255,255,0.03)] text-lg text-[#F4F0E8] transition-colors hover:border-[#EF4053]"
               >
                 ×
               </button>

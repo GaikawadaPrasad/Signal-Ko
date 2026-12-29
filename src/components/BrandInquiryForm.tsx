@@ -564,10 +564,10 @@ export function BrandInquiryForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleService(svc)}
-                className={`sk-chip min-h-[40px] cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-display text-xs font-medium ${
+                className={`sk-chip min-h-[40px] cursor-pointer rounded-full border px-4 py-1.5 font-sans text-xs font-medium ${
                   active
-                    ? "border-[#EF4053] bg-[#EF4053] text-[#111117] font-semibold"
-                    : "border-[var(--border-strong)] bg-[#080808] text-[var(--text-secondary)] hover:border-[#EF4053]"
+                    ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] text-[#060607] font-semibold"
+                    : "border-[var(--border-strong)] bg-[rgba(245,241,232,0.02)] text-[var(--text-secondary)] hover:border-[#EF4053]"
                 }`}
               >
                 {svc}

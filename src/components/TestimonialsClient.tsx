@@ -91,10 +91,10 @@ export function TestimonialsClient() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(cat.id)}
-                className={`min-h-[40px] cursor-pointer rounded-[2px] border px-4 font-display text-xs font-medium transition-colors ${
+                className={`sk-chip min-h-[42px] cursor-pointer rounded-full border px-5 font-sans text-xs transition-colors ${
                   active
-                    ? "border-[#EF4053] bg-[#EF4053] text-[#111117]"
-                    : "border-[rgba(244,240,232,0.22)] bg-transparent text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
+                    ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                    : "border-[rgba(244,240,232,0.22)] bg-[rgba(245,241,232,0.02)] font-medium text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
                 }`}
               >
                 {cat.label}
@@ -117,7 +117,7 @@ export function TestimonialsClient() {
           </p>
           <a
             href="#share-experience"
-            className="sk-btn sk-btn-red mt-6 !min-h-[40px] !px-5 !text-[13px]"
+            className="sk-btn sk-btn-red mt-6"
           >
             Share Your Experience
           </a>

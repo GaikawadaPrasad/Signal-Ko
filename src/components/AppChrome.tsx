@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { FloatingBackToTop } from "@/components/FloatingBackToTop";
+import { PointerSpotlight } from "@/components/PointerSpotlight";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -23,6 +24,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <PointerSpotlight />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         {children}
