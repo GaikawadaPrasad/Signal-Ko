@@ -62,32 +62,32 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
   };
 
   return (
-    <div className="mx-auto max-w-[460px] rounded-[2px] border border-[rgba(244,240,232,0.14)] border-t-2 border-t-[#EF4053] bg-[#0e0e10] p-7 sm:p-10">
+    <div className="mx-auto max-w-[460px] rounded-xl border border-white/[0.08] bg-[#19191b] p-8">
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#EF4053]">
-          <Lock className="h-4 w-4" aria-hidden="true" />
-          <span>Protected Agency Workspace</span>
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#ef4053]">
+          <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          <span>Agency workspace</span>
         </span>
-        <span className="font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-          {authMode === "supabase" ? "Supabase Auth" : "Dev Auth"}
+        <span className="text-xs text-[#85858b]">
+          {authMode === "supabase" ? "Supabase Auth" : "Local Dev Auth"}
         </span>
       </div>
 
-      <h2 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#F4F0E8]">
-        Agency Admin Sign In
+      <h2 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#ededed]">
+        Admin Sign In
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p className="mt-2 text-sm leading-relaxed text-[#a1a1a6]">
         Sign in with an authorized Signal &amp; Ko. administrator account to review
         brand inquiries, private creator profiles, and campaign shortlists.
       </p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-[2px] border border-[#EF4053] bg-[rgba(239,64,83,0.12)] px-4 py-3 text-sm text-[#F4F0E8]"
+            className="flex items-start gap-2.5 rounded-lg border border-[#ef4053] bg-[#ef4053]/10 px-4 py-3 text-sm text-[#ededed]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4053]" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
@@ -95,10 +95,10 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         <div>
           <label
             htmlFor="admin-email"
-            className="block font-display text-sm font-medium text-[#F4F0E8]"
+            className="block font-display text-sm font-medium text-[#ededed]"
           >
-            Work Email{" "}
-            {authMode === "supabase" && <span className="text-[#EF4053]">*</span>}
+            Work email{" "}
+            {authMode === "supabase" && <span className="text-[#ef4053]">*</span>}
           </label>
           <input
             id="admin-email"
@@ -112,7 +112,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
               setEmail(e.target.value);
               if (error) setError("");
             }}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[rgba(244,240,232,0.22)] bg-[#080808] px-4 py-3 text-[#F4F0E8]"
+            className="mt-2 h-11 w-full rounded-lg border border-white/[0.14] bg-[#141415] px-4 text-[#ededed]"
             placeholder="admin@signalandko.com"
           />
         </div>
@@ -120,9 +120,9 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         <div>
           <label
             htmlFor="admin-password"
-            className="block font-display text-sm font-medium text-[#F4F0E8]"
+            className="block font-display text-sm font-medium text-[#ededed]"
           >
-            Password <span className="text-[#EF4053]">*</span>
+            Password <span className="text-[#ef4053]">*</span>
           </label>
           <div className="relative mt-2">
             <input
@@ -136,19 +136,19 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
                 setPassword(e.target.value);
                 if (error) setError("");
               }}
-              className="min-h-[48px] w-full rounded-[2px] border border-[rgba(244,240,232,0.22)] bg-[#080808] py-3 pl-4 pr-12 text-[#F4F0E8]"
-              placeholder="Enter password"
+              className="h-11 w-full rounded-lg border border-white/[0.14] bg-[#141415] pl-4 pr-12 text-[#ededed]"
+              placeholder="Password"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
-              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[2px] text-[var(--text-muted)] transition-colors hover:text-[#F4F0E8]"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:text-[#ededed]"
             >
               <span className="sk-icon-morph" aria-hidden="true">
-                <Eye className={`sk-icon-layer h-4 w-4 ${!showPassword ? "is-active" : ""}`} />
-                <EyeOff className={`sk-icon-layer h-4 w-4 ${showPassword ? "is-active" : ""}`} />
+                <Eye className={`sk-icon-layer h-4 w-4 ${!showPassword ? "is-active" : ""}`} strokeWidth={1.5} />
+                <EyeOff className={`sk-icon-layer h-4 w-4 ${showPassword ? "is-active" : ""}`} strokeWidth={1.5} />
               </span>
             </button>
           </div>
@@ -157,7 +157,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         <div className={shake ? "sk-shake" : ""}>
           <SubmitActionButton
             isSubmitting={isSubmitting}
-            idleLabel="Sign In to Agency CRM"
+            idleLabel="Sign in"
             stages={[
               "Verifying credentials...",
               "Checking admin permission...",
@@ -168,9 +168,9 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
         </div>
       </form>
 
-      <div className="mt-7 flex items-center justify-between border-t border-[rgba(244,240,232,0.12)] pt-5 text-xs text-[var(--text-muted)]">
-        <Link href="/" className="text-[var(--text-secondary)] no-underline hover:text-[#EF4053]">
-          ← Back to Signal &amp; Ko.
+      <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-[#85858b]">
+        <Link href="/" className="text-[#a1a1a6] no-underline hover:text-[#ededed]">
+          Back to Signal &amp; Ko.
         </Link>
         <span>Role-gated access</span>
       </div>

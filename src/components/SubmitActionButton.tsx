@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface SubmitActionButtonProps {
@@ -45,15 +45,11 @@ export function SubmitActionButton({
         data-loading={isSubmitting ? "true" : "false"}
         className={`sk-btn sk-btn-red sk-morph-pill disabled:opacity-90 ${className}`}
       >
-        {!isSubmitting && <span>{idleLabel}</span>}
-        <span className="sk-icon-morph" aria-hidden="true">
-          <ArrowUpRight
-            className={`sk-icon-layer h-4 w-4 ${!isSubmitting ? "is-active" : ""}`}
-          />
-          <Loader2
-            className={`sk-icon-layer h-4 w-4 animate-spin ${isSubmitting ? "is-active" : ""}`}
-          />
-        </span>
+        {!isSubmitting ? (
+          <span>{idleLabel}</span>
+        ) : (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        )}
       </button>
 
       {isSubmitting && (

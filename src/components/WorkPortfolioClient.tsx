@@ -6,9 +6,8 @@ import { WORK_PLACEHOLDERS, type WorkPlaceholder } from "@/lib/data";
 const WORK_CATEGORIES = [
   { id: "all", label: "All" },
   { id: "linkedin", label: "LinkedIn" },
-  { id: "ai", label: "AI & Tech" },
-  { id: "legaltech", label: "LegalTech" },
-  { id: "social", label: "Social" },
+  { id: "social", label: "Social & Creators" },
+  { id: "brand", label: "Brand Strategy" },
 ];
 
 function PlaceholderSvg({ index }: { index: number }) {
@@ -130,7 +129,7 @@ export function WorkPortfolioClient() {
               <figure className="m-0 border-b border-[rgba(244,240,232,0.14)]">
                 <PlaceholderSvg index={idx} />
                 <figcaption className="border-t border-[rgba(244,240,232,0.1)] px-4 py-2 font-display text-xs text-[var(--text-muted)]">
-                  Visual awaiting owner clearance
+                  Example visual layout
                 </figcaption>
               </figure>
 
@@ -153,7 +152,7 @@ export function WorkPortfolioClient() {
                   onClick={() => setSelectedWork(work)}
                   className="sk-btn mt-5 self-start !min-h-[40px] !px-4 !text-[13px]"
                 >
-                  View Placeholder Spec
+                  View Example Brief
                 </button>
               </div>
             </article>
@@ -175,7 +174,7 @@ export function WorkPortfolioClient() {
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#EF4053]">
+                <p className="font-display text-xs font-medium text-[#EF4053]">
                   {selectedWork.status}
                 </p>
                 <h1
@@ -187,7 +186,7 @@ export function WorkPortfolioClient() {
               </div>
               <button
                 type="button"
-                aria-label="Close placeholder spec"
+                aria-label="Close example brief"
                 onClick={() => setSelectedWork(null)}
                 autoFocus
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[rgba(244,240,232,0.24)] bg-transparent text-lg text-[#F4F0E8] hover:border-[#EF4053]"
@@ -198,15 +197,15 @@ export function WorkPortfolioClient() {
 
             <dl className="my-5 grid grid-cols-1 gap-4 border-y border-[rgba(244,240,232,0.14)] py-4 sm:grid-cols-3">
               <div>
-                <dt className="font-display text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                  Industry
+                <dt className="font-display text-xs text-[var(--text-muted)]">
+                  Category
                 </dt>
                 <dd className="mt-1 font-display text-sm font-medium text-[#F4F0E8]">
                   {selectedWork.industry}
                 </dd>
               </div>
               <div>
-                <dt className="font-display text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                <dt className="font-display text-xs text-[var(--text-muted)]">
                   Platforms
                 </dt>
                 <dd className="mt-1 font-display text-sm font-medium text-[#F4F0E8]">
@@ -214,11 +213,11 @@ export function WorkPortfolioClient() {
                 </dd>
               </div>
               <div>
-                <dt className="font-display text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                  Verification Status
+                <dt className="font-display text-xs text-[var(--text-muted)]">
+                  Status
                 </dt>
                 <dd className="mt-1 font-display text-sm font-medium text-[#EF4053]">
-                  Pending Release
+                  Sample Case Structure
                 </dd>
               </div>
             </dl>
@@ -226,7 +225,7 @@ export function WorkPortfolioClient() {
             <div className="space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               <div>
                 <h2 className="font-display text-base font-semibold text-[#F4F0E8]">
-                  Planned Objective
+                  Example Objective
                 </h2>
                 <p className="mt-1">{selectedWork.objective}</p>
               </div>
@@ -237,9 +236,9 @@ export function WorkPortfolioClient() {
                 <p className="mt-1">{selectedWork.approach}</p>
               </div>
               <div className="border border-l-2 border-[rgba(244,240,232,0.16)] border-l-[#EF4053] bg-[#0a0a0c] p-4 text-xs text-[var(--text-muted)]">
-                Verification policy: Campaign metrics (impressions, engagement
-                rate, comments, clicks) are displayed only once client approval
-                and authentic analytics are provided.
+                Verification policy: Published client case studies and verified
+                campaign analytics replace these example layouts once cleared for
+                release.
               </div>
             </div>
           </div>

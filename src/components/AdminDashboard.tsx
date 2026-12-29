@@ -3,10 +3,6 @@
 import {
   Briefcase,
   Check,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Eye,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -14,8 +10,8 @@ import {
   Plus,
   RefreshCw,
   Search,
-  SlidersHorizontal,
   Users,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,27 +51,22 @@ type InspectorSelection =
   | { kind: "message"; id: string }
   | null;
 
-function StatusPill({ status }: { status: string }) {
+function StatusTag({ status }: { status: string }) {
   const isPositive =
     status === "Approved" || status === "Won / Converted" || status === "Shortlisted";
   const isNew = status === "New" || status === "Pending Review";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-display text-[11px] font-semibold whitespace-nowrap ${
+      className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${
         isPositive
-          ? "border-[#5ed492]/40 bg-[#5ed492]/10 text-[#5ed492]"
+          ? "border-[#4cc38a]/30 bg-[#4cc38a]/10 text-[#4cc38a]"
           : isNew
-            ? "border-[var(--accent-red-border)] bg-[var(--accent-red-soft)] text-[var(--accent-red)]"
-            : "border-[var(--border-strong)] bg-white/[0.04] text-[var(--text-muted)]"
+            ? "border-[#ef4053]/35 bg-[#ef4053]/10 text-[#ef4053]"
+            : "border-white/[0.1] bg-[#232325] text-[#a1a1a6]"
       }`}
     >
-      {isPositive ? (
-        <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-      ) : (
-        <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
-      )}
-      <span>{status}</span>
+      {status}
     </span>
   );
 }
@@ -110,7 +101,6 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
   const [noteDraft, setNoteDraft] = useState("");
   const [savingNote, setSavingNote] = useState(false);
   const [recentSavedId, setRecentSavedId] = useState<string | null>(null);
-  const [shortlistFlash, setShortlistFlash] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState("");
 
   const pulseSaved = useCallback((id: string, message: string) => {
@@ -187,7 +177,6 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
     [selection, messages]
   );
 
-  // Sync admin note draft whenever inspected record changes
   useEffect(() => {
     if (selectedInquiry) {
       setNoteDraft(selectedInquiry.admin_notes ?? "");
@@ -226,12 +215,12 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
       pulseSaved(
         id,
         admin_notes !== undefined
-          ? `Saved notes for ${prev?.reference_id ?? "inquiry"}.`
-          : `Updated inquiry status to ${status}.`
+          ? `Saved notes for ${prev?.reference_id ?? "inquiry"}`
+          : `Updated inquiry status to ${status}`
       );
     } else if (prev) {
       setInquiries((list) => list.map((item) => (item.id === id ? prev : item)));
-      setSaveFeedback("Could not update inquiry.");
+      setSaveFeedback("Could not update inquiry");
     }
   };
 
@@ -257,12 +246,12 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
       pulseSaved(
         id,
         admin_notes !== undefined
-          ? `Saved notes for ${prev?.reference_id ?? "creator"}.`
-          : `Updated creator status to ${status}.`
+          ? `Saved notes for ${prev?.reference_id ?? "creator"}`
+          : `Updated creator status to ${status}`
       );
     } else if (prev) {
       setCreators((list) => list.map((item) => (item.id === id ? prev : item)));
-      setSaveFeedback("Could not update creator.");
+      setSaveFeedback("Could not update creator");
     }
   };
 
@@ -317,14 +306,12 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
     if (res.ok) {
       pulseSaved(
         creatorId,
-        exists ? "Removed creator from shortlist." : "Added creator to shortlist."
+        exists ? "Removed creator from shortlist" : "Added creator to shortlist"
       );
-      setShortlistFlash(true);
-      window.setTimeout(() => setShortlistFlash(false), 820);
       fetchOverview(true);
     } else {
       setShortlists(previousShortlists);
-      setSaveFeedback("Could not update shortlist.");
+      setSaveFeedback("Could not update shortlist");
     }
   };
 
@@ -368,6 +355,16 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
     );
   }, [messages, searchQuery]);
 
+  const linkedCreatorsForSelectedInquiry = useMemo(() => {
+    if (!selectedInquiry) return [];
+    const linkedIds = new Set(
+      shortlists
+        .filter((s) => s.inquiry_id === selectedInquiry.id)
+        .map((s) => s.creator_id)
+    );
+    return creators.filter((c) => linkedIds.has(c.id));
+  }, [selectedInquiry, shortlists, creators]);
+
   const navItems: Array<{
     id: ConsoleSection;
     label: string;
@@ -381,7 +378,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
   ];
 
   const sectionHeading =
-    navItems.find((n) => n.id === activeSection)?.label ?? "Operations Overview";
+    navItems.find((n) => n.id === activeSection)?.label ?? "Overview";
 
   const isInitialSkeleton =
     loading &&
@@ -389,28 +386,39 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
     creators.length === 0 &&
     messages.length === 0;
 
+  const handleRowKeyDown = (
+    e: React.KeyboardEvent<HTMLTableRowElement>,
+    next: InspectorSelection
+  ) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelection(next);
+    }
+  };
+
   return (
-    <div className="min-h-dvh bg-[#080808] text-[#F4F0E8] lg:grid lg:grid-cols-[252px_1fr]">
-      {/* LEFT OPERATIONS SIDEBAR (Desktop) */}
-      <aside className="hidden flex-col justify-between border-r border-[rgba(244,240,232,0.12)] bg-[#0c0c0f] p-5 lg:sticky lg:top-0 lg:flex lg:h-dvh">
+    <div
+      data-admin-workspace="true"
+      className="min-h-dvh bg-[#141415] text-[#ededed] lg:grid lg:grid-cols-[256px_1fr]"
+    >
+      {/* LEFT SIDEBAR (Graphite desktop shell) */}
+      <aside className="hidden flex-col justify-between border-r border-white/[0.08] bg-[#0f0f10] p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh">
         <div>
-          <div className="flex items-center justify-between gap-2 border-b border-[rgba(244,240,232,0.1)] pb-5">
+          <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
             <Link href="/" className="no-underline" aria-label="Signal & Ko. home">
               <Image
                 src="/brand/signal-ko-wordmark.png"
                 alt="Signal & Ko."
                 width={150}
-                height={19}
+                height={20}
                 priority
-                className="block h-[19px] w-auto object-contain"
+                className="block h-5 w-auto object-contain"
               />
             </Link>
-            <span className="rounded-[2px] border border-[rgba(239,64,83,0.45)] bg-[rgba(239,64,83,0.12)] px-1.5 py-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.1em] text-[#EF4053]">
-              CRM
-            </span>
+            <span className="text-xs text-[#85858b]">Operations</span>
           </div>
 
-          <p className="mt-5 mb-2 px-2 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+          <p className="mt-6 mb-2 px-2 text-xs font-medium text-[#85858b]">
             Workspace
           </p>
 
@@ -427,21 +435,24 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                     setStatusFilter("ALL");
                   }}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[44px] w-full items-center justify-between rounded-[2px] px-3 py-2 text-left font-display text-[13px] font-medium transition-colors ${
+                  className={`flex h-9 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium transition-colors ${
                     active
-                      ? "border-l-2 border-[#EF4053] bg-white/[0.06] text-[#F4F0E8]"
-                      : "text-[var(--text-secondary)] hover:bg-white/[0.03] hover:text-[#F4F0E8]"
+                      ? "bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                      : "text-[#a1a1a6] hover:bg-white/[0.04] hover:text-[#ededed]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <Icon
-                      className={`h-4 w-4 ${active ? "text-[#EF4053]" : "text-[var(--text-muted)]"}`}
-                      aria-hidden="true"
-                    />
+                    <span className="flex w-4 shrink-0 items-center justify-center">
+                      <Icon
+                        className={`h-4 w-4 ${active ? "text-[#ef4053]" : "text-[#85858b]"}`}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </span>
                     <span>{item.label}</span>
                   </span>
                   {item.count !== undefined && (
-                    <span className="rounded-[2px] bg-[#080808] px-2 py-0.5 text-[11px] text-[var(--text-muted)] tabular-nums">
+                    <span className="text-xs text-[#85858b] tabular-nums">
                       {item.count}
                     </span>
                   )}
@@ -451,42 +462,31 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
           </nav>
         </div>
 
-        {/* Bottom Identity & Mode Controls */}
-        <div className="space-y-3 border-t border-[rgba(244,240,232,0.1)] pt-4">
-          <div className="rounded-[2px] border border-[rgba(244,240,232,0.1)] bg-[#080808] p-3 text-xs">
-            <div className="flex items-center gap-2">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  storageMode === "supabase" ? "bg-[#5ed492]" : "bg-[#EF4053]"
-                }`}
-                aria-hidden="true"
-              />
-              <span className="font-display font-medium text-[#F4F0E8]">
-                {storageMode === "supabase" ? "Supabase Connected" : "Local Dev Store"}
-              </span>
-            </div>
+        {/* Bottom Identity & Controls */}
+        <div className="space-y-3 border-t border-white/[0.08] pt-4">
+          <div className="rounded-lg border border-white/[0.08] bg-[#141415] p-3 text-xs">
+            <p className="m-0 font-medium text-[#ededed]">
+              {storageMode === "supabase" ? "Supabase PostgreSQL" : "Local Dev Store"}
+            </p>
             {adminEmail && (
-              <p className="mt-1.5 mb-0 truncate text-[11px] text-[var(--text-muted)]">
-                {adminEmail}
-              </p>
+              <p className="mt-1 mb-0 truncate text-[#85858b]">{adminEmail}</p>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/"
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.18)] px-2.5 text-xs font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[#F4F0E8] hover:text-[#F4F0E8]"
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#a1a1a6] no-underline transition-colors hover:border-white/[0.24] hover:text-[#ededed]"
             >
-              <span>Site</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              View site
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.18)] px-2.5 text-xs font-medium text-[var(--text-ivory)] transition-colors hover:border-[#EF4053] hover:text-[#EF4053]"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-[#ef4053] hover:text-[#ef4053]"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
+              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <span>Sign out</span>
             </button>
           </div>
         </div>
@@ -494,9 +494,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
 
       {/* MAIN WORKSPACE */}
       <div className="flex min-w-0 flex-col">
-        {/* TOP COMMAND BAR */}
-        <header className="sticky top-0 z-30 border-b border-[rgba(244,240,232,0.12)] bg-[#080808]/95 backdrop-blur-md">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        {/* TOP HEADER BAR (56px desktop command height, solid neutral surface) */}
+        <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0f0f10]">
+          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <Link
                 href="/"
@@ -507,41 +507,40 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   src="/brand/signal-ko-wordmark.png"
                   alt="Signal & Ko."
                   width={130}
-                  height={17}
-                  className="block h-[17px] w-auto object-contain"
+                  height={18}
+                  className="block h-4 w-auto object-contain"
                 />
               </Link>
-              <h1 className="m-0 font-display text-lg font-semibold tracking-[-0.02em] text-[#F4F0E8] sm:text-xl">
+              <h1 className="m-0 font-display text-lg font-medium text-[#ededed]">
                 {sectionHeading}
               </h1>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {activeSection !== "overview" && (
-                <div className="relative">
-                  <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search ID, name, niche..."
-                    aria-label="Search workspace records"
-                    className="min-h-[40px] w-48 rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#0e0e12] pl-9 pr-3 text-xs text-[#F4F0E8] sm:w-64"
-                  />
-                </div>
-              )}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85858b]"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search records"
+                  aria-label="Search workspace records"
+                  className="h-9 w-44 rounded-lg border border-white/[0.12] bg-[#19191b] pl-9 pr-3 text-xs text-[#ededed] sm:w-56"
+                />
+              </div>
 
               {(activeSection === "inquiries" || activeSection === "creators") && (
                 <select
                   aria-label="Filter by status"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="min-h-[40px] rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#0e0e12] px-3 text-xs text-[#F4F0E8]"
+                  className="h-9 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs text-[#ededed]"
                 >
-                  <option value="ALL">All Statuses</option>
+                  <option value="ALL">All statuses</option>
                   {(activeSection === "inquiries" ? BRAND_STATUSES : CREATOR_STATUSES).map(
                     (st) => (
                       <option key={st} value={st}>
@@ -555,11 +554,12 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
               <button
                 type="button"
                 onClick={() => fetchOverview(true)}
-                aria-label="Refresh CRM data"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#0e0e12] px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[#F4F0E8] hover:text-[#F4F0E8]"
+                aria-label="Refresh records"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#a1a1a6] transition-colors hover:border-white/[0.24] hover:text-[#ededed]"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-[#EF4053]" : ""}`}
+                  className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-[#ef4053]" : ""}`}
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <span className="hidden sm:inline">Refresh</span>
@@ -568,16 +568,16 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.2)] px-3 text-xs font-medium text-[#F4F0E8] lg:hidden"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs font-medium text-[#ededed] lg:hidden"
               >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Sign Out</span>
+                <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Sign out</span>
               </button>
             </div>
           </div>
 
           {/* Mobile Section Bar */}
-          <div className="flex gap-1 overflow-x-auto border-t border-[rgba(244,240,232,0.08)] px-4 py-2 lg:hidden">
+          <div className="flex gap-1 overflow-x-auto border-t border-white/[0.08] px-4 py-2 lg:hidden">
             {navItems.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -588,10 +588,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                     setActiveSection(item.id);
                     setStatusFilter("ALL");
                   }}
-                  className={`min-h-[36px] shrink-0 rounded-[2px] px-3 font-display text-xs font-medium ${
+                  className={`min-h-9 shrink-0 rounded-lg px-3 text-xs font-medium ${
                     active
-                      ? "bg-[#EF4053] text-white"
-                      : "border border-[rgba(244,240,232,0.16)] text-[var(--text-secondary)]"
+                      ? "bg-[#232325] text-[#ededed]"
+                      : "border border-white/[0.12] text-[#a1a1a6]"
                   }`}
                 >
                   {item.label}
@@ -610,32 +610,30 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                 {[0, 1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="space-y-2 rounded-[2px] border border-[rgba(244,240,232,0.1)] bg-[#0e0e12] p-4"
+                    className="space-y-2 rounded-xl border border-white/[0.08] bg-[#19191b] p-4"
                   >
-                    <div className="sk-skeleton h-3 w-24 rounded-[2px]" />
-                    <div className="sk-skeleton h-8 w-14 rounded-[2px]" />
+                    <div className="sk-skeleton h-3 w-24 rounded" />
+                    <div className="sk-skeleton h-8 w-14 rounded" />
                   </div>
                 ))}
               </div>
-              <div className="sk-skeleton h-64 w-full rounded-[2px]" />
+              <div className="sk-skeleton h-64 w-full rounded-xl" />
             </div>
           ) : (
             <>
-              {/* COMPACT 4-KPI BAR (Always Above the Fold) */}
-              <div className="grid grid-cols-2 gap-3.5 xl:grid-cols-4">
+              {/* 4-KPI SUMMARY BAR */}
+              <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
                 <button
                   type="button"
                   onClick={() => setActiveSection("inquiries")}
-                  className="rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0e0e12] p-4 text-left transition-colors hover:border-[rgba(244,240,232,0.3)]"
+                  className="rounded-xl border border-white/[0.08] bg-[#19191b] p-5 text-left transition-colors hover:border-white/[0.18]"
                 >
-                  <p className="m-0 font-display text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    Brand Inquiries
-                  </p>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl font-bold text-[#F4F0E8] tabular-nums">
+                  <p className="m-0 text-xs text-[#85858b]">Brand inquiries</p>
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <span className="font-display text-[28px] font-medium leading-none text-[#ededed] tabular-nums">
                       <RollingNumber value={inquiries.length} />
                     </span>
-                    <span className="text-[11px] text-[var(--text-secondary)]">
+                    <span className="text-xs text-[#a1a1a6] tabular-nums">
                       {inquiries.filter((i) => i.status === "New").length} new
                     </span>
                   </div>
@@ -644,72 +642,59 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                 <button
                   type="button"
                   onClick={() => setActiveSection("creators")}
-                  className="rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0e0e12] p-4 text-left transition-colors hover:border-[rgba(244,240,232,0.3)]"
+                  className="rounded-xl border border-white/[0.08] bg-[#19191b] p-5 text-left transition-colors hover:border-white/[0.18]"
                 >
-                  <p className="m-0 font-display text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    Private Creators
-                  </p>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl font-bold text-[#F4F0E8] tabular-nums">
+                  <p className="m-0 text-xs text-[#85858b]">Private creators</p>
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <span className="font-display text-[28px] font-medium leading-none text-[#ededed] tabular-nums">
                       <RollingNumber value={creators.length} />
                     </span>
-                    <span className="text-[11px] text-[var(--text-secondary)]">
+                    <span className="text-xs text-[#a1a1a6] tabular-nums">
                       {creators.filter((c) => c.status === "Pending Review").length} pending
                     </span>
                   </div>
                 </button>
 
-                <div
-                  className={`rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0e0e12] p-4 ${
-                    shortlistFlash ? "sk-kpi-flash" : ""
-                  }`}
-                >
-                  <p className="m-0 font-display text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    Shortlist Pairings
-                  </p>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl font-bold text-[#EF4053] tabular-nums">
+                <div className="rounded-xl border border-white/[0.08] bg-[#19191b] p-5">
+                  <p className="m-0 text-xs text-[#85858b]">Shortlist pairings</p>
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <span className="font-display text-[28px] font-medium leading-none text-[#ef4053] tabular-nums">
                       <RollingNumber value={shortlists.length} />
                     </span>
-                    <span className="text-[11px] text-[var(--text-muted)]">
-                      campaign links
-                    </span>
+                    <span className="text-xs text-[#85858b]">linked</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setActiveSection("messages")}
-                  className="rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0e0e12] p-4 text-left transition-colors hover:border-[rgba(244,240,232,0.3)]"
+                  className="rounded-xl border border-white/[0.08] bg-[#19191b] p-5 text-left transition-colors hover:border-white/[0.18]"
                 >
-                  <p className="m-0 font-display text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    Inbox Messages
-                  </p>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl font-bold text-[#F4F0E8] tabular-nums">
+                  <p className="m-0 text-xs text-[#85858b]">Inbox messages</p>
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <span className="font-display text-[28px] font-medium leading-none text-[#ededed] tabular-nums">
                       <RollingNumber value={messages.length} />
                     </span>
-                    <span className="text-[11px] text-[var(--text-muted)]">contact leads</span>
+                    <span className="text-xs text-[#85858b]">total</span>
                   </div>
                 </button>
               </div>
 
-              {/* LIVE STATUS ANNOUNCER */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+              {/* STATUS FEEDBACK & ACTIVE CAMPAIGN SELECTOR */}
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#85858b]">
                 <p aria-live="polite" className="m-0">
-                  {saveFeedback || "Select any row to inspect details, shortlist pairings, and internal notes."}
+                  {saveFeedback || "Select any row to inspect details, shortlist creators, and edit internal notes."}
                 </p>
                 {activeSection === "creators" && inquiries.length > 0 && (
                   <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#EF4053]" aria-hidden="true" />
-                    <label htmlFor="shortlist-target" className="text-[var(--text-secondary)]">
-                      Active shortlist campaign:
+                    <label htmlFor="shortlist-target" className="text-[#a1a1a6]">
+                      Shortlisting for:
                     </label>
                     <select
                       id="shortlist-target"
                       value={activeInquiryForShortlist}
                       onChange={(e) => setActiveInquiryForShortlist(e.target.value)}
-                      className="min-h-[36px] rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#0e0e12] px-2.5 text-xs text-[#F4F0E8]"
+                      className="h-9 rounded-lg border border-white/[0.12] bg-[#19191b] px-3 text-xs text-[#ededed]"
                     >
                       {inquiries.map((inq) => (
                         <option key={inq.id} value={inq.id}>
@@ -721,69 +706,74 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                 )}
               </div>
 
-              {/* MASTER-DETAIL SPLIT (TABLE + STICKY INSPECTOR) */}
-              <div className="grid items-start gap-6 xl:grid-cols-[1fr_390px]">
-                {/* LEFT / CENTER WORKSPACE VIEW */}
+              {/* MASTER-DETAIL SPLIT */}
+              <div className="grid items-start gap-6 xl:grid-cols-[1fr_400px]">
+                {/* LEFT TABLE WORKSPACE */}
                 <div className="min-w-0 space-y-6">
                   {activeSection === "overview" && (
                     <>
                       {/* Recent Brand Inquiries */}
-                      <section className="overflow-hidden rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0d0d10]">
-                        <div className="flex items-center justify-between border-b border-[rgba(244,240,232,0.1)] px-5 py-3.5">
-                          <h2 className="m-0 font-display text-sm font-semibold text-[#F4F0E8]">
+                      <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#19191b]">
+                        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+                          <h2 className="m-0 text-sm font-medium text-[#ededed]">
                             Recent Brand Inquiries
                           </h2>
                           <button
                             type="button"
                             onClick={() => setActiveSection("inquiries")}
-                            className="font-display text-xs font-medium text-[#EF4053] hover:underline"
+                            className="text-xs font-medium text-[#a1a1a6] transition-colors hover:text-[#ededed]"
                           >
-                            View all →
+                            View all
                           </button>
                         </div>
-                        {inquiries.length === 0 ? (
-                          <p className="p-5 text-sm text-[var(--text-muted)]">
-                            No brand campaign briefs submitted yet.
+                        {filteredInquiries.length === 0 ? (
+                          <p className="p-5 text-sm text-[#85858b]">
+                            No brand campaign briefs match the current filter.
                           </p>
                         ) : (
                           <div className="overflow-x-auto">
                             <table className="w-full border-collapse text-left text-xs">
                               <thead>
-                                <tr className="border-b border-[rgba(244,240,232,0.08)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                                <tr className="border-b border-white/[0.08] text-xs text-[#85858b]">
                                   <th className="px-4 py-3 font-medium">Ref ID</th>
                                   <th className="px-4 py-3 font-medium">Brand</th>
                                   <th className="px-4 py-3 font-medium">Budget</th>
                                   <th className="px-4 py-3 font-medium">Status</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-[rgba(244,240,232,0.07)]">
-                                {inquiries.slice(0, 5).map((inq) => {
+                              <tbody className="divide-y divide-white/[0.06]">
+                                {filteredInquiries.slice(0, 5).map((inq) => {
                                   const isSel =
                                     selection?.kind === "inquiry" && selection.id === inq.id;
                                   return (
                                     <tr
                                       key={inq.id}
+                                      tabIndex={0}
+                                      aria-selected={isSel}
                                       onClick={() => setSelection({ kind: "inquiry", id: inq.id })}
-                                      className={`cursor-pointer transition-colors ${
+                                      onKeyDown={(e) =>
+                                        handleRowKeyDown(e, { kind: "inquiry", id: inq.id })
+                                      }
+                                      className={`cursor-pointer transition-colors focus-visible:bg-[#232325] ${
                                         isSel
-                                          ? "bg-white/[0.05] shadow-[inset_2px_0_0_#EF4053]"
-                                          : "hover:bg-white/[0.025]"
+                                          ? "bg-[#232325]"
+                                          : "hover:bg-white/[0.03]"
                                       }`}
                                     >
-                                      <td className="px-4 py-3 font-display font-semibold text-[#EF4053] tabular-nums">
+                                      <td className="px-4 py-3 font-medium text-[#ef4053] tabular-nums whitespace-nowrap">
                                         {inq.reference_id}
                                       </td>
-                                      <td className="px-4 py-3 font-medium text-[#F4F0E8]">
+                                      <td className="px-4 py-3 font-medium text-[#ededed]">
                                         {inq.company_name}
-                                        <span className="block text-[11px] font-normal text-[var(--text-muted)]">
-                                          {inq.contact_name} · {inq.industry}
+                                        <span className="mt-0.5 block font-normal text-[#85858b]">
+                                          {inq.contact_name}, {inq.industry}
                                         </span>
                                       </td>
-                                      <td className="px-4 py-3 text-[var(--text-secondary)]">
+                                      <td className="px-4 py-3 text-[#a1a1a6] whitespace-nowrap">
                                         {inq.budget_range}
                                       </td>
                                       <td className="px-4 py-3">
-                                        <StatusPill status={inq.status} />
+                                        <StatusTag status={inq.status} />
                                       </td>
                                     </tr>
                                   );
@@ -795,62 +785,67 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                       </section>
 
                       {/* Recent Creator Applications */}
-                      <section className="overflow-hidden rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0d0d10]">
-                        <div className="flex items-center justify-between border-b border-[rgba(244,240,232,0.1)] px-5 py-3.5">
-                          <h2 className="m-0 font-display text-sm font-semibold text-[#F4F0E8]">
+                      <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#19191b]">
+                        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+                          <h2 className="m-0 text-sm font-medium text-[#ededed]">
                             Recent Creator Applications
                           </h2>
                           <button
                             type="button"
                             onClick={() => setActiveSection("creators")}
-                            className="font-display text-xs font-medium text-[#EF4053] hover:underline"
+                            className="text-xs font-medium text-[#a1a1a6] transition-colors hover:text-[#ededed]"
                           >
-                            View all →
+                            View all
                           </button>
                         </div>
-                        {creators.length === 0 ? (
-                          <p className="p-5 text-sm text-[var(--text-muted)]">
-                            No creator applications yet.
+                        {filteredCreators.length === 0 ? (
+                          <p className="p-5 text-sm text-[#85858b]">
+                            No creator applications match the current filter.
                           </p>
                         ) : (
                           <div className="overflow-x-auto">
                             <table className="w-full border-collapse text-left text-xs">
                               <thead>
-                                <tr className="border-b border-[rgba(244,240,232,0.08)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                                <tr className="border-b border-white/[0.08] text-xs text-[#85858b]">
                                   <th className="px-4 py-3 font-medium">Ref ID</th>
                                   <th className="px-4 py-3 font-medium">Creator</th>
                                   <th className="px-4 py-3 font-medium">Niche</th>
                                   <th className="px-4 py-3 font-medium">Status</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-[rgba(244,240,232,0.07)]">
-                                {creators.slice(0, 5).map((cr) => {
+                              <tbody className="divide-y divide-white/[0.06]">
+                                {filteredCreators.slice(0, 5).map((cr) => {
                                   const isSel =
                                     selection?.kind === "creator" && selection.id === cr.id;
                                   return (
                                     <tr
                                       key={cr.id}
+                                      tabIndex={0}
+                                      aria-selected={isSel}
                                       onClick={() => setSelection({ kind: "creator", id: cr.id })}
-                                      className={`cursor-pointer transition-colors ${
+                                      onKeyDown={(e) =>
+                                        handleRowKeyDown(e, { kind: "creator", id: cr.id })
+                                      }
+                                      className={`cursor-pointer transition-colors focus-visible:bg-[#232325] ${
                                         isSel
-                                          ? "bg-white/[0.05] shadow-[inset_2px_0_0_#EF4053]"
-                                          : "hover:bg-white/[0.025]"
+                                          ? "bg-[#232325]"
+                                          : "hover:bg-white/[0.03]"
                                       }`}
                                     >
-                                      <td className="px-4 py-3 font-display font-semibold text-[#EF4053] tabular-nums">
+                                      <td className="px-4 py-3 font-medium text-[#ef4053] tabular-nums whitespace-nowrap">
                                         {cr.reference_id}
                                       </td>
-                                      <td className="px-4 py-3 font-medium text-[#F4F0E8]">
+                                      <td className="px-4 py-3 font-medium text-[#ededed]">
                                         {cr.full_name}
-                                        <span className="block text-[11px] font-normal text-[var(--text-muted)]">
+                                        <span className="mt-0.5 block font-normal text-[#85858b]">
                                           {cr.city_country}
                                         </span>
                                       </td>
-                                      <td className="px-4 py-3 text-[var(--text-secondary)]">
+                                      <td className="px-4 py-3 text-[#a1a1a6]">
                                         {cr.primary_niche}
                                       </td>
                                       <td className="px-4 py-3">
-                                        <StatusPill status={cr.status} />
+                                        <StatusTag status={cr.status} />
                                       </td>
                                     </tr>
                                   );
@@ -864,25 +859,25 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   )}
 
                   {activeSection === "inquiries" && (
-                    <section className="overflow-hidden rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0d0d10]">
+                    <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#19191b]">
                       {filteredInquiries.length === 0 ? (
-                        <p className="p-6 text-sm text-[var(--text-muted)]">
+                        <p className="p-6 text-sm text-[#85858b]">
                           No matching brand inquiries.
                         </p>
                       ) : (
                         <div className="overflow-x-auto">
                           <table className="w-full border-collapse text-left text-xs">
                             <thead>
-                              <tr className="border-b border-[rgba(244,240,232,0.1)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                                <th className="px-3.5 py-3 font-medium">Ref</th>
-                                <th className="px-3.5 py-3 font-medium">Brand / Contact</th>
-                                <th className="px-3.5 py-3 font-medium">Budget</th>
-                                <th className="px-3.5 py-3 font-medium">Cast</th>
-                                <th className="px-3.5 py-3 font-medium">Status</th>
-                                <th className="px-3.5 py-3 font-medium">Date</th>
+                              <tr className="border-b border-white/[0.08] text-xs text-[#85858b]">
+                                <th className="px-4 py-3 font-medium">Ref ID</th>
+                                <th className="px-4 py-3 font-medium">Brand / Contact</th>
+                                <th className="px-4 py-3 font-medium">Budget</th>
+                                <th className="px-4 py-3 font-medium text-right">Shortlist</th>
+                                <th className="px-4 py-3 font-medium">Status</th>
+                                <th className="px-4 py-3 font-medium text-right">Date</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[rgba(244,240,232,0.07)]">
+                            <tbody className="divide-y divide-white/[0.06]">
                               {filteredInquiries.map((inq) => {
                                 const isSel =
                                   selection?.kind === "inquiry" && selection.id === inq.id;
@@ -892,34 +887,39 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                 return (
                                   <tr
                                     key={inq.id}
+                                    tabIndex={0}
+                                    aria-selected={isSel}
                                     onClick={() => setSelection({ kind: "inquiry", id: inq.id })}
-                                    className={`cursor-pointer transition-colors ${
+                                    onKeyDown={(e) =>
+                                      handleRowKeyDown(e, { kind: "inquiry", id: inq.id })
+                                    }
+                                    className={`cursor-pointer transition-colors focus-visible:bg-[#232325] ${
                                       isSel
-                                        ? "bg-white/[0.05] shadow-[inset_2px_0_0_#EF4053]"
-                                        : "hover:bg-white/[0.025]"
+                                        ? "bg-[#232325]"
+                                        : "hover:bg-white/[0.03]"
                                     }`}
                                   >
-                                    <td className="px-3.5 py-3 font-display font-semibold text-[#EF4053] tabular-nums whitespace-nowrap">
+                                    <td className="px-4 py-3 font-medium text-[#ef4053] tabular-nums whitespace-nowrap">
                                       {inq.reference_id}
                                     </td>
-                                    <td className="px-3.5 py-3">
-                                      <span className="block font-medium text-[#F4F0E8]">
+                                    <td className="px-4 py-3">
+                                      <span className="block font-medium text-[#ededed]">
                                         {inq.company_name}
                                       </span>
-                                      <span className="text-[11px] text-[var(--text-muted)]">
-                                        {inq.contact_name} · {inq.industry}
+                                      <span className="mt-0.5 block text-[#85858b]">
+                                        {inq.contact_name}, {inq.industry}
                                       </span>
                                     </td>
-                                    <td className="px-3.5 py-3 text-[var(--text-secondary)] whitespace-nowrap">
+                                    <td className="px-4 py-3 text-[#a1a1a6] whitespace-nowrap">
                                       {inq.budget_range}
                                     </td>
-                                    <td className="px-3.5 py-3 font-display text-[var(--text-secondary)] tabular-nums">
+                                    <td className="px-4 py-3 text-right text-[#a1a1a6] tabular-nums">
                                       {linkedCount}
                                     </td>
-                                    <td className="px-3.5 py-3">
-                                      <StatusPill status={inq.status} />
+                                    <td className="px-4 py-3">
+                                      <StatusTag status={inq.status} />
                                     </td>
-                                    <td className="px-3.5 py-3 text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                                    <td className="px-4 py-3 text-right text-[#85858b] whitespace-nowrap tabular-nums">
                                       {formatShortDate(inq.created_at)}
                                     </td>
                                   </tr>
@@ -933,17 +933,17 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   )}
 
                   {activeSection === "creators" && (
-                    <section className="overflow-hidden rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0d0d10]">
+                    <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#19191b]">
                       {filteredCreators.length === 0 ? (
-                        <p className="p-6 text-sm text-[var(--text-muted)]">
+                        <p className="p-6 text-sm text-[#85858b]">
                           No matching creator applications.
                         </p>
                       ) : (
                         <div className="overflow-x-auto">
                           <table className="w-full border-collapse text-left text-xs">
                             <thead>
-                              <tr className="border-b border-[rgba(244,240,232,0.1)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                                <th className="px-4 py-3 font-medium">Ref</th>
+                              <tr className="border-b border-white/[0.08] text-xs text-[#85858b]">
+                                <th className="px-4 py-3 font-medium">Ref ID</th>
                                 <th className="px-4 py-3 font-medium">Creator</th>
                                 <th className="px-4 py-3 font-medium">Niche</th>
                                 <th className="px-4 py-3 font-medium">Privacy</th>
@@ -951,7 +951,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                 <th className="px-4 py-3 font-medium text-right">Shortlist</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[rgba(244,240,232,0.07)]">
+                            <tbody className="divide-y divide-white/[0.06]">
                               {filteredCreators.map((cr) => {
                                 const isSel =
                                   selection?.kind === "creator" && selection.id === cr.id;
@@ -963,44 +963,46 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                 return (
                                   <tr
                                     key={cr.id}
+                                    tabIndex={0}
+                                    aria-selected={isSel}
                                     onClick={() => setSelection({ kind: "creator", id: cr.id })}
-                                    className={`cursor-pointer transition-colors ${
+                                    onKeyDown={(e) =>
+                                      handleRowKeyDown(e, { kind: "creator", id: cr.id })
+                                    }
+                                    className={`cursor-pointer transition-colors focus-visible:bg-[#232325] ${
                                       isSel
-                                        ? "bg-white/[0.05] shadow-[inset_2px_0_0_#EF4053]"
-                                        : "hover:bg-white/[0.025]"
+                                        ? "bg-[#232325]"
+                                        : "hover:bg-white/[0.03]"
                                     }`}
                                   >
-                                    <td className="px-4 py-3 font-display font-semibold text-[#EF4053] tabular-nums whitespace-nowrap">
+                                    <td className="px-4 py-3 font-medium text-[#ef4053] tabular-nums whitespace-nowrap">
                                       {cr.reference_id}
                                     </td>
                                     <td className="px-4 py-3">
-                                      <span className="block font-medium text-[#F4F0E8]">
+                                      <span className="block font-medium text-[#ededed]">
                                         {cr.full_name}
                                       </span>
-                                      <span className="text-[11px] text-[var(--text-muted)]">
+                                      <span className="mt-0.5 block text-[#85858b]">
                                         {cr.city_country}
                                       </span>
                                     </td>
-                                    <td className="px-4 py-3 text-[var(--text-secondary)]">
+                                    <td className="px-4 py-3 text-[#a1a1a6]">
                                       {cr.primary_niche}
                                     </td>
-                                    <td className="px-4 py-3">
-                                      <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+                                    <td className="px-4 py-3 text-[#85858b]">
+                                      <span className="inline-flex items-center gap-1.5">
                                         {cr.consent_public_profile ? (
-                                          <>
-                                            <Eye className="h-3 w-3 text-[#5ed492]" />
-                                            <span>Opt-In</span>
-                                          </>
+                                          <span>Opt-in</span>
                                         ) : (
                                           <>
-                                            <Lock className="h-3 w-3" />
+                                            <Lock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                             <span>Private</span>
                                           </>
                                         )}
                                       </span>
                                     </td>
                                     <td className="px-4 py-3">
-                                      <StatusPill status={cr.status} />
+                                      <StatusTag status={cr.status} />
                                     </td>
                                     <td
                                       className="px-4 py-3 text-right"
@@ -1010,16 +1012,16 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                         <button
                                           type="button"
                                           onClick={() => handleToggleShortlist(cr.id)}
-                                          className={`inline-flex min-h-[34px] items-center gap-1 rounded-[2px] px-2.5 py-1 font-display text-[11px] font-semibold transition-colors ${
+                                          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
                                             isShortlisted
-                                              ? "bg-[#EF4053] text-white"
-                                              : "border border-[rgba(244,240,232,0.22)] text-[#F4F0E8] hover:border-[#EF4053]"
+                                              ? "bg-[#d92b3f] text-white"
+                                              : "border border-white/[0.14] bg-[#232325] text-[#ededed] hover:border-white/[0.3]"
                                           } ${recentSavedId === cr.id ? "sk-save-pulse" : ""}`}
                                         >
                                           {isShortlisted ? (
-                                            <Check className="h-3 w-3" aria-hidden="true" />
+                                            <Check className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                           ) : (
-                                            <Plus className="h-3 w-3" aria-hidden="true" />
+                                            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                           )}
                                           <span>{isShortlisted ? "Added" : "Shortlist"}</span>
                                         </button>
@@ -1036,51 +1038,56 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   )}
 
                   {activeSection === "messages" && (
-                    <section className="overflow-hidden rounded-[2px] border border-[rgba(244,240,232,0.12)] bg-[#0d0d10]">
+                    <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#19191b]">
                       {filteredMessages.length === 0 ? (
-                        <p className="p-6 text-sm text-[var(--text-muted)]">
+                        <p className="p-6 text-sm text-[#85858b]">
                           No general contact messages yet.
                         </p>
                       ) : (
                         <div className="overflow-x-auto">
                           <table className="w-full border-collapse text-left text-xs">
                             <thead>
-                              <tr className="border-b border-[rgba(244,240,232,0.1)] text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                                <th className="px-4 py-3 font-medium">Ref</th>
+                              <tr className="border-b border-white/[0.08] text-xs text-[#85858b]">
+                                <th className="px-4 py-3 font-medium">Ref ID</th>
                                 <th className="px-4 py-3 font-medium">Sender</th>
                                 <th className="px-4 py-3 font-medium">Subject</th>
-                                <th className="px-4 py-3 font-medium">Date</th>
+                                <th className="px-4 py-3 font-medium text-right">Date</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[rgba(244,240,232,0.07)]">
+                            <tbody className="divide-y divide-white/[0.06]">
                               {filteredMessages.map((msg) => {
                                 const isSel =
                                   selection?.kind === "message" && selection.id === msg.id;
                                 return (
                                   <tr
                                     key={msg.id}
+                                    tabIndex={0}
+                                    aria-selected={isSel}
                                     onClick={() => setSelection({ kind: "message", id: msg.id })}
-                                    className={`cursor-pointer transition-colors ${
+                                    onKeyDown={(e) =>
+                                      handleRowKeyDown(e, { kind: "message", id: msg.id })
+                                    }
+                                    className={`cursor-pointer transition-colors focus-visible:bg-[#232325] ${
                                       isSel
-                                        ? "bg-white/[0.05] shadow-[inset_2px_0_0_#EF4053]"
-                                        : "hover:bg-white/[0.025]"
+                                        ? "bg-[#232325]"
+                                        : "hover:bg-white/[0.03]"
                                     }`}
                                   >
-                                    <td className="px-4 py-3 font-display font-semibold text-[#EF4053] tabular-nums whitespace-nowrap">
+                                    <td className="px-4 py-3 font-medium text-[#ef4053] tabular-nums whitespace-nowrap">
                                       {msg.reference_id}
                                     </td>
                                     <td className="px-4 py-3">
-                                      <span className="block font-medium text-[#F4F0E8]">
+                                      <span className="block font-medium text-[#ededed]">
                                         {msg.name}
                                       </span>
-                                      <span className="text-[11px] text-[var(--text-muted)]">
+                                      <span className="mt-0.5 block text-[#85858b]">
                                         {msg.email}
                                       </span>
                                     </td>
-                                    <td className="px-4 py-3 text-[var(--text-secondary)]">
+                                    <td className="px-4 py-3 text-[#a1a1a6]">
                                       {msg.subject}
                                     </td>
-                                    <td className="px-4 py-3 text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                                    <td className="px-4 py-3 text-right text-[#85858b] whitespace-nowrap tabular-nums">
                                       {formatShortDate(msg.created_at)}
                                     </td>
                                   </tr>
@@ -1094,61 +1101,57 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   )}
                 </div>
 
-                {/* RIGHT INSPECTOR PANEL */}
+                {/* RIGHT INSPECTOR PANEL (Viewport-constrained scrollable card) */}
                 <aside
                   aria-label="Record inspector"
-                  className="rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#0e0e12] p-5 xl:sticky xl:top-[76px]"
+                  className="rounded-xl border border-white/[0.08] bg-[#19191b] p-5 xl:sticky xl:top-20 xl:max-h-[calc(100dvh-104px)] xl:overflow-y-auto"
                 >
                   {selectedInquiry ? (
                     <div className="space-y-5">
-                      <div className="flex items-start justify-between gap-2 border-b border-[rgba(244,240,232,0.1)] pb-4">
+                      <div className="flex items-start justify-between gap-2 border-b border-white/[0.08] pb-4">
                         <div>
-                          <span className="font-display text-xs font-bold text-[#EF4053] tabular-nums">
+                          <span className="text-xs font-medium text-[#ef4053] tabular-nums">
                             {selectedInquiry.reference_id}
                           </span>
-                          <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F4F0E8]">
+                          <h2 className="mt-1 mb-0 text-lg font-medium text-[#ededed]">
                             {selectedInquiry.company_name}
                           </h2>
-                          <p className="mt-0.5 mb-0 text-xs text-[var(--text-muted)]">
-                            {selectedInquiry.contact_name} · {selectedInquiry.email}
-                            {selectedInquiry.phone ? ` · ${selectedInquiry.phone}` : ""}
+                          <p className="mt-1 mb-0 text-xs text-[#85858b]">
+                            {selectedInquiry.contact_name}, {selectedInquiry.email}
+                            {selectedInquiry.phone ? ` (${selectedInquiry.phone})` : ""}
                           </p>
                         </div>
-                        <StatusPill status={selectedInquiry.status} />
+                        <StatusTag status={selectedInquiry.status} />
                       </div>
 
                       <div className="grid grid-cols-2 gap-3 text-xs">
-                        <div className="rounded-[2px] border border-[rgba(244,240,232,0.08)] bg-[#080808] p-2.5">
-                          <span className="block text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                            Budget
-                          </span>
-                          <span className="mt-0.5 block font-medium text-[#F4F0E8]">
+                        <div className="rounded-lg border border-white/[0.08] bg-[#141415] p-3">
+                          <span className="block text-[#85858b]">Budget</span>
+                          <span className="mt-1 block font-medium text-[#ededed]">
                             {selectedInquiry.budget_range}
                           </span>
                         </div>
-                        <div className="rounded-[2px] border border-[rgba(244,240,232,0.08)] bg-[#080808] p-2.5">
-                          <span className="block text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                            Timeline
-                          </span>
-                          <span className="mt-0.5 block font-medium text-[#F4F0E8]">
+                        <div className="rounded-lg border border-white/[0.08] bg-[#141415] p-3">
+                          <span className="block text-[#85858b]">Timeline</span>
+                          <span className="mt-1 block font-medium text-[#ededed]">
                             {selectedInquiry.timeline}
                           </span>
                         </div>
                       </div>
 
                       <div>
-                        <p className="mb-1.5 font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                          Campaign Brief
+                        <p className="mb-1.5 text-xs font-medium text-[#85858b]">
+                          Campaign brief
                         </p>
-                        <p className="m-0 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        <p className="m-0 text-sm leading-relaxed text-[#a1a1a6]">
                           {selectedInquiry.campaign_brief}
                         </p>
                         {selectedInquiry.platforms.length > 0 && (
-                          <div className="mt-3 flex flex-wrap gap-1.5">
+                          <div className="mt-3 flex flex-wrap gap-2">
                             {selectedInquiry.platforms.map((p) => (
                               <span
                                 key={p}
-                                className="rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#080808] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                                className="rounded-md border border-white/[0.08] bg-[#232325] px-2.5 py-1 text-xs text-[#a1a1a6]"
                               >
                                 {p}
                               </span>
@@ -1157,12 +1160,47 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                         )}
                       </div>
 
-                      <div className="border-t border-[rgba(244,240,232,0.1)] pt-4">
+                      {linkedCreatorsForSelectedInquiry.length > 0 && (
+                        <div className="border-t border-white/[0.08] pt-4">
+                          <p className="mb-2 text-xs font-medium text-[#85858b]">
+                            Shortlisted creators ({linkedCreatorsForSelectedInquiry.length})
+                          </p>
+                          <ul className="m-0 list-none space-y-2 p-0">
+                            {linkedCreatorsForSelectedInquiry.map((cr) => (
+                              <li
+                                key={cr.id}
+                                className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#141415] px-3 py-2 text-xs"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setSelection({ kind: "creator", id: cr.id })}
+                                  className="text-left font-medium text-[#ededed] hover:text-[#ef4053]"
+                                >
+                                  {cr.full_name}
+                                  <span className="ml-2 text-[#85858b]">{cr.primary_niche}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Remove ${cr.full_name} from shortlist`}
+                                  onClick={() =>
+                                    handleToggleShortlist(cr.id, selectedInquiry.id)
+                                  }
+                                  className="rounded p-1 text-[#85858b] hover:text-[#ef4053]"
+                                >
+                                  <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="border-t border-white/[0.08] pt-4">
                         <label
                           htmlFor="inspector-inq-status"
-                          className="block font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]"
+                          className="block text-xs font-medium text-[#85858b]"
                         >
-                          Pipeline Stage
+                          Pipeline stage
                         </label>
                         <select
                           id="inspector-inq-status"
@@ -1173,9 +1211,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                               e.target.value as BrandLeadStatus
                             )
                           }
-                          className={`mt-1.5 min-h-[42px] w-full rounded-[2px] border border-[rgba(244,240,232,0.22)] bg-[#080808] px-3 text-xs font-medium text-[#F4F0E8] ${
+                          className={`mt-2 h-10 w-full rounded-lg border border-white/[0.14] bg-[#232325] px-3 text-xs font-medium text-[#ededed] ${
                             recentSavedId === selectedInquiry.id
-                              ? "sk-save-pulse border-[#5ed492]"
+                              ? "sk-save-pulse border-[#4cc38a]"
                               : ""
                           }`}
                         >
@@ -1190,93 +1228,91 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                       <div>
                         <label
                           htmlFor="inspector-admin-notes"
-                          className="block font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]"
+                          className="block text-xs font-medium text-[#85858b]"
                         >
-                          Internal Admin Notes
+                          Internal notes
                         </label>
                         <textarea
                           id="inspector-admin-notes"
                           rows={3}
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
-                          placeholder="Add casting angle, follow-up date, or internal context..."
-                          className="mt-1.5 w-full rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#080808] p-3 text-xs leading-relaxed text-[#F4F0E8]"
+                          placeholder="Add casting notes or next follow-up"
+                          className="mt-2 w-full rounded-lg border border-white/[0.14] bg-[#141415] p-3 text-xs leading-relaxed text-[#ededed]"
                         />
-                        <div className="mt-2.5 flex items-center justify-between gap-2">
+                        <div className="mt-3 flex items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() => {
                               setActiveInquiryForShortlist(selectedInquiry.id);
                               setActiveSection("creators");
                             }}
-                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.2)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
+                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#232325] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-white/[0.26]"
                           >
-                            <Users className="h-3.5 w-3.5 text-[#EF4053]" />
-                            <span>Cast Creators</span>
+                            <Users className="h-3.5 w-3.5 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
+                            <span>Cast creators</span>
                           </button>
                           <button
                             type="button"
                             disabled={savingNote}
                             onClick={handleSaveNotes}
-                            className="inline-flex min-h-[38px] items-center rounded-[2px] bg-[#EF4053] px-3.5 font-display text-xs font-semibold text-white hover:bg-[#ff5265] disabled:opacity-60"
+                            className="inline-flex h-9 items-center rounded-lg bg-[#d92b3f] px-4 text-xs font-medium text-white transition-colors hover:bg-[#ef4053] disabled:opacity-60"
                           >
-                            {savingNote ? "Saving..." : "Save Note"}
+                            {savingNote ? "Saving..." : "Save note"}
                           </button>
                         </div>
                       </div>
                     </div>
                   ) : selectedCreator ? (
                     <div className="space-y-5">
-                      <div className="flex items-start justify-between gap-2 border-b border-[rgba(244,240,232,0.1)] pb-4">
+                      <div className="flex items-start justify-between gap-2 border-b border-white/[0.08] pb-4">
                         <div>
-                          <span className="font-display text-xs font-bold text-[#EF4053] tabular-nums">
+                          <span className="text-xs font-medium text-[#ef4053] tabular-nums">
                             {selectedCreator.reference_id}
                           </span>
-                          <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F4F0E8]">
+                          <h2 className="mt-1 mb-0 text-lg font-medium text-[#ededed]">
                             {selectedCreator.full_name}
                           </h2>
-                          <p className="mt-0.5 mb-0 text-xs text-[var(--text-muted)]">
-                            {selectedCreator.primary_niche} · {selectedCreator.city_country}
+                          <p className="mt-1 mb-0 text-xs text-[#85858b]">
+                            {selectedCreator.primary_niche}, {selectedCreator.city_country}
                           </p>
                         </div>
-                        <StatusPill status={selectedCreator.status} />
+                        <StatusTag status={selectedCreator.status} />
                       </div>
 
-                      <div className="space-y-1.5 rounded-[2px] border border-[rgba(244,240,232,0.1)] bg-[#080808] p-3 text-xs">
-                        <p className="m-0 font-display text-[10px] uppercase tracking-[0.1em] text-[#EF4053]">
-                          Private Contact &amp; Rates
+                      <div className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#141415] p-3 text-xs">
+                        <p className="m-0 font-medium text-[#ef4053]">
+                          Private contact &amp; rates
                         </p>
-                        <p className="m-0 text-[#F4F0E8]">{selectedCreator.email}</p>
+                        <p className="m-0 text-[#ededed]">{selectedCreator.email}</p>
                         {selectedCreator.phone && (
-                          <p className="m-0 text-[var(--text-secondary)]">
-                            {selectedCreator.phone}
-                          </p>
+                          <p className="m-0 text-[#a1a1a6]">{selectedCreator.phone}</p>
                         )}
                         {selectedCreator.rate_card_range && (
-                          <p className="m-0 text-[var(--text-secondary)]">
-                            Rate Card: {selectedCreator.rate_card_range}
+                          <p className="m-0 text-[#a1a1a6]">
+                            Rate card: {selectedCreator.rate_card_range}
                           </p>
                         )}
-                        <p className="m-0 text-[var(--text-muted)]">
-                          Showcase Consent:{" "}
+                        <p className="m-0 text-[#85858b]">
+                          Showcase consent:{" "}
                           {selectedCreator.consent_public_profile
-                            ? "Opted In (After Approval)"
-                            : "Strictly Private"}
+                            ? "Opted in (after approval)"
+                            : "Private by default"}
                         </p>
                       </div>
 
                       <div>
-                        <p className="mb-1.5 font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                          Creator Bio &amp; Channels
+                        <p className="mb-1.5 text-xs font-medium text-[#85858b]">
+                          Bio &amp; channels
                         </p>
-                        <p className="m-0 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        <p className="m-0 text-sm leading-relaxed text-[#a1a1a6]">
                           {selectedCreator.bio}
                         </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mt-3 flex flex-wrap gap-2">
                           {selectedCreator.platforms.map((p, idx) => (
                             <span
                               key={idx}
-                              className="rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#080808] px-2.5 py-1 text-[11px] text-[#F4F0E8]"
+                              className="rounded-md border border-white/[0.08] bg-[#232325] px-2.5 py-1 text-xs text-[#ededed]"
                             >
                               {p.platform}: {p.handle}
                               {p.followers ? ` (${p.followers})` : ""}
@@ -1285,12 +1321,12 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                         </div>
                       </div>
 
-                      <div className="border-t border-[rgba(244,240,232,0.1)] pt-4">
+                      <div className="border-t border-white/[0.08] pt-4">
                         <label
                           htmlFor="inspector-creator-status"
-                          className="block font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]"
+                          className="block text-xs font-medium text-[#85858b]"
                         >
-                          Vetting Status
+                          Vetting status
                         </label>
                         <select
                           id="inspector-creator-status"
@@ -1301,9 +1337,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                               e.target.value as CreatorStatus
                             )
                           }
-                          className={`mt-1.5 min-h-[42px] w-full rounded-[2px] border border-[rgba(244,240,232,0.22)] bg-[#080808] px-3 text-xs font-medium text-[#F4F0E8] ${
+                          className={`mt-2 h-10 w-full rounded-lg border border-white/[0.14] bg-[#232325] px-3 text-xs font-medium text-[#ededed] ${
                             recentSavedId === selectedCreator.id
-                              ? "sk-save-pulse border-[#5ed492]"
+                              ? "sk-save-pulse border-[#4cc38a]"
                               : ""
                           }`}
                         >
@@ -1318,32 +1354,32 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                       <div>
                         <label
                           htmlFor="inspector-creator-notes"
-                          className="block font-display text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]"
+                          className="block text-xs font-medium text-[#85858b]"
                         >
-                          Internal Vetting Notes
+                          Internal vetting notes
                         </label>
                         <textarea
                           id="inspector-creator-notes"
                           rows={3}
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
-                          placeholder="Audience fit observations, rates, past brand safety..."
-                          className="mt-1.5 w-full rounded-[2px] border border-[rgba(244,240,232,0.2)] bg-[#080808] p-3 text-xs leading-relaxed text-[#F4F0E8]"
+                          placeholder="Audience fit notes, pricing, or brand safety review"
+                          className="mt-2 w-full rounded-lg border border-white/[0.14] bg-[#141415] p-3 text-xs leading-relaxed text-[#ededed]"
                         />
-                        <div className="mt-2.5 flex items-center justify-between gap-2">
+                        <div className="mt-3 flex items-center justify-between gap-2">
                           {activeInquiryForShortlist ? (
                             <button
                               type="button"
                               onClick={() => handleToggleShortlist(selectedCreator.id)}
-                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border border-[rgba(244,240,232,0.2)] px-3 text-xs font-medium text-[#F4F0E8] hover:border-[#EF4053]"
+                              className="inline-flex h-9 items-center rounded-lg border border-white/[0.12] bg-[#232325] px-3 text-xs font-medium text-[#ededed] transition-colors hover:border-white/[0.26]"
                             >
                               {shortlists.some(
                                 (s) =>
                                   s.inquiry_id === activeInquiryForShortlist &&
                                   s.creator_id === selectedCreator.id
                               )
-                                ? "Remove Shortlist"
-                                : "Add to Shortlist"}
+                                ? "Remove from shortlist"
+                                : "Add to shortlist"}
                             </button>
                           ) : (
                             <span />
@@ -1352,42 +1388,42 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             type="button"
                             disabled={savingNote}
                             onClick={handleSaveNotes}
-                            className="inline-flex min-h-[38px] items-center rounded-[2px] bg-[#EF4053] px-3.5 font-display text-xs font-semibold text-white hover:bg-[#ff5265] disabled:opacity-60"
+                            className="inline-flex h-9 items-center rounded-lg bg-[#d92b3f] px-4 text-xs font-medium text-white transition-colors hover:bg-[#ef4053] disabled:opacity-60"
                           >
-                            {savingNote ? "Saving..." : "Save Note"}
+                            {savingNote ? "Saving..." : "Save note"}
                           </button>
                         </div>
                       </div>
                     </div>
                   ) : selectedMessage ? (
                     <div className="space-y-4">
-                      <div className="border-b border-[rgba(244,240,232,0.1)] pb-4">
-                        <span className="font-display text-xs font-bold text-[#EF4053] tabular-nums">
+                      <div className="border-b border-white/[0.08] pb-4">
+                        <span className="text-xs font-medium text-[#ef4053] tabular-nums">
                           {selectedMessage.reference_id}
                         </span>
-                        <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F4F0E8]">
+                        <h2 className="mt-1 mb-0 text-lg font-medium text-[#ededed]">
                           {selectedMessage.subject}
                         </h2>
-                        <p className="mt-1 mb-0 text-xs text-[var(--text-muted)]">
+                        <p className="mt-1 mb-0 text-xs text-[#85858b]">
                           From {selectedMessage.name} ({selectedMessage.email})
                         </p>
                       </div>
-                      <p className="m-0 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      <p className="m-0 text-sm leading-relaxed text-[#a1a1a6]">
                         {selectedMessage.message}
                       </p>
                       <a
                         href={`mailto:${selectedMessage.email}?subject=${encodeURIComponent(
                           `Re: ${selectedMessage.subject}`
                         )}`}
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-[rgba(244,240,232,0.22)] px-4 text-xs font-semibold text-[#F4F0E8] no-underline hover:border-[#EF4053]"
+                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.14] bg-[#232325] px-4 text-xs font-medium text-[#ededed] no-underline transition-colors hover:border-white/[0.28]"
                       >
-                        <Mail className="h-3.5 w-3.5 text-[#EF4053]" aria-hidden="true" />
-                        <span>Reply via Email</span>
+                        <Mail className="h-3.5 w-3.5 text-[#ef4053]" strokeWidth={1.5} aria-hidden="true" />
+                        <span>Reply via email</span>
                       </a>
                     </div>
                   ) : (
-                    <div className="py-10 text-center text-xs text-[var(--text-muted)]">
-                      Select an inquiry, creator, or message row from the table to inspect details.
+                    <div className="py-12 text-center text-xs text-[#85858b]">
+                      Select an inquiry, creator, or message row to inspect details.
                     </div>
                   )}
                 </aside>

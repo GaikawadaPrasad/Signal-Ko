@@ -6,7 +6,7 @@ import { WorkPortfolioClient } from "@/components/WorkPortfolioClient";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Work that speaks. Approved case studies and collaboration placeholders awaiting owner verification.",
+    "Work that speaks. Example campaign formats and verified client case studies.",
 };
 
 export default function WorkPage() {
@@ -15,7 +15,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Selected Work"
         title="Work that speaks."
-        description="Campaigns are published only once approved with verified metrics. Slots below follow our case study structure while awaiting partner clearance."
+        description="Campaigns are published only once approved with verified metrics. Example cards below show how Signal & Ko. structures each case study."
       >
         <span className="sk-italic-accent text-2xl sm:text-3xl">
           Ideas. Partnerships. Impact.

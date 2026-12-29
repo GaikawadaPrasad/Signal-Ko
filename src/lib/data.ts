@@ -468,39 +468,45 @@ export interface WorkPlaceholder {
   status: string;
 }
 
-// Non-negotiable rule: Zero fabricated proof (explicit placeholders awaiting owner verification)
+// Non-negotiable rule: Zero fabricated proof (clearly labelled example case formats)
 export const WORK_PLACEHOLDERS: WorkPlaceholder[] = [
   {
-    id: "case-placeholder-01",
+    id: "case-example-01",
     index: "01",
-    title: "Noca AI — Collaboration Slot (Pending Approval)",
-    industry: "AI & Document Automation",
-    categoryTags: ["linkedin", "ai"],
-    objective: "Category awareness and creator-led workflow storytelling on LinkedIn.",
-    approach: "Structured creator briefs focused on clarity for B2B operations leaders.",
+    title: "Example Campaign 01 — Creator-Led Product Launch",
+    industry: "B2B Software · LinkedIn",
+    categoryTags: ["linkedin", "brand"],
+    objective:
+      "Sample format showing how Signal & Ko. plans positioning, creator casting, and multi-post LinkedIn storytelling.",
+    approach:
+      "Illustrative brief and creative direction layout; verified client work and metrics replace samples once cleared.",
     platforms: ["LinkedIn"],
-    status: "Pending Owner Verification",
+    status: "Example Format",
   },
   {
-    id: "case-placeholder-02",
+    id: "case-example-02",
     index: "02",
-    title: "PAQT — Collaboration Slot (Pending Approval)",
-    industry: "LegalTech & Contracting",
-    categoryTags: ["legaltech", "linkedin"],
-    objective: "Product narrative introducing contracting automation for business teams.",
-    approach: "Editorial B2B framing awaiting verified screenshots and metrics.",
-    platforms: ["LinkedIn"],
-    status: "Pending Owner Verification",
+    title: "Example Campaign 02 — Creator Partnership Series",
+    industry: "Consumer Brand · Social",
+    categoryTags: ["social", "brand"],
+    objective:
+      "Sample structure showing how niche creators introduce a brand through short-form storytelling and audience-fit formats.",
+    approach:
+      "Illustrative casting and content delivery workflow; live campaign figures are published only with client approval.",
+    platforms: ["YouTube", "Instagram"],
+    status: "Example Format",
   },
   {
-    id: "case-placeholder-03",
+    id: "case-example-03",
     index: "03",
-    title: "Be10X — Collaboration Slot (Pending Approval)",
-    industry: "AI & Social Media Campaign",
-    categoryTags: ["ai", "social"],
-    objective: "Accessible AI workflow storytelling across social creator channels.",
-    approach: "Multi-creator content collaboration awaiting owner approval before metrics release.",
-    platforms: ["Social Media"],
-    status: "Pending Owner Verification",
+    title: "Example Campaign 03 — Founder & Brand Narrative",
+    industry: "Thought Leadership · LinkedIn",
+    categoryTags: ["linkedin", "social"],
+    objective:
+      "Sample campaign blueprint pairing executive voice direction with selected industry creators.",
+    approach:
+      "Illustrative narrative roadmap showing brief scope, platform mix, and reporting structure before publication.",
+    platforms: ["LinkedIn", "Social Media"],
+    status: "Example Format",
   },
 ];

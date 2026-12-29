@@ -31,6 +31,83 @@ dialog::backdrop {
   box-sizing: border-box;
 }
 
+:root {
+  --scrollbar-thumb: #767682;
+  --scrollbar-track: #0d0d10;
+  accent-color: #ef4053;
+}
+
+[data-admin-workspace="true"] {
+  --scrollbar-thumb: #7a7a86;
+  --scrollbar-track: #141415;
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  [data-admin-workspace="true"] {
+    --scrollbar-thumb: #ffffff;
+    --scrollbar-track: #000000;
+  }
+}
+
+::selection {
+  background-color: #d92b3f;
+  color: #ffffff;
+}
+
+html,
+body,
+dialog,
+textarea,
+.overflow-y-auto,
+.overflow-x-auto,
+.sk-snap-track {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: auto;
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  body,
+  dialog,
+  textarea,
+  .overflow-y-auto,
+  .overflow-x-auto,
+  .sk-snap-track {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  dialog::-webkit-scrollbar,
+  textarea::-webkit-scrollbar,
+  .overflow-y-auto::-webkit-scrollbar,
+  .overflow-x-auto::-webkit-scrollbar,
+  .sk-snap-track::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  dialog::-webkit-scrollbar-thumb,
+  textarea::-webkit-scrollbar-thumb,
+  .overflow-y-auto::-webkit-scrollbar-thumb,
+  .overflow-x-auto::-webkit-scrollbar-thumb,
+  .sk-snap-track::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-track,
+  dialog::-webkit-scrollbar-track,
+  textarea::-webkit-scrollbar-track,
+  .overflow-y-auto::-webkit-scrollbar-track,
+  .overflow-x-auto::-webkit-scrollbar-track,
+  .sk-snap-track::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
 html {
   background-color: #080808;
   color: #f4f0e8;
