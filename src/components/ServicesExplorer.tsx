@@ -136,20 +136,20 @@ export function ServicesExplorer({
                   isMobileOpen ? "block" : "hidden"
                 } pb-6 min-[901px]:hidden`}
               >
-                <figure className="m-0 mb-4 overflow-hidden border border-[rgba(244,240,232,0.14)] bg-[#0b0b0e]">
+                <figure className="m-0 mb-4 overflow-hidden rounded-[14px] border border-[rgba(245,241,232,0.18)] bg-[#0b0b0e]">
                   <ServiceGraphic index={idx} />
-                  <figcaption className="border-t border-[rgba(244,240,232,0.12)] px-4 py-2 font-display text-xs text-[var(--text-muted)]">
+                  <figcaption className="border-t border-[rgba(245,241,232,0.10)] px-4 py-2.5 font-sans text-xs text-[#7F7B74]">
                     {item.visualConcept}
                   </figcaption>
                 </figure>
-                <p className="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mb-4 text-sm leading-relaxed text-[#ACA8A0]">
                   {item.summary}
                 </p>
                 <div className="mb-5 flex flex-wrap gap-2">
                   {item.deliverables.map((del) => (
                     <span
                       key={del}
-                      className="rounded-[2px] border border-[rgba(244,240,232,0.16)] bg-[#141418] px-3 py-1 text-xs text-[var(--text-secondary)]"
+                      className="rounded-full border border-[rgba(245,241,232,0.12)] bg-[#121216] px-3.5 py-1.5 text-xs text-[#ACA8A0]"
                     >
                       {del}
                     </span>
@@ -170,19 +170,19 @@ export function ServicesExplorer({
       {/* Right: Desktop Sticky Preview */}
       <aside
         aria-live="polite"
-        className="hidden rounded-[2px] border border-[rgba(244,240,232,0.14)] bg-[#101013] p-6 min-[901px]:sticky min-[901px]:top-24 min-[901px]:col-span-5 min-[901px]:block"
+        className="sk-spotlight-card hidden rounded-[14px] border border-[rgba(245,241,232,0.16)] p-6 min-[901px]:sticky min-[901px]:top-24 min-[901px]:col-span-5 min-[901px]:block"
       >
-        <figure className="m-0 mb-5 overflow-hidden border border-[rgba(244,240,232,0.14)] bg-[#0b0b0e]">
+        <figure className="m-0 mb-5 overflow-hidden rounded-[12px] border border-[rgba(245,241,232,0.14)] bg-[#0b0b0e]">
           <ServiceGraphic index={activeIdx} />
-          <figcaption className="border-t border-[rgba(244,240,232,0.12)] px-4 py-2 font-display text-xs text-[var(--text-muted)]">
+          <figcaption className="border-t border-[rgba(245,241,232,0.10)] px-4 py-2.5 font-sans text-xs text-[#7F7B74]">
             {activeItem.visualConcept}
           </figcaption>
         </figure>
 
-        <h3 className="font-display text-2xl font-semibold text-[#F4F0E8]">
+        <h3 className="font-display text-2xl font-semibold text-[#F5F1E8]">
           {activeItem.title}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#ACA8A0]">
           {activeItem.summary}
         </p>
 
@@ -190,7 +190,7 @@ export function ServicesExplorer({
           {activeItem.deliverables.map((del) => (
             <li
               key={del}
-              className="rounded-[2px] border border-[rgba(244,240,232,0.16)] bg-[#16161b] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
+              className="rounded-full border border-[rgba(245,241,232,0.12)] bg-[#121216] px-3.5 py-1.5 text-xs text-[#ACA8A0]"
             >
               {del}
             </li>
