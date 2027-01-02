@@ -1,3 +1,4 @@
+import { normalizeSocialHandle } from "./social";
 import type {
   BrandInquiryRecord,
   ContactMessageRecord,
@@ -234,7 +235,13 @@ export async function notifyAdminCreatorApplication(
   record: CreatorApplicationRecord
 ): Promise<EmailNotificationResult> {
   const platformSummary = record.platforms
-    .map((p) => `${p.platform}: ${p.handle}${p.followers ? ` (${p.followers})` : ""}`)
+    .map((p) => {
+      const normalized = normalizeSocialHandle(p.platform, p.handle);
+      const handleLabel = normalized.url
+        ? `${normalized.display} (${normalized.url})`
+        : normalized.display;
+      return `${p.platform}: ${handleLabel}${p.followers ? ` [${p.followers}]` : ""}`;
+    })
     .join(" | ");
 
   return sendAdminNotificationEmail({

@@ -16,16 +16,10 @@ export function ValuesAccordion() {
             type="button"
             aria-expanded={isActive}
             onClick={() => setActiveIdx(idx)}
-            onMouseEnter={() => {
-              if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
-                setActiveIdx(idx);
-              }
-            }}
-            onFocus={() => setActiveIdx(idx)}
             className={`min-w-0 cursor-pointer rounded-[14px] border bg-gradient-to-br from-[#18181D] to-[#121216] p-[26px] text-left transition-[flex-grow,border-color] duration-300 ${
               isActive
                 ? "border-[#EF4053] min-[901px]:flex-[3.2]"
-                : "border-[rgba(245,241,232,0.10)] min-[901px]:flex-1 hover:border-[rgba(255,59,82,0.45)]"
+                : "border-[rgba(245,241,232,0.10)] min-[901px]:flex-1"
             }`}
           >
             <h3 className="m-0 mb-2.5 font-display text-[18px] font-semibold text-[#F4F0E8]">

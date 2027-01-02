@@ -46,8 +46,8 @@ export function OurApproachScroll() {
       className="border-t border-[rgba(244,240,232,0.12)] bg-[#080808] py-[clamp(56px,8vw,108px)]"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
-        <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#EF4053]">
-          Our Approach
+        <p className="mb-3 font-display text-[13.5px] font-medium text-[#EF4053]">
+          Our approach
         </p>
         <h2 className="font-display text-[clamp(30px,4.4vw,54px)] font-semibold leading-[1.03] text-[#F4F0E8]">
           Different disciplines. One direction.

@@ -14,8 +14,8 @@ export default function CookiePolicyPage() {
 
       <section className="py-[clamp(40px,6vw,90px)]">
         <div className="mx-auto max-w-[740px] space-y-6 px-[var(--container-pad)] text-sm leading-relaxed text-[var(--text-secondary)]">
-          <span className="inline-block rounded-[2px] border border-[rgba(244,240,232,0.24)] px-3 py-1 font-display text-xs uppercase tracking-[0.08em] text-[#EF4053]">
-            Draft — needs legal review
+          <span className="inline-block rounded-full border border-[rgba(244,240,232,0.18)] bg-[#111116] px-3 py-1 font-display text-xs font-medium text-[#EF4053]">
+            Draft pending legal review
           </span>
           <div>
             <h2 className="font-display text-xl font-semibold text-[#F4F0E8]">

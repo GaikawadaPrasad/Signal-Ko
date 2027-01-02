@@ -68,9 +68,6 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
           <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span>Agency workspace</span>
         </span>
-        <span className="text-xs text-[#7F7B74]">
-          {authMode === "supabase" ? "Supabase Auth" : "Local Dev Auth"}
-        </span>
       </div>
 
       <h2 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#F5F1E8]">
@@ -112,7 +109,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
               setEmail(e.target.value);
               if (error) setError("");
             }}
-            className="mt-2 h-11 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] px-4 text-[#F5F1E8]"
+            className="sk-input mt-2"
             placeholder="admin@signalandko.com"
           />
         </div>
@@ -136,7 +133,7 @@ export function AdminLoginForm({ authMode }: { authMode: "supabase" | "local-dev
                 setPassword(e.target.value);
                 if (error) setError("");
               }}
-              className="h-11 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] pl-4 pr-12 text-[#F5F1E8]"
+              className="sk-input pr-12"
               placeholder="Password"
             />
             <button

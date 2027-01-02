@@ -232,7 +232,7 @@ export function BrandInquiryForm({
     <div className="sk-card-shell p-6 sm:p-9">
       {success ? (
         <div role="status" aria-live="polite" className="sk-grow-reveal">
-          <div className="inline-flex items-center gap-3 rounded-[2px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3.5 py-2 text-[var(--status-success)] sk-confirm-pulse">
+          <div className="inline-flex items-center gap-3 rounded-[10px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3.5 py-2 text-[var(--status-success)] sk-confirm-pulse">
             <svg
               width="20"
               height="20"
@@ -247,8 +247,8 @@ export function BrandInquiryForm({
             >
               <path d="M5 13l4 4L19 7" />
             </svg>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-              Campaign Inquiry Logged
+            <span className="font-display text-xs font-medium">
+              Campaign inquiry logged
             </span>
           </div>
 
@@ -256,9 +256,9 @@ export function BrandInquiryForm({
             Thank you, {contactName}. Your brief is in review.
           </h2>
 
-          <dl className="mt-6 grid gap-4 rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-4 rounded-[12px] border border-[var(--border-hairline)] bg-[#0E0E13] p-5 sm:grid-cols-3">
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Reference ID
               </dt>
               <dd className="mt-1 font-display text-lg font-semibold text-[var(--accent-red)] tabular-nums">
@@ -266,7 +266,7 @@ export function BrandInquiryForm({
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Inquiry Status
               </dt>
               <dd className="mt-1 font-display text-sm font-medium text-[var(--text-ivory)]">
@@ -274,7 +274,7 @@ export function BrandInquiryForm({
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Notification State
               </dt>
               <dd className="mt-1 text-sm text-[var(--text-muted)]">
@@ -313,7 +313,7 @@ export function BrandInquiryForm({
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-[2px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
+          className="flex items-start gap-3 rounded-[12px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-red)]" />
           <span>{submitError}</span>
@@ -342,7 +342,7 @@ export function BrandInquiryForm({
             onBlur={() => handleBlur("companyName", companyName)}
             aria-invalid={Boolean(touched.companyName && errors.companyName)}
             aria-describedby="brand-company-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)] placeholder:text-[var(--text-subtle)]"
+            className="sk-input mt-2"
             placeholder="Your brand or company name"
           />
           <p
@@ -374,7 +374,7 @@ export function BrandInquiryForm({
             onBlur={() => handleBlur("contactName", contactName)}
             aria-invalid={Boolean(touched.contactName && errors.contactName)}
             aria-describedby="brand-contact-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="Your name"
           />
           <p
@@ -407,7 +407,7 @@ export function BrandInquiryForm({
             onBlur={() => handleBlur("email", email)}
             aria-invalid={Boolean(touched.email && errors.email)}
             aria-describedby="brand-email-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="name@company.com"
           />
           <p
@@ -432,7 +432,7 @@ export function BrandInquiryForm({
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="+91 ..."
           />
           <p className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-subtle)]" />
@@ -457,7 +457,7 @@ export function BrandInquiryForm({
             onBlur={() => handleBlur("industry", industry)}
             aria-invalid={Boolean(touched.industry && errors.industry)}
             aria-describedby="brand-industry-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           >
             <option value="">Select an industry</option>
             {INDUSTRIES_WE_WORK_ACROSS.map((ind) => (
@@ -493,7 +493,7 @@ export function BrandInquiryForm({
             onBlur={() => handleBlur("budgetRange", budgetRange)}
             aria-invalid={Boolean(touched.budgetRange && errors.budgetRange)}
             aria-describedby="brand-budget-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           >
             <option value="">Select a budget range</option>
             {BUDGET_RANGES.map((range) => (
@@ -511,11 +511,11 @@ export function BrandInquiryForm({
         </div>
 
         {budgetRange === "International Budget" && (
-          <div className="grid gap-4 rounded-[2px] border border-[rgba(239,64,83,0.38)] bg-[#0e0e12] p-4 sm:col-span-2 sm:grid-cols-2">
+          <div className="grid gap-4 rounded-[12px] border border-[rgba(239,64,83,0.34)] bg-[#0e0e14] p-4 sm:col-span-2 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="brand-intl-currency"
-                className="block font-display text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-ivory)]"
+                className="block font-display text-xs font-medium text-[var(--text-ivory)]"
               >
                 Preferred Currency
               </label>
@@ -526,13 +526,13 @@ export function BrandInquiryForm({
                 value={intlCurrency}
                 onChange={(e) => setIntlCurrency(e.target.value)}
                 placeholder="USD / EUR / GBP"
-                className="mt-2 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3.5 py-2.5 text-[var(--text-ivory)]"
+                className="sk-input sk-input-sm mt-2"
               />
             </div>
             <div>
               <label
                 htmlFor="brand-intl-amount"
-                className="block font-display text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-ivory)]"
+                className="block font-display text-xs font-medium text-[var(--text-ivory)]"
               >
                 Estimated Amount
               </label>
@@ -543,7 +543,7 @@ export function BrandInquiryForm({
                 value={intlAmount}
                 onChange={(e) => setIntlAmount(e.target.value)}
                 placeholder="e.g. 5,000"
-                className="mt-2 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-3.5 py-2.5 text-[var(--text-ivory)]"
+                className="sk-input sk-input-sm mt-2"
               />
             </div>
           </div>
@@ -566,7 +566,7 @@ export function BrandInquiryForm({
                 onClick={() => toggleService(svc)}
                 className={`sk-chip min-h-[40px] cursor-pointer rounded-full border px-4 py-1.5 font-sans text-xs font-medium ${
                   active
-                    ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] text-[#060607] font-semibold"
+                    ? "border-transparent bg-[#EF4053] font-semibold text-[#060607]"
                     : "border-[var(--border-strong)] bg-[rgba(245,241,232,0.02)] text-[var(--text-secondary)] hover:border-[#EF4053]"
                 }`}
               >
@@ -596,7 +596,7 @@ export function BrandInquiryForm({
           onBlur={() => handleBlur("timeline", timeline)}
           aria-invalid={Boolean(touched.timeline && errors.timeline)}
           aria-describedby="brand-timeline-err"
-          className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="sk-input mt-2"
         >
           <option value="">Select target timeline</option>
           {TIMELINES.map((item) => (
@@ -623,10 +623,10 @@ export function BrandInquiryForm({
             return (
               <label
                 key={platform}
-                className={`sk-chip inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2 text-sm ${
+                className={`sk-chip inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${
                   active
                     ? "border-[var(--accent-red)] bg-[var(--accent-red-soft)] text-[var(--text-ivory)]"
-                    : "border-[var(--border-strong)] bg-[#080808] text-[var(--text-muted)] hover:border-[var(--text-ivory)]"
+                    : "border-[var(--border-strong)] bg-[#111116] text-[var(--text-muted)] hover:border-[rgba(244,240,232,0.4)] hover:text-[var(--text-ivory)]"
                 }`}
               >
                 <input
@@ -666,7 +666,7 @@ export function BrandInquiryForm({
           onBlur={() => handleBlur("campaignBrief", campaignBrief)}
           aria-invalid={Boolean(touched.campaignBrief && errors.campaignBrief)}
           aria-describedby="brand-brief-hint brand-brief-err"
-          className="mt-2 w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="sk-input mt-2 min-h-[140px]"
           placeholder="Tell us what you're launching or building..."
         />
         <p
@@ -677,7 +677,7 @@ export function BrandInquiryForm({
         </p>
       </div>
 
-      <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[#0E0E13] p-5">
         <label
           htmlFor="brand-consent"
           className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-[var(--text-muted)]"

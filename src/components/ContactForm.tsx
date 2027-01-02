@@ -75,8 +75,8 @@ export function ContactForm() {
             >
               <path d="M5 13l4 4L19 7" />
             </svg>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-              Message Received
+            <span className="font-display text-xs font-medium">
+              Message received
             </span>
           </div>
           <h2 className="mt-4 font-display text-2xl font-semibold text-[var(--text-ivory)]">
@@ -105,7 +105,7 @@ export function ContactForm() {
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-[2px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
+          className="flex items-start gap-2.5 rounded-[12px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-red)]" />
           <span>{submitError}</span>
@@ -132,7 +132,7 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.name)}
             aria-describedby="contact-name-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           />
           <p id="contact-name-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
             {errors.name || ""}
@@ -159,7 +159,7 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.email)}
             aria-describedby="contact-email-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           />
           <p id="contact-email-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
             {errors.email || ""}
@@ -185,7 +185,7 @@ export function ContactForm() {
           }}
           aria-invalid={Boolean(errors.subject)}
           aria-describedby="contact-subject-err"
-          className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="sk-input mt-2"
           placeholder="Press, partnership, or general question"
         />
         <p id="contact-subject-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
@@ -211,7 +211,7 @@ export function ContactForm() {
           }}
           aria-invalid={Boolean(errors.message)}
           aria-describedby="contact-message-err"
-          className="mt-2 w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="sk-input mt-2 min-h-[140px]"
         />
         <p id="contact-message-err" className="mt-1 min-h-[1.2rem] text-xs text-[var(--status-error)]">
           {errors.message || ""}

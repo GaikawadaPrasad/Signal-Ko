@@ -21,15 +21,6 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-[#060607] px-6 py-8 text-[#F5F1E8] sm:px-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[20%] right-[-10%] h-[520px] w-[680px] blur-[24px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255, 59, 82, 0.14) 0%, rgba(255, 120, 90, 0.04) 45%, transparent 72%)",
-        }}
-      />
-
       <div className="relative z-[1] mx-auto flex w-full max-w-[460px] items-center justify-between pt-2">
         <Link href="/" className="no-underline" aria-label="Signal & Ko. home">
           <Image

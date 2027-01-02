@@ -55,6 +55,7 @@ export interface CreatorApplicationRecord {
   status: CreatorStatus;
   admin_notes: string;
   notification_state: string;
+  avatar_path?: string | null;
   created_at: string;
 }
 
@@ -84,4 +85,5 @@ export interface PublicCreatorShowcase {
   platforms: CreatorPlatformEntry[];
   availability: string;
   bio: string;
+  has_avatar?: boolean;
 }

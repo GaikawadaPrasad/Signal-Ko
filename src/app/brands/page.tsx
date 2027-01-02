@@ -51,7 +51,6 @@ export default function BrandsPage() {
         }
         description="Whether you are launching a new product, building presence, or scaling creator-led campaigns, Signal & Ko. unites strategy, creativity, and casting."
         orbitShape="circle"
-        waveId="brandsWaveGrad"
         actions={
           <>
             <Link href="/start-a-campaign" className="sk-btn sk-btn-red">

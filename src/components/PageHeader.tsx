@@ -15,14 +15,6 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section className="relative overflow-hidden border-b border-[rgba(244,240,232,0.14)] bg-[#080808] pb-[clamp(48px,6vw,80px)] pt-[clamp(72px,9vw,132px)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[20%] right-[-10%] h-[520px] w-[680px] blur-[20px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255, 59, 82, 0.14) 0%, rgba(255, 120, 90, 0.04) 45%, transparent 72%)",
-        }}
-      />
       <div className="relative z-[1] mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
         {eyebrow && (
           <p className="mb-3.5 font-display text-[13.5px] font-medium text-[#EF4053]">

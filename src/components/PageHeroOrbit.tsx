@@ -6,12 +6,10 @@ interface PageHeroOrbitProps {
   description: string;
   actions: ReactNode;
   orbitShape?: "circle" | "squircle";
-  waveId: string;
 }
 
 /**
- * Split hero with editorial copy left, 3D tilted perspective ring/squircle orbit right,
- * and subtle flowing signal wave along the bottom border (/brands & /creators).
+ * Split hero with editorial copy left and 3D tilted perspective ring/squircle orbit right (/brands & /creators).
  */
 export function PageHeroOrbit({
   eyebrow,
@@ -19,19 +17,9 @@ export function PageHeroOrbit({
   description,
   actions,
   orbitShape = "circle",
-  waveId,
 }: PageHeroOrbitProps) {
   return (
     <section className="relative overflow-hidden border-b border-[rgba(245,241,232,0.10)] bg-[#060607] pb-[clamp(64px,9vw,120px)] pt-[clamp(56px,8vw,112px)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[20%] right-[-10%] h-[520px] w-[680px] blur-[22px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255, 59, 82, 0.14) 0%, rgba(255, 120, 90, 0.04) 45%, transparent 72%)",
-        }}
-      />
-
       <div className="relative z-[1] mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-[clamp(32px,5vw,76px)] px-[var(--container-pad)] min-[921px]:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <div>
           <p className="mb-3.5 font-display text-[13.5px] font-medium text-[#EF4053]">
@@ -54,25 +42,6 @@ export function PageHeroOrbit({
           </div>
         </div>
       </div>
-
-      <svg
-        viewBox="0 0 1200 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(48px,6.5vw,88px)] w-full opacity-45"
-      >
-        <defs>
-          <linearGradient id={waveId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#FF3B52" />
-            <stop offset="1" stopColor="#FF785A" />
-          </linearGradient>
-        </defs>
-        <path
-          className="sk-wave-path"
-          stroke={`url(#${waveId})`}
-          d="M0 55 Q60 10 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55"
-        />
-      </svg>
     </section>
   );
 }

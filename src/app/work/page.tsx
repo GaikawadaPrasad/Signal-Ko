@@ -17,7 +17,7 @@ export default function WorkPage() {
         title="Work that speaks."
         description="Campaigns are published only once approved with verified metrics. Example cards below show how Signal & Ko. structures each case study."
       >
-        <span className="sk-italic-accent text-2xl sm:text-3xl">
+        <span className="sk-italic-accent text-[clamp(42px,4.4vw,56px)] leading-[1.08]">
           Ideas. Partnerships. Impact.
         </span>
       </PageHeader>
@@ -26,9 +26,8 @@ export default function WorkPage() {
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
           <WorkPortfolioClient />
           <p className="mt-8 text-xs text-[var(--text-muted)]">
-            Proof Policy (AGENTS.md): Zero fabricated impressions, engagement
-            rates, or client claims appear before authentic campaign metrics
-            are supplied by the owner.
+            Campaign metrics are published only after approval with verified
+            results.
           </p>
         </div>
       </section>

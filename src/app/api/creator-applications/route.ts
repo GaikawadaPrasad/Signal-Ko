@@ -3,9 +3,24 @@ import { notifyAdminCreatorApplication } from "@/lib/email";
 import { createCreatorApplication, updateNotificationState } from "@/lib/store";
 import type { CreatorPlatformEntry } from "@/lib/types";
 
+function parsePlatforms(raw: unknown): CreatorPlatformEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item: unknown) => {
+      if (!item || typeof item !== "object") return null;
+      const entry = item as Record<string, unknown>;
+      const platform = String(entry.platform ?? "").trim();
+      const handle = String(entry.handle ?? "").trim();
+      const followers = String(entry.followers ?? "").trim();
+      if (!platform || !handle) return null;
+      return { platform, handle, followers };
+    })
+    .filter((x: CreatorPlatformEntry | null): x is CreatorPlatformEntry => x !== null);
+}
+
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
 
     const full_name = String(body.full_name ?? "").trim();
     const email = String(body.email ?? "").trim();
@@ -18,20 +33,7 @@ export async function POST(request: Request) {
     const bio = String(body.bio ?? "").trim();
     const consent_storage = Boolean(body.consent_storage);
     const consent_public_profile = Boolean(body.consent_public_profile);
-
-    const platforms: CreatorPlatformEntry[] = Array.isArray(body.platforms)
-      ? body.platforms
-          .map((item: unknown) => {
-            if (!item || typeof item !== "object") return null;
-            const entry = item as Record<string, unknown>;
-            const platform = String(entry.platform ?? "").trim();
-            const handle = String(entry.handle ?? "").trim();
-            const followers = String(entry.followers ?? "").trim();
-            if (!platform || !handle) return null;
-            return { platform, handle, followers };
-          })
-          .filter((x: CreatorPlatformEntry | null): x is CreatorPlatformEntry => x !== null)
-      : [];
+    const platforms = parsePlatforms(body.platforms);
 
     if (
       !full_name ||
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
       bio,
       consent_storage,
       consent_public_profile,
+      avatar_path: null,
     });
 
     const notifyResult = await notifyAdminCreatorApplication(result.record);

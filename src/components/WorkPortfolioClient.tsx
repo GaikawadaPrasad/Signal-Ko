@@ -92,7 +92,7 @@ export function WorkPortfolioClient() {
               onClick={() => setFilter(cat.id)}
               className={`sk-chip min-h-[42px] cursor-pointer rounded-full border px-5 font-sans text-xs transition-colors ${
                 active
-                  ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                  ? "border-transparent bg-[#EF4053] font-semibold text-[#060607]"
                   : "border-[rgba(244,240,232,0.22)] bg-[rgba(245,241,232,0.02)] font-medium text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
               }`}
             >

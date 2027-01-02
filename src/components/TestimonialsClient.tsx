@@ -93,7 +93,7 @@ export function TestimonialsClient() {
                 onClick={() => setFilter(cat.id)}
                 className={`sk-chip min-h-[42px] cursor-pointer rounded-full border px-5 font-sans text-xs transition-colors ${
                   active
-                    ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                    ? "border-transparent bg-[#EF4053] font-semibold text-[#060607]"
                     : "border-[rgba(244,240,232,0.22)] bg-[rgba(245,241,232,0.02)] font-medium text-[var(--text-secondary)] hover:border-[#EF4053] hover:text-[#F4F0E8]"
                 }`}
               >
@@ -161,8 +161,8 @@ export function TestimonialsClient() {
         className="grid grid-cols-1 items-start gap-10 border-t border-[rgba(244,240,232,0.14)] pt-14 lg:grid-cols-12"
       >
         <div className="lg:col-span-5">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#EF4053]">
-            Share Your Experience
+          <p className="font-display text-[13.5px] font-medium text-[#EF4053]">
+            Share your experience
           </p>
           <h2 className="mt-2 font-display text-[clamp(28px,3.6vw,44px)] font-semibold leading-[1.05] text-[#F4F0E8]">
             Worked with us?
@@ -176,8 +176,8 @@ export function TestimonialsClient() {
         <div className="sk-card-shell p-6 sm:p-8 lg:col-span-7">
           {refId ? (
             <div role="status" aria-live="polite" className="sk-grow-reveal">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#5cc98b]">
-                Feedback Logged for Review
+              <p className="font-display text-xs font-medium text-[#5cc98b]">
+                Feedback logged for review
               </p>
               <h3 className="mt-3 font-display text-2xl font-semibold text-[#F4F0E8]">
                 Thank you for sharing, {fullName}.
@@ -199,7 +199,7 @@ export function TestimonialsClient() {
               {submitError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-[2px] border border-[#EF4053] bg-[rgba(239,64,83,0.12)] p-4 text-sm text-[#F4F0E8]"
+                  className="flex items-start gap-2 rounded-[10px] border border-[#EF4053] bg-[rgba(239,64,83,0.12)] p-4 text-sm text-[#F4F0E8]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4053]" />
                   <span>{submitError}</span>

@@ -4,6 +4,7 @@ import { AlertCircle, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { SubmitActionButton } from "@/components/SubmitActionButton";
+import { getPlatformPlaceholder } from "@/lib/social";
 import type { CreatorPlatformEntry } from "@/lib/types";
 
 const PLATFORM_OPTIONS = [
@@ -208,7 +209,7 @@ export function CreatorRegistrationForm() {
     <div className="sk-card-shell p-6 sm:p-9">
       {success ? (
         <div role="status" aria-live="polite" className="sk-grow-reveal">
-          <div className="inline-flex items-center gap-3 rounded-[2px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3.5 py-2 text-[var(--status-success)] sk-confirm-pulse">
+          <div className="inline-flex items-center gap-3 rounded-[10px] border border-[rgba(92,201,139,0.38)] bg-[rgba(92,201,139,0.08)] px-3.5 py-2 text-[var(--status-success)] sk-confirm-pulse">
             <svg
               width="20"
               height="20"
@@ -223,8 +224,8 @@ export function CreatorRegistrationForm() {
             >
               <path d="M5 13l4 4L19 7" />
             </svg>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.14em]">
-              Creator Profile Received — {success.privacy_default}
+            <span className="font-display text-xs font-medium">
+              Creator profile received — {success.privacy_default}
             </span>
           </div>
 
@@ -232,9 +233,9 @@ export function CreatorRegistrationForm() {
             Welcome, {fullName}. Your profile is under review.
           </h2>
 
-          <dl className="mt-6 grid gap-4 rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-4 rounded-[12px] border border-[var(--border-hairline)] bg-[#0E0E13] p-5 sm:grid-cols-3">
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Reference ID
               </dt>
               <dd className="mt-1 font-display text-lg font-semibold text-[var(--accent-red)] tabular-nums">
@@ -242,7 +243,7 @@ export function CreatorRegistrationForm() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Review Status
               </dt>
               <dd className="mt-1 font-display text-sm font-medium text-[var(--text-ivory)]">
@@ -250,7 +251,7 @@ export function CreatorRegistrationForm() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">
+              <dt className="font-display text-xs text-[var(--text-subtle)]">
                 Public Showcase
               </dt>
               <dd className="mt-1 text-sm text-[var(--text-muted)]">
@@ -280,7 +281,7 @@ export function CreatorRegistrationForm() {
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-[2px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
+          className="flex items-start gap-3 rounded-[12px] border border-[var(--accent-red)] bg-[var(--accent-red-soft)] p-4 text-sm text-[var(--text-ivory)]"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-red)]" />
           <span>{submitError}</span>
@@ -309,7 +310,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("fullName", fullName)}
             aria-invalid={Boolean(touched.fullName && errors.fullName)}
             aria-describedby="creator-name-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="Your name"
           />
           <p
@@ -342,7 +343,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("email", email)}
             aria-invalid={Boolean(touched.email && errors.email)}
             aria-describedby="creator-email-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="creator@domain.com"
           />
           <p
@@ -367,7 +368,7 @@ export function CreatorRegistrationForm() {
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="+91 ..."
           />
           <p className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-subtle)]" />
@@ -394,7 +395,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("cityCountry", cityCountry)}
             aria-invalid={Boolean(touched.cityCountry && errors.cityCountry)}
             aria-describedby="creator-location-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="e.g. Hyderabad, India"
           />
           <p
@@ -424,7 +425,7 @@ export function CreatorRegistrationForm() {
             onBlur={() => handleBlur("primaryNiche", primaryNiche)}
             aria-invalid={Boolean(touched.primaryNiche && errors.primaryNiche)}
             aria-describedby="creator-niche-err"
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           >
             <option value="">Select primary niche</option>
             {NICHE_OPTIONS.map((niche) => (
@@ -454,7 +455,7 @@ export function CreatorRegistrationForm() {
             type="text"
             value={rateCardRange}
             onChange={(e) => setRateCardRange(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="e.g. ₹25k – ₹60k per reel / integration"
           />
           <p className="mt-1.5 min-h-[1.25rem] text-xs text-[var(--text-subtle)]" />
@@ -462,7 +463,7 @@ export function CreatorRegistrationForm() {
       </div>
 
       {/* Multi-Platform Creator Handle Picker */}
-      <fieldset className="rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5">
+      <fieldset className="rounded-[12px] border border-[var(--border-hairline)] bg-[#0E0E13] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <legend className="font-display text-sm font-medium text-[var(--text-ivory)]">
             Social Channels &amp; Handles <span className="text-[var(--accent-red)]">*</span>
@@ -481,12 +482,12 @@ export function CreatorRegistrationForm() {
           {platforms.map((entry, idx) => (
             <div
               key={idx}
-              className="grid items-end gap-3 sm:grid-cols-12"
+              className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)_minmax(0,0.85fr)_auto]"
             >
-              <div className="sm:col-span-4">
+              <div>
                 <label
                   htmlFor={`creator-platform-${idx}`}
-                  className="block text-xs text-[var(--text-subtle)]"
+                  className="block font-display text-xs font-medium text-[var(--text-muted)]"
                 >
                   Platform
                 </label>
@@ -496,7 +497,7 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "platform", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
+                  className="sk-input sk-input-sm mt-1.5"
                 >
                   {PLATFORM_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -506,10 +507,10 @@ export function CreatorRegistrationForm() {
                 </select>
               </div>
 
-              <div className="sm:col-span-4">
+              <div>
                 <label
                   htmlFor={`creator-handle-${idx}`}
-                  className="block text-xs text-[var(--text-subtle)]"
+                  className="block font-display text-xs font-medium text-[var(--text-muted)]"
                 >
                   Handle / Profile URL
                 </label>
@@ -520,15 +521,15 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "handle", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
-                  placeholder="@handle"
+                  className="sk-input sk-input-sm mt-1.5"
+                  placeholder={getPlatformPlaceholder(entry.platform)}
                 />
               </div>
 
-              <div className="sm:col-span-3">
+              <div>
                 <label
                   htmlFor={`creator-followers-${idx}`}
-                  className="block text-xs text-[var(--text-subtle)]"
+                  className="block font-display text-xs font-medium text-[var(--text-muted)]"
                 >
                   Followers / Reach
                 </label>
@@ -539,23 +540,23 @@ export function CreatorRegistrationForm() {
                   onChange={(e) =>
                     updatePlatformRow(idx, "followers", e.target.value)
                   }
-                  className="mt-1 min-h-[44px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#111116] px-3 py-2 text-sm text-[var(--text-ivory)]"
+                  className="sk-input sk-input-sm mt-1.5"
                   placeholder="e.g. 45K"
                 />
               </div>
 
-              <div className="sm:col-span-1">
-                {platforms.length > 1 && (
+              {platforms.length > 1 && (
+                <div>
                   <button
                     type="button"
                     onClick={() => removePlatformRow(idx)}
                     aria-label={`Remove platform ${idx + 1}`}
-                    className="sk-chip inline-flex h-11 w-full items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)]"
+                    className="sk-chip inline-flex h-[40px] w-full items-center justify-center rounded-[10px] border border-[var(--border-hairline)] px-3 text-[var(--text-subtle)] hover:border-[var(--accent-red)] hover:text-[var(--accent-red)] sm:w-[40px] sm:px-0"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -581,7 +582,7 @@ export function CreatorRegistrationForm() {
             spellCheck={false}
             value={portfolioUrl}
             onChange={(e) => setPortfolioUrl(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
             placeholder="https://..."
           />
         </div>
@@ -598,7 +599,7 @@ export function CreatorRegistrationForm() {
             name="availability"
             value={availability}
             onChange={(e) => setAvailability(e.target.value)}
-            className="mt-2 min-h-[48px] w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+            className="sk-input mt-2"
           >
             <option value="Available for Briefs">Available for Briefs</option>
             <option value="Selective / Monthly Slots">Selective / Monthly Slots</option>
@@ -628,7 +629,7 @@ export function CreatorRegistrationForm() {
           onBlur={() => handleBlur("bio", bio)}
           aria-invalid={Boolean(touched.bio && errors.bio)}
           aria-describedby="creator-bio-err"
-          className="mt-2 w-full rounded-[2px] border border-[var(--border-strong)] bg-[#080808] px-4 py-3 text-[var(--text-ivory)]"
+          className="sk-input mt-2 min-h-[128px]"
           placeholder="What kind of stories do you create, and who is your core audience?"
         />
         <p
@@ -640,7 +641,7 @@ export function CreatorRegistrationForm() {
       </div>
 
       {/* Separate Privacy Consents (Required Private Storage vs Optional Public Showcase) */}
-      <div className="space-y-4 rounded-[2px] border border-[var(--border-hairline)] bg-[#080808] p-5">
+      <div className="space-y-4 rounded-[12px] border border-[var(--border-hairline)] bg-[#0E0E13] p-5">
         <div>
           <label
             htmlFor="creator-consent-storage"

@@ -3,10 +3,12 @@
 import {
   Briefcase,
   Check,
+  Inbox,
   LayoutDashboard,
   Lock,
   LogOut,
   Mail,
+  MessageCircle,
   Plus,
   RefreshCw,
   Search,
@@ -17,7 +19,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { CreatorAvatar } from "@/components/CreatorAvatar";
 import { RollingNumber } from "@/components/RollingNumber";
+import { SocialPlatformBadge } from "@/components/SocialPlatformBadge";
 import type {
   BrandInquiryRecord,
   BrandLeadStatus,
@@ -86,6 +90,11 @@ function formatShortDate(iso: string): string {
   } catch {
     return "";
   }
+}
+
+function toWhatsappUrl(phone: string): string | null {
+  const digits = phone.replace(/\D+/g, "");
+  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
 }
 
 export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
@@ -521,7 +530,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7F7B74]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7F7B74]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -531,8 +540,18 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search records"
                   aria-label="Search workspace records"
-                  className="h-9 w-44 rounded-full border border-[rgba(245,241,232,0.16)] bg-[#121216] pl-9 pr-4 text-xs text-[#F5F1E8] sm:w-56"
+                  className="sk-input sk-input-sm !min-h-[38px] w-48 !pl-9 !pr-8 text-xs sm:w-60"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#7F7B74] transition-colors hover:text-[#F5F1E8]"
+                  >
+                    <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                )}
               </div>
 
               {(activeSection === "inquiries" || activeSection === "creators") && (
@@ -540,7 +559,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   aria-label="Filter by status"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-9 rounded-full border border-[rgba(245,241,232,0.16)] bg-[#121216] px-4 text-xs text-[#F5F1E8]"
+                  className="sk-input sk-input-sm !min-h-[38px] !w-auto text-xs"
                 >
                   <option value="ALL">All statuses</option>
                   {(activeSection === "inquiries" ? BRAND_STATUSES : CREATOR_STATUSES).map(
@@ -696,7 +715,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                       id="shortlist-target"
                       value={activeInquiryForShortlist}
                       onChange={(e) => setActiveInquiryForShortlist(e.target.value)}
-                      className="h-9 rounded-full border border-[rgba(245,241,232,0.16)] bg-[#121216] px-4 text-xs text-[#F5F1E8]"
+                      className="sk-input sk-input-sm !min-h-[38px] !w-auto text-xs"
                     >
                       {inquiries.map((inq) => (
                         <option key={inq.id} value={inq.id}>
@@ -758,7 +777,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                       }
                                       className={`cursor-pointer transition-colors focus-visible:bg-[#1E1E24] ${
                                         isSel
-                                          ? "bg-[rgba(255,59,82,0.10)]"
+                                          ? "bg-[rgba(239,64,83,0.10)] shadow-[inset_3px_0_0_#ef4053]"
                                           : "hover:bg-white/[0.03]"
                                       }`}
                                     >
@@ -830,7 +849,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                       }
                                       className={`cursor-pointer transition-colors focus-visible:bg-[#1E1E24] ${
                                         isSel
-                                          ? "bg-[rgba(255,59,82,0.10)]"
+                                          ? "bg-[rgba(239,64,83,0.10)] shadow-[inset_3px_0_0_#ef4053]"
                                           : "hover:bg-white/[0.03]"
                                       }`}
                                     >
@@ -897,7 +916,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                     }
                                     className={`cursor-pointer transition-colors focus-visible:bg-[#1E1E24] ${
                                       isSel
-                                        ? "bg-[rgba(255,59,82,0.10)]"
+                                        ? "bg-[rgba(239,64,83,0.10)] shadow-[inset_3px_0_0_#ef4053]"
                                         : "hover:bg-white/[0.03]"
                                     }`}
                                   >
@@ -973,7 +992,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                     }
                                     className={`cursor-pointer transition-colors focus-visible:bg-[#1E1E24] ${
                                       isSel
-                                        ? "bg-[rgba(255,59,82,0.10)]"
+                                        ? "bg-[rgba(239,64,83,0.10)] shadow-[inset_3px_0_0_#ef4053]"
                                         : "hover:bg-white/[0.03]"
                                     }`}
                                   >
@@ -981,12 +1000,25 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                       {cr.reference_id}
                                     </td>
                                     <td className="px-4 py-3">
-                                      <span className="block font-medium text-[#F5F1E8]">
-                                        {cr.full_name}
-                                      </span>
-                                      <span className="mt-0.5 block text-[#7F7B74]">
-                                        {cr.city_country}
-                                      </span>
+                                      <div className="flex items-center gap-2.5">
+                                        <CreatorAvatar
+                                          name={cr.full_name}
+                                          src={
+                                            cr.avatar_path
+                                              ? `/api/creator-avatar/${cr.id}`
+                                              : null
+                                          }
+                                          size="sm"
+                                        />
+                                        <div className="min-w-0">
+                                          <span className="block font-medium text-[#F5F1E8]">
+                                            {cr.full_name}
+                                          </span>
+                                          <span className="mt-0.5 block text-[#7F7B74]">
+                                            {cr.city_country}
+                                          </span>
+                                        </div>
+                                      </div>
                                     </td>
                                     <td className="px-4 py-3 text-[#ACA8A0]">
                                       {cr.primary_niche}
@@ -1016,7 +1048,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                           onClick={() => handleToggleShortlist(cr.id)}
                                           className={`sk-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs transition-colors ${
                                             isShortlisted
-                                              ? "bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-semibold text-[#060607]"
+                                              ? "bg-[#EF4053] font-semibold text-[#060607]"
                                               : "border border-[rgba(245,241,232,0.18)] bg-[#18181D] font-medium text-[#F5F1E8] hover:border-[#EF4053]"
                                           } ${recentSavedId === cr.id ? "sk-save-pulse" : ""}`}
                                         >
@@ -1071,7 +1103,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                                     }
                                     className={`cursor-pointer transition-colors focus-visible:bg-[#1E1E24] ${
                                       isSel
-                                        ? "bg-[rgba(255,59,82,0.10)]"
+                                        ? "bg-[rgba(239,64,83,0.10)] shadow-[inset_3px_0_0_#ef4053]"
                                         : "hover:bg-white/[0.03]"
                                     }`}
                                   >
@@ -1111,10 +1143,15 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   {selectedInquiry ? (
                     <div className="space-y-5">
                       <div className="flex items-start justify-between gap-2 border-b border-[rgba(245,241,232,0.08)] pb-4">
-                        <div>
-                          <span className="text-xs font-medium text-[#EF4053] tabular-nums">
-                            {selectedInquiry.reference_id}
-                          </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-xs tabular-nums">
+                            <span className="font-medium text-[#EF4053]">
+                              {selectedInquiry.reference_id}
+                            </span>
+                            <span className="text-[#7F7B74]">
+                              {formatShortDate(selectedInquiry.created_at)}
+                            </span>
+                          </div>
                           <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F5F1E8]">
                             {selectedInquiry.company_name}
                           </h2>
@@ -1122,6 +1159,28 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             {selectedInquiry.contact_name}, {selectedInquiry.email}
                             {selectedInquiry.phone ? ` (${selectedInquiry.phone})` : ""}
                           </p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <a
+                              href={`mailto:${selectedInquiry.email}?subject=${encodeURIComponent(
+                                `Signal & Ko. Campaign Brief (${selectedInquiry.reference_id})`
+                              )}`}
+                              className="sk-btn !min-h-[32px] !px-3 !text-xs"
+                            >
+                              <Mail className="h-3.5 w-3.5 text-[#EF4053]" strokeWidth={1.5} aria-hidden="true" />
+                              <span>Email</span>
+                            </a>
+                            {selectedInquiry.phone && toWhatsappUrl(selectedInquiry.phone) && (
+                              <a
+                                href={toWhatsappUrl(selectedInquiry.phone) ?? "#"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="sk-btn !min-h-[32px] !px-3 !text-xs"
+                              >
+                                <MessageCircle className="h-3.5 w-3.5 text-[#25d366]" strokeWidth={1.5} aria-hidden="true" />
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
+                          </div>
                         </div>
                         <StatusTag status={selectedInquiry.status} />
                       </div>
@@ -1139,6 +1198,14 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             {selectedInquiry.timeline}
                           </span>
                         </div>
+                        {selectedInquiry.notification_state && (
+                          <div className="col-span-2 rounded-[10px] border border-[rgba(245,241,232,0.10)] bg-[#0B0B0E] px-3 py-2">
+                            <span className="text-[#7F7B74]">Alert status: </span>
+                            <span className="font-medium text-[#ACA8A0]">
+                              {selectedInquiry.notification_state}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       <div>
@@ -1213,9 +1280,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                               e.target.value as BrandLeadStatus
                             )
                           }
-                          className={`mt-2 h-10 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] px-3 text-xs font-medium text-[#F5F1E8] ${
+                          className={`sk-input sk-input-sm mt-2 font-medium ${
                             recentSavedId === selectedInquiry.id
-                              ? "sk-save-pulse border-[#4cc38a]"
+                              ? "sk-save-pulse !border-[#4cc38a]"
                               : ""
                           }`}
                         >
@@ -1240,7 +1307,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
                           placeholder="Add casting notes or next follow-up"
-                          className="mt-2 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] p-3 text-xs leading-relaxed text-[#F5F1E8]"
+                          className="sk-input mt-2 min-h-[96px] text-xs leading-relaxed"
                         />
                         <div className="mt-3 flex items-center justify-between gap-2">
                           <button
@@ -1268,16 +1335,32 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                   ) : selectedCreator ? (
                     <div className="space-y-5">
                       <div className="flex items-start justify-between gap-2 border-b border-[rgba(245,241,232,0.08)] pb-4">
-                        <div>
-                          <span className="text-xs font-medium text-[#EF4053] tabular-nums">
-                            {selectedCreator.reference_id}
-                          </span>
-                          <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F5F1E8]">
-                            {selectedCreator.full_name}
-                          </h2>
-                          <p className="mt-1 mb-0 text-xs text-[#7F7B74]">
-                            {selectedCreator.primary_niche}, {selectedCreator.city_country}
-                          </p>
+                        <div className="flex min-w-0 items-start gap-3">
+                          <CreatorAvatar
+                            name={selectedCreator.full_name}
+                            src={
+                              selectedCreator.avatar_path
+                                ? `/api/creator-avatar/${selectedCreator.id}`
+                                : null
+                            }
+                            size="md"
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 text-xs tabular-nums">
+                              <span className="font-medium text-[#EF4053]">
+                                {selectedCreator.reference_id}
+                              </span>
+                              <span className="text-[#7F7B74]">
+                                {formatShortDate(selectedCreator.created_at)}
+                              </span>
+                            </div>
+                            <h2 className="mt-1 mb-0 font-display text-lg font-semibold text-[#F5F1E8]">
+                              {selectedCreator.full_name}
+                            </h2>
+                            <p className="mt-1 mb-0 text-xs text-[#7F7B74]">
+                              {selectedCreator.primary_niche}, {selectedCreator.city_country}
+                            </p>
+                          </div>
                         </div>
                         <StatusTag status={selectedCreator.status} />
                       </div>
@@ -1301,6 +1384,33 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                             ? "Opted in (after approval)"
                             : "Private by default"}
                         </p>
+                        {selectedCreator.notification_state && (
+                          <p className="m-0 text-[#7F7B74]">
+                            Alert status: {selectedCreator.notification_state}
+                          </p>
+                        )}
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          <a
+                            href={`mailto:${selectedCreator.email}?subject=${encodeURIComponent(
+                              `Signal & Ko. Creator Collaboration (${selectedCreator.reference_id})`
+                            )}`}
+                            className="sk-btn !min-h-[32px] !px-3 !text-xs"
+                          >
+                            <Mail className="h-3.5 w-3.5 text-[#EF4053]" strokeWidth={1.5} aria-hidden="true" />
+                            <span>Email</span>
+                          </a>
+                          {selectedCreator.phone && toWhatsappUrl(selectedCreator.phone) && (
+                            <a
+                              href={toWhatsappUrl(selectedCreator.phone) ?? "#"}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="sk-btn !min-h-[32px] !px-3 !text-xs"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5 text-[#25d366]" strokeWidth={1.5} aria-hidden="true" />
+                              <span>WhatsApp</span>
+                            </a>
+                          )}
+                        </div>
                       </div>
 
                       <div>
@@ -1312,13 +1422,13 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {selectedCreator.platforms.map((p, idx) => (
-                            <span
-                              key={idx}
-                              className="rounded-full border border-[rgba(245,241,232,0.12)] bg-[#18181D] px-2.5 py-1 text-xs text-[#F5F1E8]"
-                            >
-                              {p.platform}: {p.handle}
-                              {p.followers ? ` (${p.followers})` : ""}
-                            </span>
+                            <SocialPlatformBadge
+                              key={`${p.platform}-${idx}`}
+                              platform={p.platform}
+                              handle={p.handle}
+                              followers={p.followers}
+                              compact
+                            />
                           ))}
                         </div>
                       </div>
@@ -1339,9 +1449,9 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                               e.target.value as CreatorStatus
                             )
                           }
-                          className={`mt-2 h-10 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] px-3 text-xs font-medium text-[#F5F1E8] ${
+                          className={`sk-input sk-input-sm mt-2 font-medium ${
                             recentSavedId === selectedCreator.id
-                              ? "sk-save-pulse border-[#4cc38a]"
+                              ? "sk-save-pulse !border-[#4cc38a]"
                               : ""
                           }`}
                         >
@@ -1366,7 +1476,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
                           placeholder="Audience fit notes, pricing, or brand safety review"
-                          className="mt-2 w-full rounded-[10px] border border-[rgba(245,241,232,0.16)] bg-[#0B0B0E] p-3 text-xs leading-relaxed text-[#F5F1E8]"
+                          className="sk-input mt-2 min-h-[96px] text-xs leading-relaxed"
                         />
                         <div className="mt-3 flex items-center justify-between gap-2">
                           {activeInquiryForShortlist ? (
@@ -1424,8 +1534,11 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string | null }) {
                       </a>
                     </div>
                   ) : (
-                    <div className="py-12 text-center text-xs text-[#7F7B74]">
-                      Select an inquiry, creator, or message row to inspect details.
+                    <div className="flex flex-col items-center gap-2.5 py-14 text-center text-xs text-[#7F7B74]">
+                      <Inbox className="h-6 w-6 text-[#7F7B74]/70" strokeWidth={1.5} aria-hidden="true" />
+                      <p className="m-0 max-w-[26ch]">
+                        Select an inquiry, creator, or message row to inspect details.
+                      </p>
                     </div>
                   )}
                 </aside>

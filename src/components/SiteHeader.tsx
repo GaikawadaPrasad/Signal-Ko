@@ -227,7 +227,7 @@ export function SiteHeader() {
         <div className="flex h-full flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between border-b border-[rgba(244,240,232,0.14)] pb-4">
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#EF4053]">
+              <span className="font-display text-sm font-medium text-[#EF4053]">
                 Menu
               </span>
               <button

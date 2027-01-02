@@ -100,7 +100,7 @@ export function WhySequenceTimeline({ steps }: WhySequenceTimelineProps) {
       {/* Compositor-scaled coral progress fill line */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 left-[4px] top-2.5 w-[2px] origin-top rounded-full bg-gradient-to-b from-[#ff3b52] to-[#ff785a]"
+        className="pointer-events-none absolute bottom-3 left-[4px] top-2.5 w-[2px] origin-top rounded-full bg-[#EF4053]"
         style={{
           transform: `scaleY(${progress})`,
           transition: reducedMotion ? "none" : "transform 90ms linear",
@@ -122,7 +122,7 @@ export function WhySequenceTimeline({ steps }: WhySequenceTimelineProps) {
               aria-hidden="true"
               className={`absolute -left-[32px] top-2 z-10 h-2.5 w-2.5 rounded-full border transition-[background-color,border-color,transform,box-shadow] duration-250 ${
                 isCurrent
-                  ? "scale-125 border-[#ff785a] bg-[#ff3b52] shadow-[0_0_0_5px_rgba(255,59,82,0.22)]"
+                  ? "scale-125 border-[#EF4053] bg-[#EF4053] ring-4 ring-[rgba(239,64,83,0.2)]"
                   : isReached
                     ? "border-[#EF4053] bg-[#EF4053]"
                     : "border-[rgba(244,240,232,0.34)] bg-[#080808]"

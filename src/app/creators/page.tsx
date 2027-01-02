@@ -2,9 +2,11 @@ import { LifeBuoy, Link2, Lock, PenTool } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CoralCtaBand } from "@/components/CoralCtaBand";
+import { CreatorAvatar } from "@/components/CreatorAvatar";
 import { CreatorOpportunities } from "@/components/CreatorOpportunities";
 import { PageHeroOrbit } from "@/components/PageHeroOrbit";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { SocialPlatformBadge } from "@/components/SocialPlatformBadge";
 import { CREATOR_NICHES, CREATOR_PROCESS_STEPS } from "@/lib/data";
 import { listPublicShowcaseCreators } from "@/lib/store";
 
@@ -54,7 +56,6 @@ export default async function CreatorsPage() {
         }
         description="Join our private-by-default creator network to collaborate with ambitious brands and build opportunities around your authentic voice."
         orbitShape="squircle"
-        waveId="creatorsWaveGrad"
         actions={
           <>
             <Link href="/join-as-creator" className="sk-btn sk-btn-red">
@@ -105,7 +106,7 @@ export default async function CreatorsPage() {
         </div>
       </section>
 
-      {/* 12 Niches Horizontal Rail (No minimum followers required) */}
+      {/* 12 Niches Grid (No horizontal scroll; no minimum followers required) */}
       <section className="border-t border-[rgba(245,241,232,0.10)] py-[clamp(72px,9vw,132px)]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
           <h2 className="font-display text-[clamp(30px,4vw,54px)] font-bold leading-[1.04] tracking-[-0.028em] text-[#F5F1E8]">
@@ -116,23 +117,21 @@ export default async function CreatorsPage() {
             voices are always welcome to register.
           </p>
 
-          <div
-            role="region"
-            aria-label="Creator niches horizontal list"
-            tabIndex={0}
-            className="mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5F1E8]"
+          <ul
+            aria-label="Creator niches"
+            className="m-0 mt-8 grid list-none grid-cols-1 gap-3.5 p-0 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
           >
             {CREATOR_NICHES.map((niche) => (
-              <div
+              <li
                 key={niche}
-                className="sk-spotlight-card min-w-[220px] shrink-0 snap-start rounded-[14px] border border-[rgba(245,241,232,0.10)] p-6"
+                className="sk-spotlight-card rounded-[14px] border border-[rgba(245,241,232,0.10)] p-6"
               >
                 <h3 className="m-0 font-display text-base font-semibold text-[#F5F1E8]">
                   {niche}
                 </h3>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -187,24 +186,48 @@ export default async function CreatorsPage() {
               {publicCreators.map((creator) => (
                 <article
                   key={creator.id}
-                  className="sk-spotlight-card h-full rounded-[14px] border border-[rgba(245,241,232,0.10)] p-6"
+                  className="sk-spotlight-card flex h-full flex-col rounded-[14px] border border-[rgba(245,241,232,0.10)] p-6"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-display text-xl font-semibold text-[#F5F1E8]">
-                        {creator.full_name}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-[#7F7B74]">
-                        {creator.city_country}
-                      </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <CreatorAvatar
+                        name={creator.full_name}
+                        src={
+                          creator.has_avatar
+                            ? `/api/creator-avatar/${creator.id}`
+                            : null
+                        }
+                        size="md"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="truncate font-display text-xl font-semibold text-[#F5F1E8]">
+                          {creator.full_name}
+                        </h3>
+                        <p className="mt-0.5 truncate text-xs text-[#7F7B74]">
+                          {creator.city_country}
+                        </p>
+                      </div>
                     </div>
-                    <span className="rounded-full border border-[rgba(239,64,83,0.4)] bg-[rgba(239,64,83,0.12)] px-3 py-1 font-sans text-xs font-medium text-[#EF4053]">
+                    <span className="shrink-0 rounded-full border border-[rgba(239,64,83,0.4)] bg-[rgba(239,64,83,0.12)] px-3 py-1 font-sans text-xs font-medium text-[#EF4053]">
                       {creator.primary_niche}
                     </span>
                   </div>
                   <p className="mt-4 text-sm text-[#ACA8A0]">
                     {creator.bio}
                   </p>
+                  {creator.platforms.length > 0 && (
+                    <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                      {creator.platforms.map((p, idx) => (
+                        <SocialPlatformBadge
+                          key={`${p.platform}-${idx}`}
+                          platform={p.platform}
+                          handle={p.handle}
+                          followers={p.followers}
+                          compact
+                        />
+                      ))}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

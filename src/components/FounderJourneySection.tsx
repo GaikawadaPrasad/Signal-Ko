@@ -60,7 +60,7 @@ export function FounderJourneySection() {
               <span className="mb-2 block font-display text-xs font-medium text-[#EF4053]">
                 A personal belief
               </span>
-              <p className="m-0 max-w-none font-display text-[clamp(20px,2.2vw,28px)] font-medium leading-[1.3] text-[#F4F0E8]">
+              <p className="sk-script-quote m-0 max-w-none text-[#F4F0E8]">
                 “Great brands aren’t just seen. They’re remembered.”
               </p>
             </blockquote>

@@ -63,7 +63,7 @@ export function ProcessTimeline({
           className="absolute left-0 right-0 top-[20px] hidden h-[2px] bg-[rgba(245,241,232,0.12)] min-[860px]:block"
         >
           <div
-            className="h-full origin-left bg-gradient-to-r from-[#ff3b52] to-[#ff785a] shadow-[0_0_12px_rgba(255,59,82,0.35)] transition-transform duration-150"
+            className="h-full origin-left bg-[#EF4053] transition-transform duration-150"
             style={{ transform: `scaleX(${progress})` }}
           />
         </div>
@@ -74,7 +74,7 @@ export function ProcessTimeline({
           className="absolute bottom-2 left-[20px] top-2 w-[2px] bg-[rgba(245,241,232,0.12)] min-[860px]:hidden"
         >
           <div
-            className="h-full w-full origin-top bg-gradient-to-b from-[#ff3b52] to-[#ff785a] transition-transform duration-150"
+            className="h-full w-full origin-top bg-[#EF4053] transition-transform duration-150"
             style={{ transform: `scaleY(${progress})` }}
           />
         </div>
@@ -89,7 +89,7 @@ export function ProcessTimeline({
               <span
                 className={`absolute left-0 top-0 z-10 grid h-[42px] w-[42px] place-items-center rounded-full border font-display text-sm font-semibold tabular-nums transition-[background,border-color,color,box-shadow] duration-300 ${
                   active
-                    ? "border-transparent bg-gradient-to-br from-[#ff3b52] to-[#ff785a] text-[#060607] shadow-[0_0_0_6px_rgba(255,59,82,0.16),0_0_18px_rgba(255,59,82,0.38)]"
+                    ? "border-transparent bg-[#EF4053] text-[#060607] ring-4 ring-[rgba(239,64,83,0.16)]"
                     : "border-[rgba(245,241,232,0.22)] bg-[#060607] text-[#F5F1E8]"
                 }`}
               >

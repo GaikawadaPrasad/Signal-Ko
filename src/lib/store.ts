@@ -124,6 +124,13 @@ export async function updateNotificationState(
   await writeDevDb(db);
 }
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isMissingAvatarColumnError(error: { message?: string } | null): boolean {
+  return Boolean(error?.message && error.message.toLowerCase().includes("avatar_path"));
+}
+
 export async function createCreatorApplication(
   payload: Omit<
     CreatorApplicationRecord,
@@ -134,30 +141,44 @@ export async function createCreatorApplication(
   const supabase = createAdminSupabaseClient();
 
   if (supabase) {
-    const { data, error } = await supabase
+    const baseRow: Record<string, unknown> = {
+      reference_id,
+      full_name: payload.full_name,
+      email: payload.email,
+      phone: payload.phone,
+      city_country: payload.city_country,
+      primary_niche: payload.primary_niche,
+      platforms: payload.platforms,
+      portfolio_url: payload.portfolio_url,
+      rate_card_range: payload.rate_card_range,
+      availability: payload.availability,
+      bio: payload.bio,
+      consent_storage: payload.consent_storage,
+      consent_public_profile: payload.consent_public_profile,
+      status: "Pending Review",
+      notification_state: "Saved (WhatsApp/Email Provider Pending)",
+    };
+
+    const insertRow: Record<string, unknown> = payload.avatar_path
+      ? { ...baseRow, avatar_path: payload.avatar_path }
+      : baseRow;
+
+    let result = await supabase
       .from("creator_applications")
-      .insert({
-        reference_id,
-        full_name: payload.full_name,
-        email: payload.email,
-        phone: payload.phone,
-        city_country: payload.city_country,
-        primary_niche: payload.primary_niche,
-        platforms: payload.platforms,
-        portfolio_url: payload.portfolio_url,
-        rate_card_range: payload.rate_card_range,
-        availability: payload.availability,
-        bio: payload.bio,
-        consent_storage: payload.consent_storage,
-        consent_public_profile: payload.consent_public_profile,
-        status: "Pending Review",
-        notification_state: "Saved (WhatsApp/Email Provider Pending)",
-      })
+      .insert(insertRow)
       .select()
       .single();
 
-    if (!error && data) {
-      return { record: data as CreatorApplicationRecord, storageMode: "supabase" };
+    if (result.error && payload.avatar_path && isMissingAvatarColumnError(result.error)) {
+      result = await supabase
+        .from("creator_applications")
+        .insert(baseRow)
+        .select()
+        .single();
+    }
+
+    if (!result.error && result.data) {
+      return { record: result.data as CreatorApplicationRecord, storageMode: "supabase" };
     }
   }
 
@@ -166,6 +187,7 @@ export async function createCreatorApplication(
     id: crypto.randomUUID(),
     reference_id,
     ...payload,
+    avatar_path: payload.avatar_path ?? null,
     status: "Pending Review",
     admin_notes: "",
     notification_state: "Saved Locally (Connect Supabase for Production)",
@@ -213,19 +235,46 @@ export async function createContactMessage(
 }
 
 // Strict privacy-by-default: ONLY approved creators who explicitly opted in to public showcase,
-// and NEVER exposing email, phone, or rate_card_range.
+// and NEVER exposing email, phone, rate_card_range, or internal storage paths.
 export async function listPublicShowcaseCreators(): Promise<PublicCreatorShowcase[]> {
   const supabase = createAdminSupabaseClient();
   if (supabase) {
-    const { data, error } = await supabase
+    const withAvatar = await supabase
       .from("creator_applications")
-      .select("id, full_name, city_country, primary_niche, platforms, availability, bio")
+      .select(
+        "id, full_name, city_country, primary_niche, platforms, availability, bio, avatar_path"
+      )
       .eq("status", "Approved")
       .eq("consent_public_profile", true)
       .order("created_at", { ascending: false });
 
-    if (!error && data) {
-      return data as PublicCreatorShowcase[];
+    if (!withAvatar.error && withAvatar.data) {
+      return withAvatar.data.map((row) => ({
+        id: row.id,
+        full_name: row.full_name,
+        city_country: row.city_country,
+        primary_niche: row.primary_niche,
+        platforms: row.platforms,
+        availability: row.availability,
+        bio: row.bio,
+        has_avatar: Boolean(row.avatar_path),
+      })) as PublicCreatorShowcase[];
+    }
+
+    if (isMissingAvatarColumnError(withAvatar.error)) {
+      const { data, error } = await supabase
+        .from("creator_applications")
+        .select("id, full_name, city_country, primary_niche, platforms, availability, bio")
+        .eq("status", "Approved")
+        .eq("consent_public_profile", true)
+        .order("created_at", { ascending: false });
+
+      if (!error && data) {
+        return data.map((row) => ({
+          ...row,
+          has_avatar: false,
+        })) as PublicCreatorShowcase[];
+      }
     }
   }
 
@@ -240,7 +289,46 @@ export async function listPublicShowcaseCreators(): Promise<PublicCreatorShowcas
       platforms: c.platforms,
       availability: c.availability,
       bio: c.bio,
+      has_avatar: Boolean(c.avatar_path),
     }));
+}
+
+export async function getCreatorAvatarAccessInfo(id: string): Promise<{
+  avatar_path: string | null;
+  status: CreatorStatus;
+  consent_public_profile: boolean;
+} | null> {
+  if (!UUID_REGEX.test(id)) return null;
+
+  const supabase = createAdminSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("creator_applications")
+      .select("avatar_path, status, consent_public_profile")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (!error && data) {
+      return {
+        avatar_path: (data.avatar_path as string | null) ?? null,
+        status: data.status as CreatorStatus,
+        consent_public_profile: Boolean(data.consent_public_profile),
+      };
+    }
+
+    if (isMissingAvatarColumnError(error)) {
+      return null;
+    }
+  }
+
+  const db = await readDevDb();
+  const target = db.creator_applications.find((c) => c.id === id);
+  if (!target) return null;
+  return {
+    avatar_path: target.avatar_path ?? null,
+    status: target.status,
+    consent_public_profile: target.consent_public_profile,
+  };
 }
 
 export async function getAdminOverview(): Promise<{

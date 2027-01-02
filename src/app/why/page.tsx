@@ -85,7 +85,7 @@ export default function WhyPage() {
             className="relative mx-auto my-14 aspect-square w-[min(370px,86vw)] rounded-full border border-dashed border-[rgba(255,59,82,0.45)]"
           >
             <div className="absolute inset-[16%] rounded-full border border-[rgba(245,241,232,0.10)]" />
-            <b className="absolute inset-[34%] grid place-items-center rounded-full bg-gradient-to-br from-[#ff3b52] to-[#ff785a] font-display text-2xl font-bold text-[#060607] shadow-[0_0_42px_rgba(255,59,82,0.35)]">
+            <b className="absolute inset-[34%] grid place-items-center rounded-full bg-[#EF4053] font-display text-2xl font-bold text-[#060607]">
               S&amp;K
             </b>
             {[

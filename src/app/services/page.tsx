@@ -19,7 +19,7 @@ export default function ServicesPage() {
         title="Ideas need more than attention."
         description="We bring strategy, creativity, and influence together to help brands find their voice, reach the right people, and create meaningful impact."
       >
-        <span className="sk-italic-accent block w-full text-2xl sm:text-3xl">
+        <span className="sk-italic-accent block w-full text-[clamp(42px,4.4vw,56px)] leading-[1.08]">
           They need direction.
         </span>
         <a href="#services-explorer" className="sk-btn sk-btn-red mt-2">
