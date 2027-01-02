@@ -3,7 +3,8 @@
 
 @theme inline {
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-lora), Georgia, serif;
   --font-script: var(--font-corinthia), cursive;
   --font-serif: var(--font-playfair), Georgia, serif;
 }
@@ -121,7 +122,7 @@ body {
   min-height: 100dvh;
   background-color: #080808;
   color: #f4f0e8;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: clamp(15px, 0.3vw + 14px, 18px);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -197,7 +198,7 @@ p {
   padding: 0 26px;
   border-radius: 9999px;
   border: 1px solid rgba(244, 240, 232, 0.22);
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 500;
   font-size: 15px;
   line-height: 1;

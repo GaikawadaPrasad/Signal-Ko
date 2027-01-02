@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createCreatorApplication } from "@/lib/store";
+import { notifyAdminCreatorApplication } from "@/lib/email";
+import { createCreatorApplication, updateNotificationState } from "@/lib/store";
 import type { CreatorPlatformEntry } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -66,13 +67,20 @@ export async function POST(request: Request) {
       consent_public_profile,
     });
 
+    const notifyResult = await notifyAdminCreatorApplication(result.record);
+    await updateNotificationState(
+      "creator_applications",
+      result.record.id,
+      notifyResult.notificationState
+    );
+
     return NextResponse.json(
       {
         reference_id: result.record.reference_id,
         status: result.record.status,
         privacy_default: "Private by Default",
         consent_public_profile: result.record.consent_public_profile,
-        notification_state: result.record.notification_state,
+        notification_state: notifyResult.notificationState,
         storageMode: result.storageMode,
       },
       { status: 201 }

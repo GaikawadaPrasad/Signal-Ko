@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createBrandInquiry } from "@/lib/store";
+import { notifyAdminBrandInquiry } from "@/lib/email";
+import { createBrandInquiry, updateNotificationState } from "@/lib/store";
 
 export async function POST(request: Request) {
   try {
@@ -51,11 +52,18 @@ export async function POST(request: Request) {
       consent_storage,
     });
 
+    const notifyResult = await notifyAdminBrandInquiry(result.record);
+    await updateNotificationState(
+      "brand_inquiries",
+      result.record.id,
+      notifyResult.notificationState
+    );
+
     return NextResponse.json(
       {
         reference_id: result.record.reference_id,
         status: result.record.status,
-        notification_state: result.record.notification_state,
+        notification_state: notifyResult.notificationState,
         storageMode: result.storageMode,
       },
       { status: 201 }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifyAdminContactMessage } from "@/lib/email";
 import { createContactMessage } from "@/lib/store";
 
 export async function POST(request: Request) {
@@ -17,8 +18,14 @@ export async function POST(request: Request) {
     }
 
     const result = await createContactMessage({ name, email, subject, message });
+    const notifyResult = await notifyAdminContactMessage(result.record);
+
     return NextResponse.json(
-      { reference_id: result.record.reference_id, storageMode: result.storageMode },
+      {
+        reference_id: result.record.reference_id,
+        notification_state: notifyResult.notificationState,
+        storageMode: result.storageMode,
+      },
       { status: 201 }
     );
   } catch {

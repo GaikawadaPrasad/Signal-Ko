@@ -102,6 +102,28 @@ export async function createBrandInquiry(
   return { record, storageMode: "local-dev" };
 }
 
+export async function updateNotificationState(
+  table: "brand_inquiries" | "creator_applications",
+  id: string,
+  notification_state: string
+): Promise<void> {
+  const supabase = createAdminSupabaseClient();
+  if (supabase) {
+    const { error } = await supabase
+      .from(table)
+      .update({ notification_state })
+      .eq("id", id);
+    if (!error) return;
+  }
+
+  const db = await readDevDb();
+  const list = table === "brand_inquiries" ? db.brand_inquiries : db.creator_applications;
+  const target = list.find((row) => row.id === id);
+  if (!target) return;
+  target.notification_state = notification_state;
+  await writeDevDb(db);
+}
+
 export async function createCreatorApplication(
   payload: Omit<
     CreatorApplicationRecord,
