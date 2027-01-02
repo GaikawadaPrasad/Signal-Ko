@@ -48,20 +48,45 @@ const manrope = localFont({
   display: "swap",
 });
 
-const caveat = localFont({
+const corinthia = localFont({
   src: [
     {
-      path: "../../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2",
-      weight: "600",
+      path: "../../node_modules/@fontsource/corinthia/files/corinthia-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/corinthia/files/corinthia-latin-700-normal.woff2",
+      weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-caveat",
+  variable: "--font-corinthia",
   display: "swap",
 });
 
 const playfairDisplay = localFont({
   src: [
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
     {
       path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2",
       weight: "400",
@@ -70,6 +95,11 @@ const playfairDisplay = localFont({
     {
       path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff2",
       weight: "500",
+      style: "italic",
+    },
+    {
+      path: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2",
+      weight: "600",
       style: "italic",
     },
   ],
@@ -97,7 +127,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${playfairDisplay.variable}`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${corinthia.variable} ${playfairDisplay.variable}`}
     >
       <body className="bg-[#080808] text-[#F4F0E8] antialiased selection:bg-[#EF4053] selection:text-white">
         <a href="#main-content" className="skip-link">

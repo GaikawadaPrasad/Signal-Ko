@@ -4,7 +4,7 @@
 @theme inline {
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-caveat), cursive;
+  --font-script: var(--font-corinthia), cursive;
   --font-serif: var(--font-playfair), Georgia, serif;
 }
 
@@ -131,17 +131,17 @@ body {
 h1,
 h2,
 h3,
-h4,
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.024em;
+h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.024em;
+  }
 }
 
 p {
@@ -1251,9 +1251,10 @@ body::after {
 
 .founder-sig {
   font-family: var(--font-script);
-  font-weight: 600;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1;
+  font-weight: 400;
+  font-size: clamp(42px, 4.8vw, 62px);
+  line-height: 1.05;
+  padding-block: 4px;
   color: #ef4053;
   transform: rotate(-2deg);
   transform-origin: left;
